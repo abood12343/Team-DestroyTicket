@@ -471,5 +471,60 @@
     <ingredient name="foodCropRice" count="3"/>
     <ingredient name="drinkJarBoiledWater" count="1"/>
   </recipe>
+  <recipe name="foodJerky" count="3" craft_area="campfire" craft_time="90" tags="learnable">
+    <ingredient name="foodRawMeat" count="3"/>
+    <ingredient name="resourceSulfurRefined" count="1"/>
+  </recipe>
+  <recipe name="foodPemmican" count="2" craft_area="campfire" craft_tool="toolCookingPot" craft_time="60" tags="learnable">
+    <ingredient name="foodJerky" count="2"/>
+    <ingredient name="resourceAnimalFat" count="1"/>
+    <ingredient name="foodHoney" count="1"/>
+  </recipe>
+  <recipe name="foodCannedFish" count="2" craft_area="workbench" craft_time="30" tags="learnable">
+    <ingredient name="foodGrilledFish" count="2"/>
+    <ingredient name="resourceBrassIngot" count="1"/>
+  </recipe>
+  <recipe name="foodTrailMix" count="2" craft_area="campfire" craft_time="30" tags="learnable">
+    <ingredient name="foodCropWheat" count="2"/>
+    <ingredient name="foodCropCoffeeBean" count="1"/>
+    <ingredient name="foodHoney" count="1"/>
+  </recipe>
+  <recipe name="medicalWRStimulant" count="1" craft_area="chemistryStation" craft_time="30" tags="learnable">
+    <ingredient name="foodCropCoffeeBean" count="3"/>
+    <ingredient name="foodCropChili" count="1"/>
+    <ingredient name="resourceLithiumRefined" count="1"/>
+  </recipe>
+  <recipe name="medicalWRPoultice" count="2" craft_time="15" tags="learnable">
+    <ingredient name="foodHoney" count="1"/>
+    <ingredient name="foodCropChili" count="1"/>
+    <ingredient name="resourceCloth" count="2"/>
+  </recipe>
+  <recipe name="wrGuide01Start" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide02Ores" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide03Metals" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide04Weapons" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide05Tools" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide06Ranch" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide07Food" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide08Medicine" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
+  <recipe name="wrGuide09Infected" count="1" craft_time="1" tags="learnable">
+    <ingredient name="resourcePlantFibers" count="1"/>
+  </recipe>
 </append>
 </configs>

@@ -553,6 +553,96 @@ RECIPES += [
 LOOT["wrLootCommon"] += [("plantedWheat1", "1,3", 0.12), ("plantedRice1", "1,3", 0.08), ("plantedCotton1", "1,3", 0.08),
                          ("plantedCoffeeBean1", "1,2", 0.05), ("plantedChili1", "1,3", 0.08)]
 
+# ===========================================================================
+# EXPANSION 3: survival realism + the Wasteland Field Guide
+# ===========================================================================
+# --- Preserved rations: long-lasting food for expeditions ----------------------
+FOODS += [
+    ("foodJerky", "foodCharredMeat", "foodCharredMeat", "150,70,50", "Smoked Jerky",
+     "Salted, smoked strips of meat. Light, never spoils, and gives a small stamina boost. The expedition food.", 5, -5, "buffWRFishOil"),
+    ("foodPemmican", "foodCharredMeat", "foodCharredMeat", "170,110,70", "Pemmican",
+     "Dried meat pounded with fat and honey. One bar keeps you Well Fed for a long march.", 20, -5, "buffWRWellFed"),
+    ("foodCannedFish", "foodBaconAndEggs", "foodBaconAndEggs", "160,180,200", "Canned Fish",
+     "Fish sealed in brass tins. Keeps forever and hydrates a little.", 15, 10, None),
+    ("foodTrailMix", "foodBakedPotato", "foodBakedPotato", "200,150,90", "Survivor Trail Mix",
+     "Roasted wheat, coffee beans and honey. Fast energy: grants Focused.", 10, 0, "buffWRFocused"),
+]
+RECIPES += [
+    ("foodJerky", 3, "campfire", 90, None, [("foodRawMeat", 3), ("resourceSulfurRefined", 1)]),
+    ("foodPemmican", 2, "campfire", 60, "toolCookingPot", [("foodJerky", 2), ("resourceAnimalFat", 1), ("foodHoney", 1)]),
+    ("foodCannedFish", 2, "workbench", 30, None, [("foodGrilledFish", 2), ("resourceBrassIngot", 1)]),
+    ("foodTrailMix", 2, "campfire", 30, None, [("foodCropWheat", 2), ("foodCropCoffeeBean", 1), ("foodHoney", 1)]),
+]
+
+# --- Field medicine ------------------------------------------------------------
+BUFFS += [
+    ("buffWRStimulant", "Adrenaline", "Pure stimulant: faster movement and stamina regeneration.", "ui_game_symbol_agility", "255,80,80", 90,
+     [pe("RunSpeed", "perc_add", "0.2"), pe("WalkSpeed", "perc_add", "0.15"), pe("StaminaChangeOT", "perc_add", "1.0")]),
+    ("buffWRPoultice", "Herbal Poultice", "A healing poultice slowly restores health and stops bleeding.", "ui_game_symbol_heal", "120,200,90", 60,
+     [pe("HealthChangeOT", "base_add", "1"), pe("BuffResistance", "base_add", "1", "buffWRBleed")]),
+]
+MEDS += [
+    ("medicalWRStimulant", "drugAntibiotics", "drinkJarCoffee", "255,80,80", "Combat Stimulant",
+     "Coffee, chili extract and a little lithium. 90 seconds of speed and huge stamina regeneration. Use it to escape a horde.",
+     "buffWRStimulant", []),
+    ("medicalWRPoultice", "drugAntibiotics", "drugAntibiotics", "120,200,90", "Herbal Poultice",
+     "Honey, chili and cloth. Heals over time and stops bleeding. Cheap field medicine.", "buffWRPoultice", ["buffWRBleed"]),
+]
+RECIPES += [
+    ("medicalWRStimulant", 1, "chemistryStation", 30, None, [("foodCropCoffeeBean", 3), ("foodCropChili", 1), ("resourceLithiumRefined", 1)]),
+    ("medicalWRPoultice", 2, None, 15, None, [("foodHoney", 1), ("foodCropChili", 1), ("resourceCloth", 2)]),
+]
+
+
+# --- Field Guide: auto-generated from everything above -------------------------
+def _lines(rows, ni, di):
+    return "\n".join(f"- {r[ni]}: {r[di]}" for r in rows)
+
+
+_res = {r[0]: r for r in RESOURCES}
+_ore_text = "\n".join(f"- {o[5]} ({', '.join(b.replace('_', ' ') for b in o[3])}): mine for {_res[o[2]][6]}." for o in ORES)
+_refined = [r for r in RESOURCES if r[0].endswith("Refined") or r[0] in (
+    "resourceCopperWire", "resourceTitaniumIngot", "resourceVoidsteel", "resourceAetheriumCore", "resourceBronzeIngot",
+    "resourceBrassIngot", "resourceStainlessSteel", "resourceSolarPanelKit", "resourceAtomicBattery")]
+_NICE = {"foodEgg": "Eggs", "resourceFeather": "Feathers", "foodRawMeat": "Raw Meat", "resourceLeather": "Leather",
+         "resourceAnimalFat": "Animal Fat", "foodHoney": "Honey", "foodRawFish": "Raw Fish", "foodMilkJar": "Milk"}
+_tools = [w for w in WEAPONS if w[0].startswith(("tool", "meleeTool"))]
+_weap = [w for w in WEAPONS if w[0].startswith(("meleeWpn", "gun"))]
+_armor = [w for w in WEAPONS if w[0].startswith("armor") and w[0].endswith("Helmet")]
+_farm = "\n".join(f"- {en}: " + ("capture with a Capture Net, place it, feed it, then collect " if cap else "build it, feed it, then collect ")
+                  + ", ".join(_NICE.get(i, _res[i][6] if i in _res else i) for i, c in prod) + "."
+                  for (k, en, cap, prod) in FARMS)
+_crops = "\n".join(f"- {c[2]}: plant in a farm plot to grow {c[1]}." for c in CROP_BLOCKS)
+_zed = "\n".join(f"- {z[2]}: {ZOMBIE_DESCS[z[0]]}" for z in ZOMBIES)
+
+GUIDE = [
+    ("wrGuide01Start", "Field Guide I: Getting Started",
+     "WASTELAND REBORN - HOW TO SURVIVE\n"
+     "1. Craft a Fishing Rod and Fish Bait, then a Chum Pile. Place it in water and strike it for fish.\n"
+     "2. Craft a Capture Net. Knock down a chicken, rabbit, boar or doe and harvest it to get a pen.\n"
+     "3. Mine copper in forests and deserts. Copper wire is your first electrical tier.\n"
+     "4. Progression: Copper > Iron/Steel > Titanium > Voidsteel > Aetherium.\n"
+     "5. Advanced schematics drop ONLY from the new infected. Hunt them.\n"
+     "6. The Behemoth roams the wasteland at night. It holds the end-game.\n"
+     "7. Carry Jerky, Pemmican and Poultices on long trips."),
+    ("wrGuide02Ores", "Field Guide II: Ores", "ORES (look at a vein to read its name)\n" + _ore_text),
+    ("wrGuide03Metals", "Field Guide III: Metals, Alloys and Power", "REFINED MATERIALS\n" + _lines(_refined, 6, 7) +
+     "\n\nSOLAR: Quartz + Silver make a Solar Panel Kit. The kit makes a Solar Cell. Solar Banks and Car Batteries are craftable too."),
+    ("wrGuide04Weapons", "Field Guide IV: Weapons", "WEAPONS\n" + _lines(_weap, 4, 5)),
+    ("wrGuide05Tools", "Field Guide V: Tools and Armour", "TOOLS\n" + _lines(_tools, 4, 5) +
+     "\n\nARMOUR SETS (helmet, chest, gloves, boots)\n" + "\n".join(f"- {a[4].replace(' Helmet', '')}: {a[5]}" for a in _armor)),
+    ("wrGuide06Ranch", "Field Guide VI: Ranching, Fishing and Farming", "RANCH\n" + _farm +
+     "\nFeed: carry the feed and hit the pen with a claw hammer or nail gun.\n\nCROPS\n" + _crops +
+     "\n\nFISHING: strike a Chum Pile with a rod or harpoon. Rare catches: Golden Koi and sunken treasure."),
+    ("wrGuide07Food", "Field Guide VII: Cooking", "FOOD\n" + _lines(FOODS, 4, 5)),
+    ("wrGuide08Medicine", "Field Guide VIII: Medicine and Conditions", "MEDICINE\n" + _lines(MEDS, 4, 5) +
+     "\n\nCONDITIONS\n" + "\n".join(f"- {b[1]}: {b[2]}" for b in BUFFS)),
+    ("wrGuide09Infected", "Field Guide IX: The New Infected", "THE INFECTED\n" + _zed),
+]
+for (gid, title, text) in GUIDE:
+    RESOURCES.append((gid, "resourceRockSmall", "resourceCloth", "230,210,160", 1, 0, title, text))
+    RECIPES.append((gid, 1, None, 1, None, [("resourcePlantFibers", 1)]))
+
 # ---------------------------------------------------------------------------
 # Writers
 # ---------------------------------------------------------------------------
@@ -826,7 +916,8 @@ def build_localization():
             if k in seen:
                 continue
             seen.add(k)
-            f.write(f'{k},WastelandReborn,Item,,,"{v.replace(chr(34), chr(34) * 2)}"\n')
+            v = v.replace(chr(34), chr(34) * 2).replace("\n", "\\n")
+            f.write(f'{k},WastelandReborn,Item,,,"{v}"\n')
     print("wrote", os.path.relpath(path, ROOT), f"({len(seen)} keys)")
 
 

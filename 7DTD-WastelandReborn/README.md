@@ -117,6 +117,13 @@ PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `i
 - **Built on the PC** (see `mod1/BUILD-ON-PC.md`): Wasteland Mastery skill tree, 6 trader quests,
   8 challenges, Blood Moon escalation.
 
+## Expansion 3: survival realism and the Field Guide
+- **Wasteland Field Guide**: 9 free books (1 plant fibre each, craft from the backpack). Open the item info to read.
+  I Getting Started · II Ores · III Metals & Power · IV Weapons · V Tools & Armour · VI Ranching, Fishing & Farming ·
+  VII Cooking · VIII Medicine & Conditions · IX The New Infected. Generated from the mod's data, so it always matches.
+- **Expedition rations**: Smoked Jerky, Pemmican, Canned Fish (brass tins), Survivor Trail Mix.
+- **Field medicine**: Combat Stimulant (90 s speed and stamina), Herbal Poultice (heals and stops bleeding).
+
 ## Hardcore Rules (optional modlet)
 Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration.
 

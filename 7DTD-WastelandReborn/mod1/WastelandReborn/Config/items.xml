@@ -504,6 +504,87 @@
     <property name="Stacknumber" value="500"/>
     <property name="EconomicValue" value="3"/>
   </item>
+  <item name="wrGuide01Start">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide01StartDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide02Ores">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide02OresDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide03Metals">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide03MetalsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide04Weapons">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide04WeaponsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide05Tools">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide05ToolsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide06Ranch">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide06RanchDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide07Food">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide07FoodDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide08Medicine">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide08MedicineDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
+  <item name="wrGuide09Infected">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="230,210,160"/>
+    <property name="DescriptionKey" value="wrGuide09InfectedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
   <!-- ===== Food (base nutrition inherited from the vanilla parent, bonuses added) ===== -->
   <item name="foodRawFish">
     <property name="Extends" value="foodRawMeat"/>
@@ -669,6 +750,52 @@
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRFocused"/>
     </effect_group>
   </item>
+  <item name="foodJerky">
+    <property name="Extends" value="foodCharredMeat"/>
+    <property name="CustomIcon" value="foodCharredMeat"/>
+    <property name="CustomIconTint" value="150,70,50"/>
+    <property name="DescriptionKey" value="foodJerkyDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="5"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="-5"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRFishOil"/>
+    </effect_group>
+  </item>
+  <item name="foodPemmican">
+    <property name="Extends" value="foodCharredMeat"/>
+    <property name="CustomIcon" value="foodCharredMeat"/>
+    <property name="CustomIconTint" value="170,110,70"/>
+    <property name="DescriptionKey" value="foodPemmicanDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="20"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="-5"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRWellFed"/>
+    </effect_group>
+  </item>
+  <item name="foodCannedFish">
+    <property name="Extends" value="foodBaconAndEggs"/>
+    <property name="CustomIcon" value="foodBaconAndEggs"/>
+    <property name="CustomIconTint" value="160,180,200"/>
+    <property name="DescriptionKey" value="foodCannedFishDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="15"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="10"/>
+    </effect_group>
+  </item>
+  <item name="foodTrailMix">
+    <property name="Extends" value="foodBakedPotato"/>
+    <property name="CustomIcon" value="foodBakedPotato"/>
+    <property name="CustomIconTint" value="200,150,90"/>
+    <property name="DescriptionKey" value="foodTrailMixDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="10"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRFocused"/>
+    </effect_group>
+  </item>
   <!-- ===== Medicine ===== -->
   <item name="medicalPlagueAntitoxin">
     <property name="Extends" value="drugAntibiotics"/>
@@ -703,6 +830,27 @@
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRAetherium"/>
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffWRPlague"/>
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffWRFrozen"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffWRBleed"/>
+    </effect_group>
+  </item>
+  <item name="medicalWRStimulant">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="255,80,80"/>
+    <property name="DescriptionKey" value="medicalWRStimulantDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Medicine" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRStimulant"/>
+    </effect_group>
+  </item>
+  <item name="medicalWRPoultice">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="drugAntibiotics"/>
+    <property name="CustomIconTint" value="120,200,90"/>
+    <property name="DescriptionKey" value="medicalWRPoulticeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Medicine" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPoultice"/>
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffWRBleed"/>
     </effect_group>
   </item>

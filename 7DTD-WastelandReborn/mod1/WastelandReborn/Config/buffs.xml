@@ -135,5 +135,22 @@
       <passive_effect name="StaminaChangeOT" operation="perc_add" value="0.5"/>
     </effect_group>
   </buff>
+  <buff name="buffWRStimulant" name_key="buffWRStimulant" description_key="buffWRStimulantDesc" icon="ui_game_symbol_agility" icon_color="255,80,80">
+    <stack_type value="replace"/>
+    <duration value="90"/>
+    <effect_group>
+      <passive_effect name="RunSpeed" operation="perc_add" value="0.2"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="0.15"/>
+      <passive_effect name="StaminaChangeOT" operation="perc_add" value="1.0"/>
+    </effect_group>
+  </buff>
+  <buff name="buffWRPoultice" name_key="buffWRPoultice" description_key="buffWRPoulticeDesc" icon="ui_game_symbol_heal" icon_color="120,200,90">
+    <stack_type value="replace"/>
+    <duration value="60"/>
+    <effect_group>
+      <passive_effect name="HealthChangeOT" operation="base_add" value="1"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRBleed"/>
+    </effect_group>
+  </buff>
 </append>
 </configs>
