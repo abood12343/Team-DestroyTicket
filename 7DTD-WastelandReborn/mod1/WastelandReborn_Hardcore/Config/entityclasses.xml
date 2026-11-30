@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <!-- Every vanilla and modded zombie inherits from these two templates. -->
+  <append xpath="/entity_classes/entity_class[@name='zombieTemplateMale']">
+    <effect_group name="WR Hardcore Infected" tiered="false">
+      <passive_effect name="HealthMax" operation="perc_add" value="0.25"/>
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.2"/>
+    </effect_group>
+  </append>
+  <!-- The survivor: slower stamina recovery, and food and water drain faster. -->
+  <append xpath="/entity_classes/entity_class[@name='playerMale']">
+    <effect_group name="WR Hardcore Survivor" tiered="false">
+      <passive_effect name="StaminaRegen" operation="perc_add" value="-0.15"/>
+      <passive_effect name="FoodLossPerHealthPointGained" operation="perc_add" value="0.25"/>
+      <passive_effect name="WaterLossPerStaminaPointGained" operation="perc_add" value="0.25"/>
+    </effect_group>
+  </append>
+</configs>

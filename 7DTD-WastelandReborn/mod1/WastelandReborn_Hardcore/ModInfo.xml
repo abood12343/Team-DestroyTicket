@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="WastelandReborn_Hardcore"/>
+  <DisplayName value="Wasteland Reborn - Hardcore Rules"/>
+  <Version value="1.0.0"/>
+  <Description value="Optional. Tougher infected and a hungrier, more tired survivor. Install alongside Wasteland Reborn, or leave it out for the standard balance."/>
+  <Author value="Team DestroyTicket"/>
+  <Website value=""/>
+</xml>

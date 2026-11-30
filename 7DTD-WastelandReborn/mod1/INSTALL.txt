@@ -1,0 +1,8 @@
+Wasteland Reborn - install
+1) Copy BOTH folders inside "mod1" (WastelandReborn and WastelandReborn_Hardcore)
+   into:  ...\steamapps\common\7 Days To Die\Mods\
+   (create the "Mods" folder if it does not exist).
+   Do NOT copy the "mod1" folder itself - the game only looks one level deep.
+2) Hardcore is optional: delete WastelandReborn_Hardcore if you want normal difficulty.
+3) Start a NEW world so the new ores generate.
+4) Multiplayer: install the same folders on the server and on every player's PC.
