@@ -108,6 +108,15 @@ powershell -ExecutionPolicy Bypass -File Check-V3.ps1 -Game "C:\...\steamapps\co
 PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `items.xml` for **every** mod
 (missing loot tables → you fall through the world), so never skip this.
 
+## Expansion 2
+- **Armour sets** (workbench): Lead-Lined (cancels uranium radiation and resists plague), Tungsten Plate
+  (heavy damage resistance, slower), Meteoric (bonus damage and lifesteal). Helmet, chest, gloves, boots.
+- **New crops**: Wheat, Rice, Cotton, Coffee, Chili. Seeds drop from infected; craft more seeds from 5 crops.
+  Flour → Bread · Chili Stew (frostbite immunity) · Fish Rice Bowl · Cotton → Cloth · Coffee beans → Coffee.
+  Sushi now uses real rice.
+- **Built on the PC** (see `mod1/BUILD-ON-PC.md`): Wasteland Mastery skill tree, 6 trader quests,
+  8 challenges, Blood Moon escalation.
+
 ## Hardcore Rules (optional modlet)
 Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration.
 

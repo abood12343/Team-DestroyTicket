@@ -488,6 +488,71 @@ RECIPES += [
     ("meleeWpnAtomicHammer", 1, "workbench", 600, None, [("resourceAtomicBattery", 1), ("resourceTungstenRefined", 8), ("resourceStainlessSteel", 6)]),
 ]
 
+# ===========================================================================
+# EXPANSION 2: armour sets, new crops, cooking chains
+# ===========================================================================
+# --- Armour: 3 sets x 4 pieces, extending vanilla V1/V3 armour (verified by Check-V3.ps1)
+_ARMOR_SETS = [
+    # key, english, vanilla set to extend, tint, per-piece effects, recipe metal, desc
+    ("Lead", "Lead-Lined", "Miner", "120,120,130",
+     [pe("HealthChangeOT", "base_add", "0.15"), pe("BuffResistance", "base_add", "0.25", "buffWRPlague")],
+     "resourceForgedIron", "Lead sheets sewn into thick canvas. Each piece cancels some uranium radiation and resists plague."),
+    ("Tungsten", "Tungsten Plate", "Raider", "70,70,80",
+     [pe("PhysicalDamageResist", "base_add", "8"), pe("WalkSpeed", "perc_add", "-0.04"), pe("RunSpeed", "perc_add", "-0.04")],
+     "resourceTungstenRefined", "Tungsten carbide plates. Each piece blocks a lot of damage, but you move slower."),
+    ("Meteoric", "Meteoric", "Assassin", "120,90,140",
+     [pe("EntityDamage", "perc_add", "0.06"), on_hit_buff("buffWRLifeLeech", 8, "self")],
+     "resourceMeteoriteRefined", "Star-iron mail. Each piece adds damage and a chance to heal when you hit."),
+]
+_PIECES = [("Helmet", "Helmet", 4), ("Outfit", "Chest Armor", 8), ("Gloves", "Gloves", 3), ("Boots", "Boots", 3)]
+for (key, en, vset, tint, effects, metal, desc) in _ARMOR_SETS:
+    for (piece, pen, cost) in _PIECES:
+        n, base = f"armor{key}{piece}", f"armor{vset}{piece}"
+        WEAPONS.append((n, base, base, tint, f"{en} {pen}", desc, effects, None))
+        RECIPES.append((n, 1, "workbench", 60 + cost * 10, None,
+                        [(metal, cost * 2), ("resourceLeather", cost), ("resourceCloth", cost * 2), ("resourceDuctTape", 2)]))
+
+# --- New crops (grow like corn: needs farm plot, sunlight, water) ---------------
+# key, english crop, english seed, tint, minutes per stage, harvest count
+CROPS = [
+    ("Wheat", "Wheat", "Wheat Seeds", "230,200,110", 60, "3,4"),
+    ("Rice", "Rice", "Rice Seedlings", "240,240,220", 70, "3,4"),
+    ("Cotton", "Cotton", "Cotton Seeds", "250,250,250", 70, "3,5"),
+    ("CoffeeBean", "Coffee Beans", "Coffee Plant", "110,70,40", 90, "2,4"),
+    ("Chili", "Chili Pepper", "Chili Seeds", "220,40,30", 60, "2,4"),
+]
+CROP_BLOCKS = []
+for (k, en, seed_en, tint, minutes, count) in CROPS:
+    crop = f"foodCrop{k}"
+    RESOURCES.append((crop, "foodCropCorn", "foodCropCorn", tint, 100, 5, en, f"Fresh {en.lower()}. Plant the seeds in a farm plot."))
+    CROP_BLOCKS.append((k, en, seed_en, crop, minutes, count))
+    RECIPES.append((f"planted{k}1", 1, None, 10, None, [(crop, 5)]))
+
+# --- Cooking & crafting chains from the crops --------------------------------
+RESOURCES += [
+    ("resourceFlour", "resourceRockSmall", "resourceCrushedSand", "245,240,225", 500, 3, "Flour", "Ground wheat. Bake it into bread."),
+]
+FOODS += [
+    ("foodBread", "foodBakedPotato", "foodBakedPotato", "220,170,100", "Fresh Bread",
+     "A real loaf. Filling and keeps you Well Fed.", 15, 0, "buffWRWellFed"),
+    ("foodChiliStew", "foodMeatStew", "foodMeatStew", "220,60,30", "Fire Chili Stew",
+     "Meat and chili. Warms you to the bone: grants Warmed (frostbite immunity).", 10, 10, "buffWRWarm"),
+    ("foodRiceBowl", "foodBaconAndEggs", "foodBaconAndEggs", "245,245,230", "Fish Rice Bowl",
+     "Rice, fish and egg. Sharpens the senses: faster reload.", 15, 5, "buffWRFocused"),
+]
+RECIPES += [
+    ("resourceFlour", 2, None, 10, None, [("foodCropWheat", 3)]),
+    ("foodBread", 1, "campfire", 40, "toolCookingPot", [("resourceFlour", 2), ("drinkJarBoiledWater", 1)]),
+    ("foodChiliStew", 1, "campfire", 60, "toolCookingPot", [("foodCropChili", 2), ("foodRawMeat", 2), ("drinkJarBoiledWater", 1)]),
+    ("foodRiceBowl", 1, "campfire", 45, "toolCookingPot", [("foodCropRice", 3), ("foodRawFish", 1), ("foodEgg", 1)]),
+    ("resourceCloth", 4, None, 15, None, [("foodCropCotton", 3)]),
+    ("drinkJarCoffee", 1, "campfire", 30, "toolCookingPot", [("foodCropCoffeeBean", 2), ("drinkJarBoiledWater", 1)]),
+    ("foodSushiPlatter", 1, "campfire", 45, "toolCookingPot", [("foodRawFish", 2), ("foodCropRice", 3), ("drinkJarBoiledWater", 1)]),
+]
+# starter seeds: found on infected and in sunken treasure
+LOOT["wrLootCommon"] += [("plantedWheat1", "1,3", 0.12), ("plantedRice1", "1,3", 0.08), ("plantedCotton1", "1,3", 0.08),
+                         ("plantedCoffeeBean1", "1,2", 0.05), ("plantedChili1", "1,3", 0.08)]
+
 # ---------------------------------------------------------------------------
 # Writers
 # ---------------------------------------------------------------------------
@@ -646,6 +711,22 @@ def build_blocks():
         loc(hungry + "Desc", f"Carry {need} and hit this with a claw hammer or nail gun to feed it. After about {FARM_MINUTES[key]} in-game minutes it is ready to collect.")
         loc(grow + "Desc", "Busy producing. Come back later.")
         loc(ready + "Desc", "Ready! Press E to collect, then feed it again.")
+    b.append("  <!-- ===== Crops (inherit corn's soil/light rules) ===== -->")
+    for (k, en, seed_en, crop, minutes, count) in CROP_BLOCKS:
+        for stage, base, nxt in ((1, "plantedCorn1", f"planted{k}2"), (2, "plantedCorn2", f"planted{k}3Harvest")):
+            name = f"planted{k}{stage}"
+            b.append("\n".join([f'  <block name="{name}">', prop("Extends", base),
+                                 prop("CreativeMode", "Player" if stage == 1 else "None"), prop("DescriptionKey", name + "Desc"),
+                                 '    <property class="PlantGrowing">', f'      <property name="Next" value="{nxt}"/>',
+                                 f'      <property name="GrowthRate" value="{minutes}"/>', "    </property>", "  </block>"]))
+        h = f"planted{k}3Harvest"
+        b.append("\n".join([f'  <block name="{h}">', prop("Extends", "plantedCorn3Harvest"), prop("CreativeMode", "None"),
+                             prop("DescriptionKey", h + "Desc"),
+                             f'    <drop event="Harvest" name="{crop}" count="{count}" tag="cropHarvest"/>',
+                             f'    <drop event="Destroy" name="planted{k}1" count="1" prob="0.5"/>', "  </block>"]))
+        loc(f"planted{k}1", seed_en); loc(f"planted{k}1Desc", f"Plant in a farm plot to grow {en.lower()}.")
+        loc(f"planted{k}2", f"{en} (Growing)"); loc(f"planted{k}2Desc", "Growing. Needs sunlight.")
+        loc(h, f"{en} (Ripe)"); loc(h + "Desc", "Ripe! Harvest it.")
     write("blocks.xml", '<configs>\n<append xpath="/blocks">\n' + "\n".join(b) + "\n</append>\n</configs>")
 
 

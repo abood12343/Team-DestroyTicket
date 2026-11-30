@@ -355,5 +355,121 @@
     <ingredient name="resourceTungstenRefined" count="8"/>
     <ingredient name="resourceStainlessSteel" count="6"/>
   </recipe>
+  <recipe name="armorLeadHelmet" count="1" craft_area="workbench" craft_time="100" tags="learnable">
+    <ingredient name="resourceForgedIron" count="8"/>
+    <ingredient name="resourceLeather" count="4"/>
+    <ingredient name="resourceCloth" count="8"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorLeadOutfit" count="1" craft_area="workbench" craft_time="140" tags="learnable">
+    <ingredient name="resourceForgedIron" count="16"/>
+    <ingredient name="resourceLeather" count="8"/>
+    <ingredient name="resourceCloth" count="16"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorLeadGloves" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceForgedIron" count="6"/>
+    <ingredient name="resourceLeather" count="3"/>
+    <ingredient name="resourceCloth" count="6"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorLeadBoots" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceForgedIron" count="6"/>
+    <ingredient name="resourceLeather" count="3"/>
+    <ingredient name="resourceCloth" count="6"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorTungstenHelmet" count="1" craft_area="workbench" craft_time="100" tags="learnable">
+    <ingredient name="resourceTungstenRefined" count="8"/>
+    <ingredient name="resourceLeather" count="4"/>
+    <ingredient name="resourceCloth" count="8"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorTungstenOutfit" count="1" craft_area="workbench" craft_time="140" tags="learnable">
+    <ingredient name="resourceTungstenRefined" count="16"/>
+    <ingredient name="resourceLeather" count="8"/>
+    <ingredient name="resourceCloth" count="16"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorTungstenGloves" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceTungstenRefined" count="6"/>
+    <ingredient name="resourceLeather" count="3"/>
+    <ingredient name="resourceCloth" count="6"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorTungstenBoots" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceTungstenRefined" count="6"/>
+    <ingredient name="resourceLeather" count="3"/>
+    <ingredient name="resourceCloth" count="6"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorMeteoricHelmet" count="1" craft_area="workbench" craft_time="100" tags="learnable">
+    <ingredient name="resourceMeteoriteRefined" count="8"/>
+    <ingredient name="resourceLeather" count="4"/>
+    <ingredient name="resourceCloth" count="8"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorMeteoricOutfit" count="1" craft_area="workbench" craft_time="140" tags="learnable">
+    <ingredient name="resourceMeteoriteRefined" count="16"/>
+    <ingredient name="resourceLeather" count="8"/>
+    <ingredient name="resourceCloth" count="16"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorMeteoricGloves" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceMeteoriteRefined" count="6"/>
+    <ingredient name="resourceLeather" count="3"/>
+    <ingredient name="resourceCloth" count="6"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="armorMeteoricBoots" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceMeteoriteRefined" count="6"/>
+    <ingredient name="resourceLeather" count="3"/>
+    <ingredient name="resourceCloth" count="6"/>
+    <ingredient name="resourceDuctTape" count="2"/>
+  </recipe>
+  <recipe name="plantedWheat1" count="1" craft_time="10" tags="learnable">
+    <ingredient name="foodCropWheat" count="5"/>
+  </recipe>
+  <recipe name="plantedRice1" count="1" craft_time="10" tags="learnable">
+    <ingredient name="foodCropRice" count="5"/>
+  </recipe>
+  <recipe name="plantedCotton1" count="1" craft_time="10" tags="learnable">
+    <ingredient name="foodCropCotton" count="5"/>
+  </recipe>
+  <recipe name="plantedCoffeeBean1" count="1" craft_time="10" tags="learnable">
+    <ingredient name="foodCropCoffeeBean" count="5"/>
+  </recipe>
+  <recipe name="plantedChili1" count="1" craft_time="10" tags="learnable">
+    <ingredient name="foodCropChili" count="5"/>
+  </recipe>
+  <recipe name="resourceFlour" count="2" craft_time="10" tags="learnable">
+    <ingredient name="foodCropWheat" count="3"/>
+  </recipe>
+  <recipe name="foodBread" count="1" craft_area="campfire" craft_tool="toolCookingPot" craft_time="40" tags="learnable">
+    <ingredient name="resourceFlour" count="2"/>
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+  </recipe>
+  <recipe name="foodChiliStew" count="1" craft_area="campfire" craft_tool="toolCookingPot" craft_time="60" tags="learnable">
+    <ingredient name="foodCropChili" count="2"/>
+    <ingredient name="foodRawMeat" count="2"/>
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+  </recipe>
+  <recipe name="foodRiceBowl" count="1" craft_area="campfire" craft_tool="toolCookingPot" craft_time="45" tags="learnable">
+    <ingredient name="foodCropRice" count="3"/>
+    <ingredient name="foodRawFish" count="1"/>
+    <ingredient name="foodEgg" count="1"/>
+  </recipe>
+  <recipe name="resourceCloth" count="4" craft_time="15" tags="learnable">
+    <ingredient name="foodCropCotton" count="3"/>
+  </recipe>
+  <recipe name="drinkJarCoffee" count="1" craft_area="campfire" craft_tool="toolCookingPot" craft_time="30" tags="learnable">
+    <ingredient name="foodCropCoffeeBean" count="2"/>
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+  </recipe>
+  <recipe name="foodSushiPlatter" count="1" craft_area="campfire" craft_tool="toolCookingPot" craft_time="45" tags="learnable">
+    <ingredient name="foodRawFish" count="2"/>
+    <ingredient name="foodCropRice" count="3"/>
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+  </recipe>
 </append>
 </configs>

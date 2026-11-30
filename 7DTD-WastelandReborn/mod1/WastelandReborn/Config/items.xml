@@ -450,6 +450,60 @@
     <property name="Stacknumber" value="10"/>
     <property name="EconomicValue" value="4000"/>
   </item>
+  <item name="foodCropWheat">
+    <property name="Extends" value="foodCropCorn"/>
+    <property name="CustomIcon" value="foodCropCorn"/>
+    <property name="CustomIconTint" value="230,200,110"/>
+    <property name="DescriptionKey" value="foodCropWheatDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="100"/>
+    <property name="EconomicValue" value="5"/>
+  </item>
+  <item name="foodCropRice">
+    <property name="Extends" value="foodCropCorn"/>
+    <property name="CustomIcon" value="foodCropCorn"/>
+    <property name="CustomIconTint" value="240,240,220"/>
+    <property name="DescriptionKey" value="foodCropRiceDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="100"/>
+    <property name="EconomicValue" value="5"/>
+  </item>
+  <item name="foodCropCotton">
+    <property name="Extends" value="foodCropCorn"/>
+    <property name="CustomIcon" value="foodCropCorn"/>
+    <property name="CustomIconTint" value="250,250,250"/>
+    <property name="DescriptionKey" value="foodCropCottonDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="100"/>
+    <property name="EconomicValue" value="5"/>
+  </item>
+  <item name="foodCropCoffeeBean">
+    <property name="Extends" value="foodCropCorn"/>
+    <property name="CustomIcon" value="foodCropCorn"/>
+    <property name="CustomIconTint" value="110,70,40"/>
+    <property name="DescriptionKey" value="foodCropCoffeeBeanDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="100"/>
+    <property name="EconomicValue" value="5"/>
+  </item>
+  <item name="foodCropChili">
+    <property name="Extends" value="foodCropCorn"/>
+    <property name="CustomIcon" value="foodCropCorn"/>
+    <property name="CustomIconTint" value="220,40,30"/>
+    <property name="DescriptionKey" value="foodCropChiliDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="100"/>
+    <property name="EconomicValue" value="5"/>
+  </item>
+  <item name="resourceFlour">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCrushedSand"/>
+    <property name="CustomIconTint" value="245,240,225"/>
+    <property name="DescriptionKey" value="resourceFlourDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="3"/>
+  </item>
   <!-- ===== Food (base nutrition inherited from the vanilla parent, bonuses added) ===== -->
   <item name="foodRawFish">
     <property name="Extends" value="foodRawMeat"/>
@@ -578,6 +632,41 @@
     <effect_group name="WR Food Bonus" tiered="false">
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="5"/>
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="-5"/>
+    </effect_group>
+  </item>
+  <item name="foodBread">
+    <property name="Extends" value="foodBakedPotato"/>
+    <property name="CustomIcon" value="foodBakedPotato"/>
+    <property name="CustomIconTint" value="220,170,100"/>
+    <property name="DescriptionKey" value="foodBreadDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="15"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRWellFed"/>
+    </effect_group>
+  </item>
+  <item name="foodChiliStew">
+    <property name="Extends" value="foodMeatStew"/>
+    <property name="CustomIcon" value="foodMeatStew"/>
+    <property name="CustomIconTint" value="220,60,30"/>
+    <property name="DescriptionKey" value="foodChiliStewDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="10"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="10"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRWarm"/>
+    </effect_group>
+  </item>
+  <item name="foodRiceBowl">
+    <property name="Extends" value="foodBaconAndEggs"/>
+    <property name="CustomIcon" value="foodBaconAndEggs"/>
+    <property name="CustomIconTint" value="245,245,230"/>
+    <property name="DescriptionKey" value="foodRiceBowlDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Food Bonus" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="15"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="5"/>
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRFocused"/>
     </effect_group>
   </item>
   <!-- ===== Medicine ===== -->
@@ -879,6 +968,142 @@
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRIgnited"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRShocked"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="40"/></triggered_effect>
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="armorLeadHelmet">
+    <property name="Extends" value="armorMinerHelmet"/>
+    <property name="CustomIcon" value="armorMinerHelmet"/>
+    <property name="CustomIconTint" value="120,120,130"/>
+    <property name="DescriptionKey" value="armorLeadHelmetDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="HealthChangeOT" operation="base_add" value="0.15"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="0.25" tags="buffWRPlague"/>
+    </effect_group>
+  </item>
+  <item name="armorLeadOutfit">
+    <property name="Extends" value="armorMinerOutfit"/>
+    <property name="CustomIcon" value="armorMinerOutfit"/>
+    <property name="CustomIconTint" value="120,120,130"/>
+    <property name="DescriptionKey" value="armorLeadOutfitDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="HealthChangeOT" operation="base_add" value="0.15"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="0.25" tags="buffWRPlague"/>
+    </effect_group>
+  </item>
+  <item name="armorLeadGloves">
+    <property name="Extends" value="armorMinerGloves"/>
+    <property name="CustomIcon" value="armorMinerGloves"/>
+    <property name="CustomIconTint" value="120,120,130"/>
+    <property name="DescriptionKey" value="armorLeadGlovesDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="HealthChangeOT" operation="base_add" value="0.15"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="0.25" tags="buffWRPlague"/>
+    </effect_group>
+  </item>
+  <item name="armorLeadBoots">
+    <property name="Extends" value="armorMinerBoots"/>
+    <property name="CustomIcon" value="armorMinerBoots"/>
+    <property name="CustomIconTint" value="120,120,130"/>
+    <property name="DescriptionKey" value="armorLeadBootsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="HealthChangeOT" operation="base_add" value="0.15"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="0.25" tags="buffWRPlague"/>
+    </effect_group>
+  </item>
+  <item name="armorTungstenHelmet">
+    <property name="Extends" value="armorRaiderHelmet"/>
+    <property name="CustomIcon" value="armorRaiderHelmet"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="armorTungstenHelmetDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="8"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="-0.04"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="-0.04"/>
+    </effect_group>
+  </item>
+  <item name="armorTungstenOutfit">
+    <property name="Extends" value="armorRaiderOutfit"/>
+    <property name="CustomIcon" value="armorRaiderOutfit"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="armorTungstenOutfitDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="8"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="-0.04"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="-0.04"/>
+    </effect_group>
+  </item>
+  <item name="armorTungstenGloves">
+    <property name="Extends" value="armorRaiderGloves"/>
+    <property name="CustomIcon" value="armorRaiderGloves"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="armorTungstenGlovesDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="8"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="-0.04"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="-0.04"/>
+    </effect_group>
+  </item>
+  <item name="armorTungstenBoots">
+    <property name="Extends" value="armorRaiderBoots"/>
+    <property name="CustomIcon" value="armorRaiderBoots"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="armorTungstenBootsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="8"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="-0.04"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="-0.04"/>
+    </effect_group>
+  </item>
+  <item name="armorMeteoricHelmet">
+    <property name="Extends" value="armorAssassinHelmet"/>
+    <property name="CustomIcon" value="armorAssassinHelmet"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="armorMeteoricHelmetDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.06"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="self" buff="buffWRLifeLeech"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="8"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="armorMeteoricOutfit">
+    <property name="Extends" value="armorAssassinOutfit"/>
+    <property name="CustomIcon" value="armorAssassinOutfit"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="armorMeteoricOutfitDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.06"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="self" buff="buffWRLifeLeech"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="8"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="armorMeteoricGloves">
+    <property name="Extends" value="armorAssassinGloves"/>
+    <property name="CustomIcon" value="armorAssassinGloves"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="armorMeteoricGlovesDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.06"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="self" buff="buffWRLifeLeech"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="8"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="armorMeteoricBoots">
+    <property name="Extends" value="armorAssassinBoots"/>
+    <property name="CustomIcon" value="armorAssassinBoots"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="armorMeteoricBootsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.06"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="self" buff="buffWRLifeLeech"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="8"/></triggered_effect>
     </effect_group>
   </item>
   <!-- ===== Schematics ===== -->
