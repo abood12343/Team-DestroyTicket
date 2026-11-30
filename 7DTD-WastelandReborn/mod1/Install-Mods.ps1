@@ -50,7 +50,7 @@ foreach ($m in $mods) {
   if (Get-ChildItem $m.FullName -Recurse -Filter *.dll -ErrorAction SilentlyContinue) { $dllMods += $n }
   Get-ChildItem (Join-Path $m.FullName "Config") -Filter *.xml -ErrorAction SilentlyContinue | ForEach-Object {
     $txt = Get-Content $_.FullName -Raw
-    foreach ($mt in [regex]::Matches($txt, '<(item|block|buff|entity_class)\s+name="([^"]+)"')) {
+    foreach ($mt in [regex]::Matches($txt, '<(item|block|buff|entity_class)\s+name="([^"]+)"[^>/]*>')) {
       $key = "$($mt.Groups[1].Value):$($mt.Groups[2].Value)"
       if ($defs.ContainsKey($key) -and $defs[$key] -ne $n) { Say "CONFLICT: $key defined by both '$($defs[$key])' and '$n'" Yellow } else { $defs[$key] = $n }
     }
