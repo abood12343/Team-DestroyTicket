@@ -55,9 +55,11 @@
     <property name="Extends" value="plantedMushroom1"/>
     <property name="CreativeMode" value="Player"/>
     <property name="DescriptionKey" value="farmCoopHungryDesc"/>
-    <property name="PlantGrowing.Next" value="farmCoopHungry"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmCoopHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="CanPickup" value="true"/>
     <property name="MaxDamage" value="300"/>
     <property class="UpgradeBlock">
@@ -71,11 +73,13 @@
     <property name="Extends" value="plantedMushroom2"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmCoopGrowingDesc"/>
-    <property name="PlantGrowing.Next" value="farmCoopReady"/>
-    <property name="PlantGrowing.GrowthRate" value="45"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
-    <property name="PlantGrowing.IsRandom" value="false"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmCoopReady"/>
+      <property name="GrowthRate" value="45"/>
+      <property name="IsRandom" value="false"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Destroy" name="farmCoopHungry" count="1"/>
   </block>
@@ -83,9 +87,15 @@
     <property name="Extends" value="plantedMushroom3Harvest"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmCoopReadyDesc"/>
-    <property name="PlantGrowing.Next" value="farmCoopHungry"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmCoopHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="DowngradeBlock" value="farmCoopHungry"/>
-    <property name="CropsGrown.BonusHarvestDivisor" value="999"/>
+    <property class="CropsGrown">
+      <property name="BonusHarvestDivisor" value="999"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Harvest" name="foodEgg" count="2,4" tag="cropHarvest"/>
     <drop event="Harvest" name="resourceFeather" count="2,5" tag="cropHarvest"/>
@@ -95,9 +105,11 @@
     <property name="Extends" value="plantedMushroom1"/>
     <property name="CreativeMode" value="Player"/>
     <property name="DescriptionKey" value="farmHutchHungryDesc"/>
-    <property name="PlantGrowing.Next" value="farmHutchHungry"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmHutchHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="CanPickup" value="true"/>
     <property name="MaxDamage" value="300"/>
     <property class="UpgradeBlock">
@@ -111,11 +123,13 @@
     <property name="Extends" value="plantedMushroom2"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmHutchGrowingDesc"/>
-    <property name="PlantGrowing.Next" value="farmHutchReady"/>
-    <property name="PlantGrowing.GrowthRate" value="60"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
-    <property name="PlantGrowing.IsRandom" value="false"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmHutchReady"/>
+      <property name="GrowthRate" value="60"/>
+      <property name="IsRandom" value="false"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Destroy" name="farmHutchHungry" count="1"/>
   </block>
@@ -123,9 +137,15 @@
     <property name="Extends" value="plantedMushroom3Harvest"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmHutchReadyDesc"/>
-    <property name="PlantGrowing.Next" value="farmHutchHungry"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmHutchHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="DowngradeBlock" value="farmHutchHungry"/>
-    <property name="CropsGrown.BonusHarvestDivisor" value="999"/>
+    <property class="CropsGrown">
+      <property name="BonusHarvestDivisor" value="999"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Harvest" name="foodRawMeat" count="2,3" tag="cropHarvest"/>
     <drop event="Harvest" name="resourceLeather" count="1,2" tag="cropHarvest"/>
@@ -135,9 +155,11 @@
     <property name="Extends" value="plantedMushroom1"/>
     <property name="CreativeMode" value="Player"/>
     <property name="DescriptionKey" value="farmPigPenHungryDesc"/>
-    <property name="PlantGrowing.Next" value="farmPigPenHungry"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmPigPenHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="CanPickup" value="true"/>
     <property name="MaxDamage" value="300"/>
     <property class="UpgradeBlock">
@@ -151,11 +173,13 @@
     <property name="Extends" value="plantedMushroom2"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmPigPenGrowingDesc"/>
-    <property name="PlantGrowing.Next" value="farmPigPenReady"/>
-    <property name="PlantGrowing.GrowthRate" value="90"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
-    <property name="PlantGrowing.IsRandom" value="false"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmPigPenReady"/>
+      <property name="GrowthRate" value="90"/>
+      <property name="IsRandom" value="false"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Destroy" name="farmPigPenHungry" count="1"/>
   </block>
@@ -163,9 +187,15 @@
     <property name="Extends" value="plantedMushroom3Harvest"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmPigPenReadyDesc"/>
-    <property name="PlantGrowing.Next" value="farmPigPenHungry"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmPigPenHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="DowngradeBlock" value="farmPigPenHungry"/>
-    <property name="CropsGrown.BonusHarvestDivisor" value="999"/>
+    <property class="CropsGrown">
+      <property name="BonusHarvestDivisor" value="999"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Harvest" name="foodRawMeat" count="4,7" tag="cropHarvest"/>
     <drop event="Harvest" name="resourceAnimalFat" count="2,4" tag="cropHarvest"/>
@@ -175,9 +205,11 @@
     <property name="Extends" value="plantedMushroom1"/>
     <property name="CreativeMode" value="Player"/>
     <property name="DescriptionKey" value="farmDairyHungryDesc"/>
-    <property name="PlantGrowing.Next" value="farmDairyHungry"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmDairyHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="CanPickup" value="true"/>
     <property name="MaxDamage" value="300"/>
     <property class="UpgradeBlock">
@@ -191,11 +223,13 @@
     <property name="Extends" value="plantedMushroom2"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmDairyGrowingDesc"/>
-    <property name="PlantGrowing.Next" value="farmDairyReady"/>
-    <property name="PlantGrowing.GrowthRate" value="75"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
-    <property name="PlantGrowing.IsRandom" value="false"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmDairyReady"/>
+      <property name="GrowthRate" value="75"/>
+      <property name="IsRandom" value="false"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Destroy" name="farmDairyHungry" count="1"/>
   </block>
@@ -203,9 +237,15 @@
     <property name="Extends" value="plantedMushroom3Harvest"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmDairyReadyDesc"/>
-    <property name="PlantGrowing.Next" value="farmDairyHungry"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmDairyHungry"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="DowngradeBlock" value="farmDairyHungry"/>
-    <property name="CropsGrown.BonusHarvestDivisor" value="999"/>
+    <property class="CropsGrown">
+      <property name="BonusHarvestDivisor" value="999"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Harvest" name="foodMilkJar" count="2,3" tag="cropHarvest"/>
     <drop event="Harvest" name="resourceLeather" count="1,1" tag="cropHarvest"/>
@@ -215,9 +255,11 @@
     <property name="Extends" value="plantedMushroom1"/>
     <property name="CreativeMode" value="Player"/>
     <property name="DescriptionKey" value="farmBeeBoxEmptyDesc"/>
-    <property name="PlantGrowing.Next" value="farmBeeBoxEmpty"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmBeeBoxEmpty"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="CanPickup" value="true"/>
     <property name="MaxDamage" value="300"/>
     <property class="UpgradeBlock">
@@ -231,11 +273,13 @@
     <property name="Extends" value="plantedMushroom2"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmBeeBoxGrowingDesc"/>
-    <property name="PlantGrowing.Next" value="farmBeeBoxReady"/>
-    <property name="PlantGrowing.GrowthRate" value="120"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
-    <property name="PlantGrowing.IsRandom" value="false"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmBeeBoxReady"/>
+      <property name="GrowthRate" value="120"/>
+      <property name="IsRandom" value="false"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Destroy" name="farmBeeBoxEmpty" count="1"/>
   </block>
@@ -243,9 +287,15 @@
     <property name="Extends" value="plantedMushroom3Harvest"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmBeeBoxReadyDesc"/>
-    <property name="PlantGrowing.Next" value="farmBeeBoxEmpty"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmBeeBoxEmpty"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="DowngradeBlock" value="farmBeeBoxEmpty"/>
-    <property name="CropsGrown.BonusHarvestDivisor" value="999"/>
+    <property class="CropsGrown">
+      <property name="BonusHarvestDivisor" value="999"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Harvest" name="foodHoney" count="2,4" tag="cropHarvest"/>
     <drop event="Destroy" name="farmBeeBoxEmpty" count="1"/>
@@ -254,9 +304,11 @@
     <property name="Extends" value="plantedMushroom1"/>
     <property name="CreativeMode" value="Player"/>
     <property name="DescriptionKey" value="fishTrapEmptyDesc"/>
-    <property name="PlantGrowing.Next" value="fishTrapEmpty"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="fishTrapEmpty"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="CanPickup" value="true"/>
     <property name="MaxDamage" value="300"/>
     <property class="UpgradeBlock">
@@ -270,11 +322,13 @@
     <property name="Extends" value="plantedMushroom2"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmFishTrapGrowingDesc"/>
-    <property name="PlantGrowing.Next" value="farmFishTrapReady"/>
-    <property name="PlantGrowing.GrowthRate" value="40"/>
-    <property name="PlantGrowing.FertileLevel" value="0"/>
-    <property name="PlantGrowing.LightLevelGrow" value="0"/>
-    <property name="PlantGrowing.IsRandom" value="false"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="farmFishTrapReady"/>
+      <property name="GrowthRate" value="40"/>
+      <property name="IsRandom" value="false"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Destroy" name="fishTrapEmpty" count="1"/>
   </block>
@@ -282,9 +336,15 @@
     <property name="Extends" value="plantedMushroom3Harvest"/>
     <property name="CreativeMode" value="None"/>
     <property name="DescriptionKey" value="farmFishTrapReadyDesc"/>
-    <property name="PlantGrowing.Next" value="fishTrapEmpty"/>
+    <property class="PlantGrowing">
+      <property name="Next" value="fishTrapEmpty"/>
+      <property name="FertileLevel" value="0"/>
+      <property name="LightLevelGrow" value="0"/>
+    </property>
     <property name="DowngradeBlock" value="fishTrapEmpty"/>
-    <property name="CropsGrown.BonusHarvestDivisor" value="999"/>
+    <property class="CropsGrown">
+      <property name="BonusHarvestDivisor" value="999"/>
+    </property>
     <property name="MaxDamage" value="300"/>
     <drop event="Harvest" name="foodRawFish" count="2,4" tag="cropHarvest"/>
     <drop event="Harvest" name="resourceFishBones" count="1,3" tag="cropHarvest"/>

@@ -47,7 +47,7 @@
     <duration value="300"/>
     <effect_group>
       <passive_effect name="HealthChangeOT" operation="base_add" value="-0.25"/>
-      <passive_effect name="StaminaRegen" operation="perc_add" value="-0.5"/>
+      <passive_effect name="StaminaChangeOT" operation="perc_add" value="-0.5"/>
       <passive_effect name="StaminaMax" operation="perc_add" value="-0.2"/>
     </effect_group>
   </buff>
@@ -70,7 +70,7 @@
     <stack_type value="replace"/>
     <duration value="600"/>
     <effect_group>
-      <passive_effect name="StaminaRegen" operation="perc_add" value="0.15"/>
+      <passive_effect name="StaminaChangeOT" operation="perc_add" value="0.15"/>
     </effect_group>
   </buff>
   <buff name="buffWRFocused" name_key="buffWRFocused" description_key="buffWRFocusedDesc" icon="ui_game_symbol_perception" icon_color="240,180,170">
@@ -78,7 +78,6 @@
     <duration value="600"/>
     <effect_group>
       <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="0.15"/>
-      <passive_effect name="SpreadMultiplierAiming" operation="perc_add" value="-0.15"/>
     </effect_group>
   </buff>
   <buff name="buffWRWellFed" name_key="buffWRWellFed" description_key="buffWRWellFedDesc" icon="ui_game_symbol_hunger" icon_color="230,200,120">
@@ -133,7 +132,7 @@
     <effect_group>
       <passive_effect name="HealthChangeOT" operation="base_add" value="3"/>
       <passive_effect name="PhysicalDamageResist" operation="base_add" value="25"/>
-      <passive_effect name="StaminaRegen" operation="perc_add" value="0.5"/>
+      <passive_effect name="StaminaChangeOT" operation="perc_add" value="0.5"/>
     </effect_group>
   </buff>
 </append>

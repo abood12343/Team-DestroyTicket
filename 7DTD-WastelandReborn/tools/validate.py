@@ -76,6 +76,16 @@ for name, where in refs:
     if name not in known and name not in groups_ok:
         errors.append(f"unknown name '{name}' ({where})")
 
+# V3 rules: no dotted property names; passive effects limited to names checked against vanilla
+KNOWN_EFFECTS = set("""HealthMax HealthChangeOT StaminaMax StaminaChangeOT WalkSpeed RunSpeed JumpStrength EntityDamage BlockDamage
+HarvestCount ReloadSpeedMultiplier DegradationMax CarryCapacity BuffResistance HypothermalResist PhysicalDamageResist""".split())
+for path in glob.glob(os.path.join(ROOT, "Mods", "*", "Config", "*.xml")):
+    for el in ET.parse(path).iter():
+        if el.tag == "property" and "." in el.get("name", ""):
+            errors.append(f"{os.path.relpath(path, ROOT)}: dotted property name '{el.get('name')}' (rejected by V3)")
+        if el.tag == "passive_effect" and el.get("name") not in KNOWN_EFFECTS:
+            errors.append(f"{os.path.relpath(path, ROOT)}: unverified passive effect '{el.get('name')}'")
+
 # localization coverage: every mod-defined item/block/buff/entity needs a key
 lockeys = set()
 for p in glob.glob(os.path.join(ROOT, "Mods", "*", "Config", "Localization.txt")):

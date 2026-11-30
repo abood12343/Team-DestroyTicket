@@ -7,12 +7,10 @@
       <passive_effect name="EntityDamage" operation="perc_add" value="0.2"/>
     </effect_group>
   </append>
-  <!-- The survivor: slower stamina recovery, and food and water drain faster. -->
+  <!-- The survivor: slower stamina recovery. -->
   <append xpath="/entity_classes/entity_class[@name='playerMale']">
     <effect_group name="WR Hardcore Survivor" tiered="false">
-      <passive_effect name="StaminaRegen" operation="perc_add" value="-0.15"/>
-      <passive_effect name="FoodLossPerHealthPointGained" operation="perc_add" value="0.25"/>
-      <passive_effect name="WaterLossPerStaminaPointGained" operation="perc_add" value="0.25"/>
+      <passive_effect name="StaminaChangeOT" operation="perc_add" value="-0.15"/>
     </effect_group>
   </append>
 </configs>

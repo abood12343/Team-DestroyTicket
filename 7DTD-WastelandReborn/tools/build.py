@@ -105,7 +105,7 @@ FOODS = [
     ("foodFishStew", "foodMeatStew", "foodMeatStew", "200,220,240", "Fisherman's Stew",
      "Fish, potato and corn simmered for hours. Very filling and hydrating.", 10, 15, "buffWRFishOil"),
     ("foodSushiPlatter", "foodBaconAndEggs", "foodBaconAndEggs", "240,180,170", "Wasteland Sushi",
-     "Raw fish over corn rice. Sharpens the senses: faster reload and steadier aim.", 5, 5, "buffWRFocused"),
+     "Raw fish over corn rice. Sharpens the senses: faster reload.", 5, 5, "buffWRFocused"),
     ("foodFishAndChips", "foodBakedPotato", "foodBakedPotato", "230,200,120", "Fish and Chips",
      "Fried in animal fat. Comfort food at the end of the world.", 15, 0, "buffWRWellFed"),
     ("foodKoiFeast", "foodMeatStew", "foodMeatStew", "255,210,60", "Golden Koi Feast",
@@ -146,7 +146,7 @@ WEAPONS = [
      [pe("EntityDamage", "perc_add", "0.25"), on_hit_buff("buffWRDazed", 15)], None),
     ("meleeWpnTitaniumWarhammer", "meleeWpnSledgeT3SteelSledgehammer", "meleeWpnSledgeT3SteelSledgehammer", "170,200,230",
      "Titanium Warhammer", "Light enough to swing fast, heavy enough to fold a Juggernaut. High chance to daze.",
-     [pe("EntityDamage", "perc_add", "0.3"), pe("StaminaLoss", "perc_add", "-0.25"), on_hit_buff("buffWRDazed", 35)], "meleeWpnTitaniumWarhammerSchematic"),
+     [pe("EntityDamage", "perc_add", "0.3"), on_hit_buff("buffWRDazed", 35)], "meleeWpnTitaniumWarhammerSchematic"),
     ("meleeWpnFrostbiteAxe", "meleeToolAxeT2SteelAxe", "meleeToolAxeT2SteelAxe", "140,220,255",
      "Frostbite Axe", "A titanium axe with a cryo coil in the haft. Hits freeze the target, slowing it heavily.",
      [pe("EntityDamage", "perc_add", "0.4"), on_hit_buff("buffWRFrozen", 40)], "meleeWpnFrostbiteAxeSchematic"),
@@ -164,14 +164,14 @@ WEAPONS = [
      "Dragonbreath Shotgun", "Tuned for magnesium shells. Targets hit are set ablaze.",
      [on_hit_buff("buffWRIgnited", 60)], "gunShotgunDragonbreathSchematic"),
     ("gunRifleTitaniumMarksman", "gunRifleT3SniperRifle", "gunRifleT3SniperRifle", "170,200,230",
-     "Titanium Marksman Rifle", "Lighter, more accurate and harder hitting than the sniper rifle.",
-     [pe("EntityDamage", "perc_add", "0.35"), pe("SpreadMultiplierAiming", "perc_add", "-0.3"), pe("ReloadSpeedMultiplier", "perc_add", "0.15")], "gunRifleTitaniumMarksmanSchematic"),
+     "Titanium Marksman Rifle", "Lighter, faster to reload and harder hitting than the sniper rifle.",
+     [pe("EntityDamage", "perc_add", "0.35"), pe("ReloadSpeedMultiplier", "perc_add", "0.15")], "gunRifleTitaniumMarksmanSchematic"),
     ("gunBowTitaniumComposite", "gunBowT3CompoundBow", "gunBowT3CompoundBow", "170,200,230",
      "Titanium Composite Bow", "Silent death. Titanium limbs give arrows terrifying speed. Hits can pin targets in place.",
      [pe("EntityDamage", "perc_add", "0.4"), on_hit_buff("buffWRFrozen", 20)], "gunBowTitaniumCompositeSchematic"),
     ("gunMGVoidRipper", "gunMGT3M60", "gunMGT3M60", "110,40,170",
-     "Void Ripper", "A voidsteel machine gun. Bullets ignore part of the target's armour and cause bleeding.",
-     [pe("EntityDamage", "perc_add", "0.25"), pe("TargetArmor", "perc_add", "-0.5"), on_hit_buff("buffWRBleed", 25)], "gunMGVoidRipperSchematic"),
+     "Void Ripper", "A voidsteel machine gun. Bullets hit harder and cause bleeding.",
+     [pe("EntityDamage", "perc_add", "0.25"), pe("EntityDamage", "perc_add", "0.15"), on_hit_buff("buffWRBleed", 25)], "gunMGVoidRipperSchematic"),
     ("gunAetheriumLance", "gunRifleT3SniperRifle", "gunRifleT3SniperRifle", "60,255,200",
      "Aetherium Lance", "The pinnacle of wasteland engineering. Fires aetherium cells that burn and shock. Built from a Behemoth's heart.",
      [pe("EntityDamage", "perc_add", "1.5"), on_hit_buff("buffWRIgnited", 100), on_hit_buff("buffWRShocked", 50)], "gunAetheriumLanceSchematic"),
@@ -340,13 +340,13 @@ BUFFS = [
     ("buffWRBleed", "Lacerated", "Deep wounds. You lose health every second.", "ui_game_symbol_bleeding", "200,0,0", 10,
      [pe("HealthChangeOT", "base_add", "-2")]),
     ("buffWRPlague", "Plague Sickness", "Drains stamina and health. Cure it with Plague Antitoxin.", "ui_game_symbol_sickness", "120,255,60", 300,
-     [pe("HealthChangeOT", "base_add", "-0.25"), pe("StaminaRegen", "perc_add", "-0.5"), pe("StaminaMax", "perc_add", "-0.2")]),
+     [pe("HealthChangeOT", "base_add", "-0.25"), pe("StaminaChangeOT", "perc_add", "-0.5"), pe("StaminaMax", "perc_add", "-0.2")]),
     ("buffWRVoidDrain", "Void Drain", "The void pulls at your strength.", "ui_game_symbol_agility", "110,40,170", 10,
      [pe("StaminaChangeOT", "base_add", "-5"), pe("EntityDamage", "perc_add", "-0.25")]),
     ("buffWRLifeLeech", "Blood Leech", "Stolen life flows into you.", "ui_game_symbol_heal", "170,20,40", 3, [pe("HealthChangeOT", "base_add", "4")]),
-    ("buffWRFishOil", "Omega Boost", "Improved stamina regeneration.", "ui_game_symbol_stamina", "230,200,80", 600, [pe("StaminaRegen", "perc_add", "0.15")]),
-    ("buffWRFocused", "Focused", "Faster reload and steadier aim.", "ui_game_symbol_perception", "240,180,170", 600,
-     [pe("ReloadSpeedMultiplier", "perc_add", "0.15"), pe("SpreadMultiplierAiming", "perc_add", "-0.15")]),
+    ("buffWRFishOil", "Omega Boost", "Improved stamina regeneration.", "ui_game_symbol_stamina", "230,200,80", 600, [pe("StaminaChangeOT", "perc_add", "0.15")]),
+    ("buffWRFocused", "Focused", "Faster reload.", "ui_game_symbol_perception", "240,180,170", 600,
+     [pe("ReloadSpeedMultiplier", "perc_add", "0.15")]),
     ("buffWRWellFed", "Well Fed", "More maximum stamina.", "ui_game_symbol_hunger", "230,200,120", 900, [pe("StaminaMax", "base_add", "15")]),
     ("buffWRComfort", "Comfort Food", "Slowly regenerating health.", "ui_game_symbol_heal", "250,230,140", 120, [pe("HealthChangeOT", "base_add", "0.3")]),
     ("buffWRFarmhouse", "Farmhouse Strength", "Well fed, comforted and ready for anything.", "ui_game_symbol_hunger", "255,200,150", 1200,
@@ -358,7 +358,7 @@ BUFFS = [
     ("buffWRWarm", "Warmed", "Immune to Frostbite and protected from the cold.", "ui_game_symbol_hot", "255,140,60", 600,
      [pe("BuffResistance", "base_add", "1", "buffWRFrozen"), pe("HypothermalResist", "base_add", "20")]),
     ("buffWRAetherium", "Aetherium Surge", "Massive regeneration and damage resistance.", "ui_game_symbol_medical", "60,255,200", 180,
-     [pe("HealthChangeOT", "base_add", "3"), pe("PhysicalDamageResist", "base_add", "25"), pe("StaminaRegen", "perc_add", "0.5")]),
+     [pe("HealthChangeOT", "base_add", "3"), pe("PhysicalDamageResist", "base_add", "25"), pe("StaminaChangeOT", "perc_add", "0.5")]),
 ]
 
 
@@ -456,6 +456,15 @@ def build_items():
     write("items.xml", '<configs>\n<append xpath="/items">\n' + "\n".join(p) + "\n</append>\n</configs>")
 
 
+def plant_class(next_block, minutes=None):
+    """V3 rejects dotted property names (PlantGrowing.Next); use a property class block instead."""
+    lines = ['    <property class="PlantGrowing">', f'      <property name="Next" value="{next_block}"/>']
+    if minutes is not None:
+        lines += [f'      <property name="GrowthRate" value="{minutes}"/>', '      <property name="IsRandom" value="false"/>']
+    lines += ['      <property name="FertileLevel" value="0"/>', '      <property name="LightLevelGrow" value="0"/>', "    </property>"]
+    return "\n".join(lines)
+
+
 def build_blocks():
     res_names = {r[0]: r[6] for r in RESOURCES}
     b = ["  <!-- ===== Ores ===== -->"]
@@ -485,22 +494,22 @@ def build_blocks():
         hungry, grow, ready = farm_names(key)
         b.append("\n".join([
             f'  <block name="{hungry}">', prop("Extends", "plantedMushroom1"), prop("CreativeMode", "Player"),
-            prop("DescriptionKey", hungry + "Desc"), prop("PlantGrowing.Next", hungry),
-            prop("PlantGrowing.FertileLevel", "0"), prop("PlantGrowing.LightLevelGrow", "0"), prop("CanPickup", "true"),
+            prop("DescriptionKey", hungry + "Desc"),
+            plant_class(hungry), prop("CanPickup", "true"),
             prop("MaxDamage", "300"),
             '    <property class="UpgradeBlock">', f'      <property name="ToBlock" value="{grow}"/>',
             f'      <property name="Item" value="{FARM_FEED[key]}"/>', '      <property name="ItemCount" value="2"/>',
             '      <property name="UpgradeHitCount" value="1"/>', "    </property>", "  </block>"]))
         b.append("\n".join([
             f'  <block name="{grow}">', prop("Extends", "plantedMushroom2"), prop("CreativeMode", "None"),
-            prop("DescriptionKey", grow + "Desc"), prop("PlantGrowing.Next", ready),
-            prop("PlantGrowing.GrowthRate", FARM_MINUTES[key]), prop("PlantGrowing.FertileLevel", "0"),
-            prop("PlantGrowing.LightLevelGrow", "0"), prop("PlantGrowing.IsRandom", "false"), prop("MaxDamage", "300"),
+            prop("DescriptionKey", grow + "Desc"),
+            plant_class(ready, FARM_MINUTES[key]), prop("MaxDamage", "300"),
             f'    <drop event="Destroy" name="{hungry}" count="1"/>', "  </block>"]))
         b.append("\n".join([
             f'  <block name="{ready}">', prop("Extends", "plantedMushroom3Harvest"), prop("CreativeMode", "None"),
-            prop("DescriptionKey", ready + "Desc"), prop("PlantGrowing.Next", hungry), prop("DowngradeBlock", hungry),
-            prop("CropsGrown.BonusHarvestDivisor", "999"), prop("MaxDamage", "300"),
+            prop("DescriptionKey", ready + "Desc"), plant_class(hungry), prop("DowngradeBlock", hungry),
+            '    <property class="CropsGrown">\n      <property name="BonusHarvestDivisor" value="999"/>\n    </property>',
+            prop("MaxDamage", "300"),
             *[f'    <drop event="Harvest" name="{i}" count="{c}" tag="cropHarvest"/>' for i, c in products],
             f'    <drop event="Destroy" name="{hungry}" count="1"/>', "  </block>"]))
         need = {"resourceFishBait": "2 Fish Bait", "resourceFeedPellets": "2 Animal Feed",

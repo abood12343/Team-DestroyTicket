@@ -390,7 +390,6 @@
     <property name="UnlockedBy" value="meleeWpnTitaniumWarhammerSchematic"/>
     <effect_group name="WR Weapon" tiered="false">
       <passive_effect name="EntityDamage" operation="perc_add" value="0.3"/>
-      <passive_effect name="StaminaLoss" operation="perc_add" value="-0.25"/>
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="35"/></triggered_effect>
     </effect_group>
   </item>
@@ -462,7 +461,6 @@
     <property name="UnlockedBy" value="gunRifleTitaniumMarksmanSchematic"/>
     <effect_group name="WR Weapon" tiered="false">
       <passive_effect name="EntityDamage" operation="perc_add" value="0.35"/>
-      <passive_effect name="SpreadMultiplierAiming" operation="perc_add" value="-0.3"/>
       <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="0.15"/>
     </effect_group>
   </item>
@@ -487,7 +485,7 @@
     <property name="UnlockedBy" value="gunMGVoidRipperSchematic"/>
     <effect_group name="WR Weapon" tiered="false">
       <passive_effect name="EntityDamage" operation="perc_add" value="0.25"/>
-      <passive_effect name="TargetArmor" operation="perc_add" value="-0.5"/>
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.15"/>
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRBleed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="25"/></triggered_effect>
     </effect_group>
   </item>

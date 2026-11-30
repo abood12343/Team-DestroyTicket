@@ -78,7 +78,7 @@ Farmhouse Strength, Legendary Feast.
 Medicine: Plague Antitoxin, Warming Tonic, Aetherium Serum.
 
 ## Hardcore Rules (optional modlet)
-Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration, and food and water drain 25 % faster.
+Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration.
 
 ## Known limits
 - **New 3D models:** new content reuses vanilla models with recoloured icons.
