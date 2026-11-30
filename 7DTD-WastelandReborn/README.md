@@ -77,6 +77,37 @@ Cooked meals give buffs on top of normal nutrition: Omega Boost, Focused, Well F
 Farmhouse Strength, Legendary Feast.
 Medicine: Plague Antitoxin, Warming Tonic, Aetherium Serum.
 
+## Geology expansion — 15 more ores
+| Ore | Biomes | Refines into (station) | Used for |
+|---|---|---|---|
+| Cassiterite (Tin) | pine, burnt forest | Tin Ingot (workbench) | Bronze |
+| Sphalerite (Zinc) | burnt forest, desert | Zinc Ingot (workbench) | Brass → mechanical parts |
+| Pentlandite (Nickel) | snow, pine | Nickel Ingot (chem) | Stainless steel |
+| Argentite (Silver) | desert, snow | Silver Bar (chem) | Solar panel kits |
+| Gold Vein | desert, wasteland | Gold Bar (chem) | Mint 250 Dukes per bar, Golden Desert Eagle |
+| Quartz | desert, snow | Silicon Wafer (chem) | Solar panel kits |
+| Spodumene (Lithium) | snow | Lithium Cell (chem) | Car batteries, solar bank, Atomic Battery |
+| Cobaltite (Cobalt) | wasteland, burnt forest | Cobalt Ingot (chem) | Batteries |
+| Wolframite (Tungsten) | snow, wasteland | Tungsten Carbide (chem) | Tungsten Pickaxe, Atomic Battery |
+| Chromite (Chromium) | burnt forest, pine | Chromium Ingot (chem) | Stainless steel |
+| Native Platinum | wasteland | Platinum Catalyst (chem) | Uranium enrichment |
+| Pitchblende (Uranium) | wasteland | Uranium Fuel Rod (chem) | **Burns you while held.** Atomic Battery |
+| Sulfur | burnt forest, desert | Sulfur Powder (workbench) | 2nd gunpowder recipe |
+| Monazite (Rare Earth) | pine, desert | Neodymium Magnet (chem) | Electrical parts, solar bank |
+| Meteoric Iron | wasteland, snow (very rare) | Meteoric Steel (workbench) | Meteoric Blade |
+
+**Alloys:** Bronze, Brass, Stainless Steel. **Solar & power (now craftable):** Solar Panel Kit → **Solar Cell**,
+**Solar Bank**, **Car Battery**, and the end-game **Atomic Battery** (powers the Atomic Warhammer).
+**New tools:** Bronze Pickaxe, Tungsten Carbide Pickaxe, Golden Desert Eagle, Meteoric Blade, Atomic Warhammer.
+
+## Before every launch: run the V3 check
+`Check-V3.ps1` compares every name the mod uses with your installed game's `Data\Config` and all other mods:
+```
+powershell -ExecutionPolicy Bypass -File Check-V3.ps1 -Game "C:\...\steamapps\common\7 Days To Die"
+```
+PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `items.xml` for **every** mod
+(missing loot tables → you fall through the world), so never skip this.
+
 ## Hardcore Rules (optional modlet)
 Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration.
 

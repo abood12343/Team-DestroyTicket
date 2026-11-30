@@ -25,4 +25,85 @@
 <append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
   <resource blockname="terrOreAetherium" prob="0.0004" rwgGenerationType="all"/>
 </append>
+<append xpath="/worldgeneration/biomes/biome[@name='pine_forest']/layers/layer[resource]">
+  <resource blockname="terrOreTin" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/layers/layer[resource]">
+  <resource blockname="terrOreTin" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/layers/layer[resource]">
+  <resource blockname="terrOreZinc" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='desert']/layers/layer[resource]">
+  <resource blockname="terrOreZinc" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='snow']/layers/layer[resource]">
+  <resource blockname="terrOreNickel" prob="0.003" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='pine_forest']/layers/layer[resource]">
+  <resource blockname="terrOreNickel" prob="0.003" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='desert']/layers/layer[resource]">
+  <resource blockname="terrOreSilver" prob="0.0022" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='snow']/layers/layer[resource]">
+  <resource blockname="terrOreSilver" prob="0.0022" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='desert']/layers/layer[resource]">
+  <resource blockname="terrOreGold" prob="0.0012" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
+  <resource blockname="terrOreGold" prob="0.0012" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='desert']/layers/layer[resource]">
+  <resource blockname="terrOreQuartz" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='snow']/layers/layer[resource]">
+  <resource blockname="terrOreQuartz" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='snow']/layers/layer[resource]">
+  <resource blockname="terrOreLithium" prob="0.0025" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
+  <resource blockname="terrOreCobalt" prob="0.0018" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/layers/layer[resource]">
+  <resource blockname="terrOreCobalt" prob="0.0018" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='snow']/layers/layer[resource]">
+  <resource blockname="terrOreTungsten" prob="0.0016" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
+  <resource blockname="terrOreTungsten" prob="0.0016" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/layers/layer[resource]">
+  <resource blockname="terrOreChromium" prob="0.0025" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='pine_forest']/layers/layer[resource]">
+  <resource blockname="terrOreChromium" prob="0.0025" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
+  <resource blockname="terrOrePlatinum" prob="0.0007" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
+  <resource blockname="terrOreUranium" prob="0.0006" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/layers/layer[resource]">
+  <resource blockname="terrOreSulfur" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='desert']/layers/layer[resource]">
+  <resource blockname="terrOreSulfur" prob="0.004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='pine_forest']/layers/layer[resource]">
+  <resource blockname="terrOreRareEarth" prob="0.0018" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='desert']/layers/layer[resource]">
+  <resource blockname="terrOreRareEarth" prob="0.0018" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='wasteland']/layers/layer[resource]">
+  <resource blockname="terrOreMeteorite" prob="0.0004" rwgGenerationType="all"/>
+</append>
+<append xpath="/worldgeneration/biomes/biome[@name='snow']/layers/layer[resource]">
+  <resource blockname="terrOreMeteorite" prob="0.0004" rwgGenerationType="all"/>
+</append>
 </configs>

@@ -212,5 +212,148 @@
     <ingredient name="resourceQueenBee" count="1"/>
     <ingredient name="resourceCloth" count="6"/>
   </recipe>
+  <recipe name="resourceTinRefined" count="1" craft_area="workbench" craft_time="20" tags="learnable">
+    <ingredient name="resourceTinOre" count="10"/>
+    <ingredient name="resourceCoal" count="2"/>
+  </recipe>
+  <recipe name="resourceZincRefined" count="1" craft_area="workbench" craft_time="20" tags="learnable">
+    <ingredient name="resourceZincOre" count="10"/>
+    <ingredient name="resourceCoal" count="2"/>
+  </recipe>
+  <recipe name="resourceNickelRefined" count="1" craft_area="chemistryStation" craft_time="40" tags="learnable">
+    <ingredient name="resourceNickelOre" count="10"/>
+    <ingredient name="resourceCoal" count="3"/>
+  </recipe>
+  <recipe name="resourceSilverRefined" count="1" craft_area="chemistryStation" craft_time="40" tags="learnable">
+    <ingredient name="resourceSilverOre" count="10"/>
+    <ingredient name="resourceAcid" count="1"/>
+  </recipe>
+  <recipe name="resourceGoldRefined" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="resourceGoldOre" count="12"/>
+    <ingredient name="resourceAcid" count="1"/>
+  </recipe>
+  <recipe name="resourceQuartzRefined" count="2" craft_area="chemistryStation" craft_time="40" tags="learnable">
+    <ingredient name="resourceQuartzOre" count="8"/>
+    <ingredient name="resourceCoal" count="2"/>
+  </recipe>
+  <recipe name="resourceLithiumRefined" count="1" craft_area="chemistryStation" craft_time="50" tags="learnable">
+    <ingredient name="resourceLithiumOre" count="8"/>
+    <ingredient name="resourceAcid" count="1"/>
+    <ingredient name="resourceScrapPolymers" count="2"/>
+  </recipe>
+  <recipe name="resourceCobaltRefined" count="1" craft_area="chemistryStation" craft_time="50" tags="learnable">
+    <ingredient name="resourceCobaltOre" count="10"/>
+    <ingredient name="resourceCoal" count="3"/>
+  </recipe>
+  <recipe name="resourceTungstenRefined" count="1" craft_area="chemistryStation" craft_time="80" tags="learnable">
+    <ingredient name="resourceTungstenOre" count="12"/>
+    <ingredient name="resourceCoal" count="6"/>
+  </recipe>
+  <recipe name="resourceChromiumRefined" count="1" craft_area="chemistryStation" craft_time="40" tags="learnable">
+    <ingredient name="resourceChromiumOre" count="10"/>
+    <ingredient name="resourceCoal" count="3"/>
+  </recipe>
+  <recipe name="resourcePlatinumRefined" count="1" craft_area="chemistryStation" craft_time="120" tags="learnable">
+    <ingredient name="resourcePlatinumOre" count="10"/>
+    <ingredient name="resourceAcid" count="2"/>
+  </recipe>
+  <recipe name="resourceUraniumRefined" count="1" craft_area="chemistryStation" craft_time="180" tags="learnable">
+    <ingredient name="resourceUraniumOre" count="10"/>
+    <ingredient name="resourceAcid" count="3"/>
+    <ingredient name="resourcePlatinumRefined" count="1"/>
+  </recipe>
+  <recipe name="resourceSulfurRefined" count="4" craft_area="workbench" craft_time="10" tags="learnable">
+    <ingredient name="resourceSulfurOre" count="4"/>
+  </recipe>
+  <recipe name="resourceRareEarthRefined" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="resourceRareEarthOre" count="10"/>
+    <ingredient name="resourceAcid" count="1"/>
+  </recipe>
+  <recipe name="resourceMeteoriteRefined" count="1" craft_area="workbench" craft_time="120" tags="learnable">
+    <ingredient name="resourceMeteoriteOre" count="6"/>
+    <ingredient name="resourceForgedSteel" count="2"/>
+    <ingredient name="resourceCoal" count="4"/>
+  </recipe>
+  <recipe name="resourceBronzeIngot" count="2" craft_area="workbench" craft_time="20" tags="learnable">
+    <ingredient name="resourceCopperWire" count="3"/>
+    <ingredient name="resourceTinRefined" count="1"/>
+  </recipe>
+  <recipe name="resourceBrassIngot" count="2" craft_area="workbench" craft_time="20" tags="learnable">
+    <ingredient name="resourceCopperWire" count="3"/>
+    <ingredient name="resourceZincRefined" count="1"/>
+  </recipe>
+  <recipe name="resourceStainlessSteel" count="2" craft_area="workbench" craft_time="40" tags="learnable">
+    <ingredient name="resourceForgedSteel" count="2"/>
+    <ingredient name="resourceChromiumRefined" count="1"/>
+    <ingredient name="resourceNickelRefined" count="1"/>
+  </recipe>
+  <recipe name="resourceGunPowder" count="6" craft_area="chemistryStation" craft_time="10" tags="learnable">
+    <ingredient name="resourceSulfurRefined" count="2"/>
+    <ingredient name="resourceCoal" count="2"/>
+  </recipe>
+  <recipe name="resourceElectricParts" count="3" craft_area="workbench" craft_time="25" tags="learnable">
+    <ingredient name="resourceRareEarthRefined" count="1"/>
+    <ingredient name="resourceCopperWire" count="2"/>
+    <ingredient name="resourceScrapPolymers" count="2"/>
+  </recipe>
+  <recipe name="resourceMechanicalParts" count="4" craft_area="workbench" craft_time="25" tags="learnable">
+    <ingredient name="resourceBrassIngot" count="1"/>
+    <ingredient name="resourceSpring" count="1"/>
+  </recipe>
+  <recipe name="casinoCoin" count="250" craft_area="workbench" craft_time="30" tags="learnable">
+    <ingredient name="resourceGoldRefined" count="1"/>
+  </recipe>
+  <recipe name="resourceSolarPanelKit" count="1" craft_area="workbench" craft_time="120" tags="learnable">
+    <ingredient name="resourceQuartzRefined" count="4"/>
+    <ingredient name="resourceSilverRefined" count="1"/>
+    <ingredient name="resourceCopperWire" count="4"/>
+    <ingredient name="resourceScrapPolymers" count="4"/>
+  </recipe>
+  <recipe name="solarCell" count="1" craft_area="workbench" craft_time="180" tags="learnable">
+    <ingredient name="resourceSolarPanelKit" count="1"/>
+    <ingredient name="resourceElectricParts" count="4"/>
+  </recipe>
+  <recipe name="solarbank" count="1" craft_area="workbench" craft_time="300" tags="learnable">
+    <ingredient name="resourceStainlessSteel" count="10"/>
+    <ingredient name="resourceElectricParts" count="15"/>
+    <ingredient name="resourceRareEarthRefined" count="4"/>
+    <ingredient name="resourceLithiumRefined" count="4"/>
+  </recipe>
+  <recipe name="carBattery" count="1" craft_area="workbench" craft_time="90" tags="learnable">
+    <ingredient name="resourceLithiumRefined" count="4"/>
+    <ingredient name="resourceCobaltRefined" count="1"/>
+    <ingredient name="resourceScrapPolymers" count="4"/>
+  </recipe>
+  <recipe name="resourceAtomicBattery" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="resourceUraniumRefined" count="2"/>
+    <ingredient name="resourceTungstenRefined" count="2"/>
+    <ingredient name="resourceLithiumRefined" count="4"/>
+    <ingredient name="resourceElectricParts" count="10"/>
+  </recipe>
+  <recipe name="meleeToolBronzePickaxe" count="1" craft_area="workbench" craft_time="60" tags="learnable">
+    <ingredient name="resourceBronzeIngot" count="6"/>
+    <ingredient name="resourceWood" count="6"/>
+    <ingredient name="resourceLeather" count="2"/>
+  </recipe>
+  <recipe name="meleeToolTungstenPickaxe" count="1" craft_area="workbench" craft_time="180" tags="learnable">
+    <ingredient name="resourceTungstenRefined" count="6"/>
+    <ingredient name="resourceStainlessSteel" count="4"/>
+    <ingredient name="resourceLeather" count="4"/>
+  </recipe>
+  <recipe name="gunHandgunGoldenRevolver" count="1" craft_area="workbench" craft_time="120" tags="learnable">
+    <ingredient name="resourceGoldRefined" count="4"/>
+    <ingredient name="resourceStainlessSteel" count="4"/>
+    <ingredient name="resourceMechanicalParts" count="6"/>
+    <ingredient name="resourceSpring" count="2"/>
+  </recipe>
+  <recipe name="meleeWpnMeteoricBlade" count="1" craft_area="workbench" craft_time="240" tags="learnable">
+    <ingredient name="resourceMeteoriteRefined" count="6"/>
+    <ingredient name="resourceLeather" count="4"/>
+  </recipe>
+  <recipe name="meleeWpnAtomicHammer" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="resourceAtomicBattery" count="1"/>
+    <ingredient name="resourceTungstenRefined" count="8"/>
+    <ingredient name="resourceStainlessSteel" count="6"/>
+  </recipe>
 </append>
 </configs>

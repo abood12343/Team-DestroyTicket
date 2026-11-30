@@ -35,6 +35,126 @@
     <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
     <drop event="Destroy" name="resourceAetheriumCrystal" count="2" prob="0.5"/>
   </block>
+  <block name="terrOreTin">
+    <property name="Extends" value="terrOreLead"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreTinDesc"/>
+    <drop event="Harvest" name="resourceTinOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceTinOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreZinc">
+    <property name="Extends" value="terrOreLead"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreZincDesc"/>
+    <drop event="Harvest" name="resourceZincOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceZincOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreNickel">
+    <property name="Extends" value="terrOreIron"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreNickelDesc"/>
+    <drop event="Harvest" name="resourceNickelOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceNickelOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreSilver">
+    <property name="Extends" value="terrOreIron"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreSilverDesc"/>
+    <drop event="Harvest" name="resourceSilverOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceSilverOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreGold">
+    <property name="Extends" value="terrOreIron"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreGoldDesc"/>
+    <drop event="Harvest" name="resourceGoldOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceGoldOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreQuartz">
+    <property name="Extends" value="terrOrePotassiumNitrate"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreQuartzDesc"/>
+    <drop event="Harvest" name="resourceQuartzOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceQuartzOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreLithium">
+    <property name="Extends" value="terrOrePotassiumNitrate"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreLithiumDesc"/>
+    <drop event="Harvest" name="resourceLithiumOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceLithiumOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreCobalt">
+    <property name="Extends" value="terrOreIron"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreCobaltDesc"/>
+    <drop event="Harvest" name="resourceCobaltOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceCobaltOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreTungsten">
+    <property name="Extends" value="terrOreCoal"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreTungstenDesc"/>
+    <drop event="Harvest" name="resourceTungstenOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceTungstenOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreChromium">
+    <property name="Extends" value="terrOreCoal"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreChromiumDesc"/>
+    <drop event="Harvest" name="resourceChromiumOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceChromiumOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOrePlatinum">
+    <property name="Extends" value="terrOreIron"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOrePlatinumDesc"/>
+    <drop event="Harvest" name="resourcePlatinumOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourcePlatinumOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreUranium">
+    <property name="Extends" value="terrOreCoal"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreUraniumDesc"/>
+    <drop event="Harvest" name="resourceUraniumOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceUraniumOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreSulfur">
+    <property name="Extends" value="terrOrePotassiumNitrate"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreSulfurDesc"/>
+    <drop event="Harvest" name="resourceSulfurOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceSulfurOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreRareEarth">
+    <property name="Extends" value="terrOreLead"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreRareEarthDesc"/>
+    <drop event="Harvest" name="resourceRareEarthOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceRareEarthOre" count="2" prob="0.5"/>
+  </block>
+  <block name="terrOreMeteorite">
+    <property name="Extends" value="terrOreIron"/>
+    <property name="CreativeMode" value="Dev"/>
+    <property name="DescriptionKey" value="terrOreMeteoriteDesc"/>
+    <drop event="Harvest" name="resourceMeteoriteOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
+    <drop event="Destroy" name="resourceMeteoriteOre" count="2" prob="0.5"/>
+  </block>
   <!-- ===== Fishing: place a chum pile in water and strike it with a rod or harpoon ===== -->
   <block name="fishChumPile">
     <property name="Extends" value="terrGravel"/>

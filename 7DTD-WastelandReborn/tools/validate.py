@@ -22,7 +22,7 @@ workbench chemistryStation campfire toolCookingPot toolCookingGrill
 zombieMoeRadiated zombieSoldierRadiated zombieFatCopRadiated zombieSoldierFeral zombieNurseFeral zombieWightRadiated
 zombieSpiderRadiated zombieUtilityWorker zombieFatHawaiianRadiated EntityLootContainerStrong
 animalChicken animalRabbit animalBoar animalDoe
-buffInjuryInfection01 buffInjuryInfection02 qualBaseTemplate groupBirdnest
+buffInjuryInfection01 buffInjuryInfection02 casinoCoin solarCell solarbank carBattery resourcePotassiumNitratePowder qualBaseTemplate groupBirdnest
 """.split())
 
 errors = []

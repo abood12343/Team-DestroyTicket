@@ -129,6 +129,327 @@
     <property name="Stacknumber" value="50"/>
     <property name="EconomicValue" value="80"/>
   </item>
+  <item name="resourceTinOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="190,190,170"/>
+    <property name="DescriptionKey" value="resourceTinOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceTinRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="190,190,170"/>
+    <property name="DescriptionKey" value="resourceTinRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceZincOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="150,140,90"/>
+    <property name="DescriptionKey" value="resourceZincOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceZincRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="150,140,90"/>
+    <property name="DescriptionKey" value="resourceZincRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceNickelOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="170,160,110"/>
+    <property name="DescriptionKey" value="resourceNickelOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceNickelRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="170,160,110"/>
+    <property name="DescriptionKey" value="resourceNickelRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceSilverOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="200,200,210"/>
+    <property name="DescriptionKey" value="resourceSilverOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceSilverRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="200,200,210"/>
+    <property name="DescriptionKey" value="resourceSilverRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceGoldOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="255,200,40"/>
+    <property name="DescriptionKey" value="resourceGoldOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceGoldRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="255,200,40"/>
+    <property name="DescriptionKey" value="resourceGoldRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceQuartzOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="240,240,255"/>
+    <property name="DescriptionKey" value="resourceQuartzOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceQuartzRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="240,240,255"/>
+    <property name="DescriptionKey" value="resourceQuartzRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceLithiumOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="220,180,220"/>
+    <property name="DescriptionKey" value="resourceLithiumOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceLithiumRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="220,180,220"/>
+    <property name="DescriptionKey" value="resourceLithiumRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceCobaltOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="80,110,220"/>
+    <property name="DescriptionKey" value="resourceCobaltOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceCobaltRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="80,110,220"/>
+    <property name="DescriptionKey" value="resourceCobaltRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceTungstenOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="resourceTungstenOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceTungstenRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="resourceTungstenRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceChromiumOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="90,100,90"/>
+    <property name="DescriptionKey" value="resourceChromiumOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceChromiumRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="90,100,90"/>
+    <property name="DescriptionKey" value="resourceChromiumRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourcePlatinumOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="220,225,235"/>
+    <property name="DescriptionKey" value="resourcePlatinumOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourcePlatinumRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="220,225,235"/>
+    <property name="DescriptionKey" value="resourcePlatinumRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceUraniumOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="120,255,80"/>
+    <property name="DescriptionKey" value="resourceUraniumOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+    <effect_group name="WR Held Effect" tiered="false">
+      <passive_effect name="HealthChangeOT" operation="base_add" value="-0.5"/>
+    </effect_group>
+  </item>
+  <item name="resourceUraniumRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="120,255,80"/>
+    <property name="DescriptionKey" value="resourceUraniumRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+    <effect_group name="WR Held Effect" tiered="false">
+      <passive_effect name="HealthChangeOT" operation="base_add" value="-1"/>
+    </effect_group>
+  </item>
+  <item name="resourceSulfurOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="240,220,60"/>
+    <property name="DescriptionKey" value="resourceSulfurOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceSulfurRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="240,220,60"/>
+    <property name="DescriptionKey" value="resourceSulfurRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceRareEarthOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="180,120,90"/>
+    <property name="DescriptionKey" value="resourceRareEarthOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceRareEarthRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="180,120,90"/>
+    <property name="DescriptionKey" value="resourceRareEarthRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceMeteoriteOre">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceRockSmall"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="resourceMeteoriteOreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="6000"/>
+    <property name="EconomicValue" value="6"/>
+  </item>
+  <item name="resourceMeteoriteRefined">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="resourceMeteoriteRefinedDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="40"/>
+  </item>
+  <item name="resourceBronzeIngot">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="205,127,50"/>
+    <property name="DescriptionKey" value="resourceBronzeIngotDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="30"/>
+  </item>
+  <item name="resourceBrassIngot">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="225,190,80"/>
+    <property name="DescriptionKey" value="resourceBrassIngotDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="30"/>
+  </item>
+  <item name="resourceStainlessSteel">
+    <property name="Extends" value="resourceForgedSteel"/>
+    <property name="CustomIcon" value="resourceForgedSteel"/>
+    <property name="CustomIconTint" value="210,215,220"/>
+    <property name="DescriptionKey" value="resourceStainlessSteelDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="500"/>
+    <property name="EconomicValue" value="80"/>
+  </item>
+  <item name="resourceSolarPanelKit">
+    <property name="Extends" value="resourceElectricParts"/>
+    <property name="CustomIcon" value="resourceElectricParts"/>
+    <property name="CustomIconTint" value="60,90,200"/>
+    <property name="DescriptionKey" value="resourceSolarPanelKitDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="50"/>
+    <property name="EconomicValue" value="300"/>
+  </item>
+  <item name="resourceAtomicBattery">
+    <property name="Extends" value="resourceElectricParts"/>
+    <property name="CustomIcon" value="resourceElectricParts"/>
+    <property name="CustomIconTint" value="120,255,80"/>
+    <property name="DescriptionKey" value="resourceAtomicBatteryDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="10"/>
+    <property name="EconomicValue" value="4000"/>
+  </item>
   <!-- ===== Food (base nutrition inherited from the vanilla parent, bonuses added) ===== -->
   <item name="foodRawFish">
     <property name="Extends" value="foodRawMeat"/>
@@ -503,6 +824,61 @@
       <passive_effect name="EntityDamage" operation="perc_add" value="1.5"/>
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRIgnited"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="100"/></triggered_effect>
       <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRShocked"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="meleeToolBronzePickaxe">
+    <property name="Extends" value="meleeToolPickT2SteelPickaxe"/>
+    <property name="CustomIcon" value="meleeToolPickT2SteelPickaxe"/>
+    <property name="CustomIconTint" value="205,127,50"/>
+    <property name="DescriptionKey" value="meleeToolBronzePickaxeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="BlockDamage" operation="perc_add" value="-0.15"/>
+    </effect_group>
+  </item>
+  <item name="meleeToolTungstenPickaxe">
+    <property name="Extends" value="meleeToolPickT2SteelPickaxe"/>
+    <property name="CustomIcon" value="meleeToolPickT2SteelPickaxe"/>
+    <property name="CustomIconTint" value="70,70,80"/>
+    <property name="DescriptionKey" value="meleeToolTungstenPickaxeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="BlockDamage" operation="perc_add" value="1.0"/>
+      <passive_effect name="HarvestCount" operation="perc_add" value="0.4" tags="oreWoodHarvest"/>
+    </effect_group>
+  </item>
+  <item name="gunHandgunGoldenRevolver">
+    <property name="Extends" value="gunHandgunT2Magnum44"/>
+    <property name="CustomIcon" value="gunHandgunT2Magnum44"/>
+    <property name="CustomIconTint" value="255,200,40"/>
+    <property name="DescriptionKey" value="gunHandgunGoldenRevolverDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.3"/>
+    </effect_group>
+  </item>
+  <item name="meleeWpnMeteoricBlade">
+    <property name="Extends" value="meleeWpnBladeT3Machete"/>
+    <property name="CustomIcon" value="meleeWpnBladeT3Machete"/>
+    <property name="CustomIconTint" value="120,90,140"/>
+    <property name="DescriptionKey" value="meleeWpnMeteoricBladeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.9"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRBleed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="meleeWpnAtomicHammer">
+    <property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer"/>
+    <property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer"/>
+    <property name="CustomIconTint" value="120,255,80"/>
+    <property name="DescriptionKey" value="meleeWpnAtomicHammerDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Weapon" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.0"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRIgnited"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRShocked"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="40"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
     </effect_group>
   </item>
   <!-- ===== Schematics ===== -->

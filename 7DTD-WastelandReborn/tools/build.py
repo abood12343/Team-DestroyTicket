@@ -362,6 +362,132 @@ BUFFS = [
 ]
 
 
+# ===========================================================================
+# GEOLOGY EXPANSION: 15 more ores, 15 refined materials, solar & power chain
+# Only vanilla parents that already loaded cleanly on V3 are used for blocks
+# (terrOreIron/Lead/Coal/PotassiumNitrate) and items (resourceRockSmall,
+# resourceForgedSteel, resourceElectricParts). Run tools/Check-V3.ps1 on the
+# player's PC before launching to verify every vanilla name against V3.
+# ===========================================================================
+_GEO = [
+    # key, english ore name, base block, icon tint, biomes, prob, ore desc, refined key, refined english, refined desc, refined base
+    ("Tin", "Cassiterite (Tin Ore)", "terrOreLead", "190,190,170", ["pine_forest", "burnt_forest"], 0.004,
+     "Heavy brown crystals of tin oxide.", "Tin Ingot", "Soft white metal. Alloy it with copper to make bronze."),
+    ("Zinc", "Sphalerite (Zinc Ore)", "terrOreLead", "150,140,90", ["burnt_forest", "desert"], 0.004,
+     "Resinous zinc sulfide ore.", "Zinc Ingot", "Alloy it with copper to make brass, the metal of cartridges."),
+    ("Nickel", "Pentlandite (Nickel Ore)", "terrOreIron", "170,160,110", ["snow", "pine_forest"], 0.003,
+     "Bronze-yellow nickel ore.", "Nickel Ingot", "Corrosion resistant. Needed for stainless steel and batteries."),
+    ("Silver", "Argentite (Silver Ore)", "terrOreIron", "200,200,210", ["desert", "snow"], 0.0022,
+     "Dark ore that streaks silver when scratched.", "Silver Bar", "The best electrical conductor. Needed for solar cells."),
+    ("Gold", "Gold Vein", "terrOreIron", "255,200,40", ["desert", "wasteland"], 0.0012,
+     "Quartz threaded with real gold.", "Gold Bar", "Traders value it above anything. Mint it into Dukes at a workbench."),
+    ("Quartz", "Quartz Crystal", "terrOrePotassiumNitrate", "240,240,255", ["desert", "snow"], 0.004,
+     "Clear silica crystals.", "Silicon Wafer", "Purified silicon, sliced thin. The heart of every solar cell."),
+    ("Lithium", "Spodumene (Lithium Ore)", "terrOrePotassiumNitrate", "220,180,220", ["snow"], 0.0025,
+     "Pale pink lithium-bearing crystals.", "Lithium Cell", "A rechargeable lithium cell. Build batteries from these."),
+    ("Cobalt", "Cobaltite (Cobalt Ore)", "terrOreIron", "80,110,220", ["wasteland", "burnt_forest"], 0.0018,
+     "Silver-pink ore with a blue bloom.", "Cobalt Ingot", "Hard, heat-resistant metal for high-tier alloys and batteries."),
+    ("Tungsten", "Wolframite (Tungsten Ore)", "terrOreCoal", "70,70,80", ["snow", "wasteland"], 0.0016,
+     "Very heavy black ore.", "Tungsten Carbide", "Nearly as hard as diamond. Makes the best drill bits and armour plates."),
+    ("Chromium", "Chromite (Chromium Ore)", "terrOreCoal", "90,100,90", ["burnt_forest", "pine_forest"], 0.0025,
+     "Black metallic chromium ore.", "Chromium Ingot", "Add to steel and nickel for stainless steel."),
+    ("Platinum", "Native Platinum", "terrOreIron", "220,225,235", ["wasteland"], 0.0007,
+     "Rare grains of native platinum.", "Platinum Catalyst", "A catalytic mesh that doubles chemistry output. Needed for fuel rods and serums."),
+    ("Uranium", "Pitchblende (Uranium Ore)", "terrOreCoal", "120,255,80", ["wasteland"], 0.0006,
+     "Radioactive. Holding it in your hand slowly burns you.", "Uranium Fuel Rod", "Enriched fuel rod. Radioactive while held. Powers the Atomic Battery."),
+    ("Sulfur", "Sulfur Deposit", "terrOrePotassiumNitrate", "240,220,60", ["burnt_forest", "desert"], 0.004,
+     "Yellow brimstone crystals that smell of rotten eggs.", "Sulfur Powder", "Ground sulfur. A second recipe for gunpowder."),
+    ("RareEarth", "Monazite (Rare Earth Ore)", "terrOreLead", "180,120,90", ["pine_forest", "desert"], 0.0018,
+     "Reddish ore rich in neodymium.", "Neodymium Magnet", "An extremely strong magnet. Needed for motors, generators and electronics."),
+    ("Meteorite", "Meteoric Iron", "terrOreIron", "120,90,140", ["wasteland", "snow"], 0.0004,
+     "Iron that fell from the sky. Very rare.", "Meteoric Steel", "Steel forged from meteoric iron. Legendary blades are made from it."),
+]
+
+ITEM_EFFECTS = {}
+for (k, ore_en, base, tint, biomes, prob, ore_desc, ref_en, ref_desc) in _GEO:
+    ore_item, ref_item, block = f"resource{k}Ore", f"resource{k}Refined", f"terrOre{k}"
+    RESOURCES.append((ore_item, "resourceRockSmall", "resourceRockSmall", tint, 6000, 6, ore_en, ore_desc))
+    RESOURCES.append((ref_item, "resourceForgedSteel", "resourceForgedSteel", tint, 500, 40, ref_en, ref_desc))
+    ORES.append((block, base, ore_item, biomes, prob, ore_en))
+
+# Uranium burns while held
+ITEM_EFFECTS["resourceUraniumOre"] = [pe("HealthChangeOT", "base_add", "-0.5")]
+ITEM_EFFECTS["resourceUraniumRefined"] = [pe("HealthChangeOT", "base_add", "-1")]
+
+# Craftable components from the new metals
+RESOURCES += [
+    ("resourceBronzeIngot", "resourceForgedSteel", "resourceForgedSteel", "205,127,50", 500, 30,
+     "Bronze Ingot", "Copper and tin. Tougher than iron and doesn't rust."),
+    ("resourceBrassIngot", "resourceForgedSteel", "resourceForgedSteel", "225,190,80", 500, 30,
+     "Brass Ingot", "Copper and zinc. Used for casings and precision parts."),
+    ("resourceStainlessSteel", "resourceForgedSteel", "resourceForgedSteel", "210,215,220", 500, 80,
+     "Stainless Steel", "Steel, chromium and nickel. Takes much longer to wear down."),
+    ("resourceSolarPanelKit", "resourceElectricParts", "resourceElectricParts", "60,90,200", 50, 300,
+     "Solar Panel Kit", "Silicon wafers in a silver grid, sealed under glass. Assemble solar cells from it."),
+    ("resourceAtomicBattery", "resourceElectricParts", "resourceElectricParts", "120,255,80", 10, 4000,
+     "Atomic Battery", "A sealed uranium decay cell. Unlocks the strongest power gear and end-game weapons."),
+]
+
+RECIPES += [
+    # refining (chemistry station for exotic metals, workbench for simple ones)
+    ("resourceTinRefined", 1, "workbench", 20, None, [("resourceTinOre", 10), ("resourceCoal", 2)]),
+    ("resourceZincRefined", 1, "workbench", 20, None, [("resourceZincOre", 10), ("resourceCoal", 2)]),
+    ("resourceNickelRefined", 1, "chemistryStation", 40, None, [("resourceNickelOre", 10), ("resourceCoal", 3)]),
+    ("resourceSilverRefined", 1, "chemistryStation", 40, None, [("resourceSilverOre", 10), ("resourceAcid", 1)]),
+    ("resourceGoldRefined", 1, "chemistryStation", 60, None, [("resourceGoldOre", 12), ("resourceAcid", 1)]),
+    ("resourceQuartzRefined", 2, "chemistryStation", 40, None, [("resourceQuartzOre", 8), ("resourceCoal", 2)]),
+    ("resourceLithiumRefined", 1, "chemistryStation", 50, None, [("resourceLithiumOre", 8), ("resourceAcid", 1), ("resourceScrapPolymers", 2)]),
+    ("resourceCobaltRefined", 1, "chemistryStation", 50, None, [("resourceCobaltOre", 10), ("resourceCoal", 3)]),
+    ("resourceTungstenRefined", 1, "chemistryStation", 80, None, [("resourceTungstenOre", 12), ("resourceCoal", 6)]),
+    ("resourceChromiumRefined", 1, "chemistryStation", 40, None, [("resourceChromiumOre", 10), ("resourceCoal", 3)]),
+    ("resourcePlatinumRefined", 1, "chemistryStation", 120, None, [("resourcePlatinumOre", 10), ("resourceAcid", 2)]),
+    ("resourceUraniumRefined", 1, "chemistryStation", 180, None, [("resourceUraniumOre", 10), ("resourceAcid", 3), ("resourcePlatinumRefined", 1)]),
+    ("resourceSulfurRefined", 4, "workbench", 10, None, [("resourceSulfurOre", 4)]),
+    ("resourceRareEarthRefined", 1, "chemistryStation", 60, None, [("resourceRareEarthOre", 10), ("resourceAcid", 1)]),
+    ("resourceMeteoriteRefined", 1, "workbench", 120, None, [("resourceMeteoriteOre", 6), ("resourceForgedSteel", 2), ("resourceCoal", 4)]),
+    # alloys
+    ("resourceBronzeIngot", 2, "workbench", 20, None, [("resourceCopperWire", 3), ("resourceTinRefined", 1)]),
+    ("resourceBrassIngot", 2, "workbench", 20, None, [("resourceCopperWire", 3), ("resourceZincRefined", 1)]),
+    ("resourceStainlessSteel", 2, "workbench", 40, None, [("resourceForgedSteel", 2), ("resourceChromiumRefined", 1), ("resourceNickelRefined", 1)]),
+    # uses of the new metals in vanilla systems
+    ("resourceGunPowder", 6, "chemistryStation", 10, None, [("resourceSulfurRefined", 2), ("resourceCoal", 2)]),
+    ("resourceElectricParts", 3, "workbench", 25, None, [("resourceRareEarthRefined", 1), ("resourceCopperWire", 2), ("resourceScrapPolymers", 2)]),
+    ("resourceMechanicalParts", 4, "workbench", 25, None, [("resourceBrassIngot", 1), ("resourceSpring", 1)]),
+    ("casinoCoin", 250, "workbench", 30, None, [("resourceGoldRefined", 1)]),
+    # SOLAR & POWER: make trader-only solar gear craftable
+    ("resourceSolarPanelKit", 1, "workbench", 120, None, [("resourceQuartzRefined", 4), ("resourceSilverRefined", 1), ("resourceCopperWire", 4), ("resourceScrapPolymers", 4)]),
+    ("solarCell", 1, "workbench", 180, None, [("resourceSolarPanelKit", 1), ("resourceElectricParts", 4)]),
+    ("solarbank", 1, "workbench", 300, None, [("resourceStainlessSteel", 10), ("resourceElectricParts", 15), ("resourceRareEarthRefined", 4), ("resourceLithiumRefined", 4)]),
+    ("carBattery", 1, "workbench", 90, None, [("resourceLithiumRefined", 4), ("resourceCobaltRefined", 1), ("resourceScrapPolymers", 4)]),
+    ("resourceAtomicBattery", 1, "workbench", 600, None, [("resourceUraniumRefined", 2), ("resourceTungstenRefined", 2), ("resourceLithiumRefined", 4), ("resourceElectricParts", 10)]),
+]
+
+# Tools & weapons from the new metals
+WEAPONS += [
+    ("meleeToolBronzePickaxe", "meleeToolPickT2SteelPickaxe", "meleeToolPickT2SteelPickaxe", "205,127,50",
+     "Bronze Pickaxe", "An early pickaxe that mines a little better than iron.",
+     [pe("BlockDamage", "perc_add", "-0.15")], None),
+    ("meleeToolTungstenPickaxe", "meleeToolPickT2SteelPickaxe", "meleeToolPickT2SteelPickaxe", "70,70,80",
+     "Tungsten Carbide Pickaxe", "Chews through stone and ore at twice the speed of steel.",
+     [pe("BlockDamage", "perc_add", "1.0"), pe("HarvestCount", "perc_add", "0.4", "oreWoodHarvest")], None),
+    ("gunHandgunGoldenRevolver", "gunHandgunT2Magnum44", "gunHandgunT2Magnum44", "255,200,40",
+     "Golden Desert Eagle", "Gold-plated stainless revolver. Heavier hits, and traders pay a fortune for it.",
+     [pe("EntityDamage", "perc_add", "0.3")], None),
+    ("meleeWpnMeteoricBlade", "meleeWpnBladeT3Machete", "meleeWpnBladeT3Machete", "120,90,140",
+     "Meteoric Blade", "A blade forged from fallen star-iron. Huge damage and frequent bleeding.",
+     [pe("EntityDamage", "perc_add", "0.9"), on_hit_buff("buffWRBleed", 50)], None),
+    ("meleeWpnAtomicHammer", "meleeWpnSledgeT3SteelSledgehammer", "meleeWpnSledgeT3SteelSledgehammer", "120,255,80",
+     "Atomic Warhammer", "A tungsten hammer with an atomic battery in the head. Hits burn, shock and daze.",
+     [pe("EntityDamage", "perc_add", "1.0"), on_hit_buff("buffWRIgnited", 50), on_hit_buff("buffWRShocked", 40), on_hit_buff("buffWRDazed", 50)], None),
+]
+RECIPES += [
+    ("meleeToolBronzePickaxe", 1, "workbench", 60, None, [("resourceBronzeIngot", 6), ("resourceWood", 6), ("resourceLeather", 2)]),
+    ("meleeToolTungstenPickaxe", 1, "workbench", 180, None, [("resourceTungstenRefined", 6), ("resourceStainlessSteel", 4), ("resourceLeather", 4)]),
+    ("gunHandgunGoldenRevolver", 1, "workbench", 120, None, [("resourceGoldRefined", 4), ("resourceStainlessSteel", 4), ("resourceMechanicalParts", 6), ("resourceSpring", 2)]),
+    ("meleeWpnMeteoricBlade", 1, "workbench", 240, None, [("resourceMeteoriteRefined", 6), ("resourceLeather", 4)]),
+    ("meleeWpnAtomicHammer", 1, "workbench", 600, None, [("resourceAtomicBattery", 1), ("resourceTungstenRefined", 8), ("resourceStainlessSteel", 6)]),
+]
+
 # ---------------------------------------------------------------------------
 # Writers
 # ---------------------------------------------------------------------------
@@ -389,7 +515,8 @@ def item_block(name, extends, icon, tint, extra=(), groups=()):
 def build_items():
     p = ["  <!-- ===== Resources ===== -->"]
     for (n, ext, icon, tint, stack, val, en, desc) in RESOURCES:
-        p.append(item_block(n, ext, icon, tint, [prop("Stacknumber", stack), prop("EconomicValue", val)]))
+        groups = [effect_group("WR Held Effect", ITEM_EFFECTS[n])] if n in ITEM_EFFECTS else []
+        p.append(item_block(n, ext, icon, tint, [prop("Stacknumber", stack), prop("EconomicValue", val)], groups))
         loc(n, en); loc(n + "Desc", desc)
 
     p.append("  <!-- ===== Food (base nutrition inherited from the vanilla parent, bonuses added) ===== -->")
