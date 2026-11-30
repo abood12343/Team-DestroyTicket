@@ -225,8 +225,8 @@
     </effect_group>
   </item>
   <item name="foodCustard">
-    <property name="Extends" value="foodBoiledEgg"/>
-    <property name="CustomIcon" value="foodBoiledEgg"/>
+    <property name="Extends" value="foodBaconAndEggs"/>
+    <property name="CustomIcon" value="foodBaconAndEggs"/>
     <property name="CustomIconTint" value="250,230,140"/>
     <property name="DescriptionKey" value="foodCustardDesc"/>
     <property name="CreativeMode" value="Player"/>

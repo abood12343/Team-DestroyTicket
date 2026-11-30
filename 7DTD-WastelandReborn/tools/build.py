@@ -114,7 +114,7 @@ FOODS = [
      "Fresh milk from a tamed doe. Hydrating and slightly nourishing.", 5, 0, None),
     ("foodCheeseWheel", "foodBakedPotato", "foodBakedPotato", "250,220,90", "Aged Cheese",
      "Milk aged with salt and patience. Keeps you full for a long time.", 20, -5, "buffWRWellFed"),
-    ("foodCustard", "foodBoiledEgg", "foodBoiledEgg", "250,230,140", "Egg Custard",
+    ("foodCustard", "foodBaconAndEggs", "foodBaconAndEggs", "250,230,140", "Egg Custard",
      "Eggs, milk and honey. Restores health over time.", 10, 5, "buffWRComfort"),
     ("foodFarmBreakfast", "foodBaconAndEggs", "foodBaconAndEggs", "255,200,150", "Farmhouse Breakfast",
      "Eggs, meat, cheese and milk. The best start a survivor can get.", 25, 10, "buffWRFarmhouse"),
