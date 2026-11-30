@@ -1,0 +1,108 @@
+# Wasteland Reborn — a 7 Days to Die overhaul
+
+An XML-only overhaul modlet for **7 Days to Die V1.x / V2.x**. It needs no DLL, so it
+runs with EAC on and works on dedicated servers (install it on server **and** clients).
+
+## Install
+1. Copy `Mods/WastelandReborn` into your game's `Mods` folder
+   (`…/steamapps/common/7 Days To Die/Mods/`). Create the folder if it doesn't exist.
+2. Optional: also copy `Mods/WastelandReborn_Hardcore` for the harder ruleset.
+3. **Start a new world.** New ores are placed when the world is generated, so existing
+   worlds won't get them (everything else works on existing saves).
+
+## The progression — five tiers, no shortcuts
+| Tier | Material | Where it comes from | Refined at | Gate |
+|---|---|---|---|---|
+| T0 | Scrap, wood, fibre | Everywhere | Backpack | — |
+| T1 | **Copper** → Copper Wire | Copper veins in pine forest / burnt forest / desert | Workbench | Known |
+| T2 | Iron & steel | Vanilla | Vanilla | Vanilla perks |
+| T3 | **Titanium** → Titanium Ingot | Snow & desert veins, Frost Revenants, Deep Miners | Chemistry Station (ore + coal + acid) | Schematics from Ironclads / Deep Miners |
+| T4 | **Voidsteel** | Void shards (wasteland, burnt forest, Void Wights) + titanium + mutagen | Chemistry Station | Voidsteel Schematic (Void Wights only) |
+| T5 | **Aetherium** | Very rare wasteland crystals + **The Behemoth** | Workbench (Aetherium Core) | Behemoth-only schematics |
+
+T3+ recipes stay locked until you **read the schematic**, and those schematics drop
+only from the new infected. To get better gear you have to go and hunt specific
+enemies in dangerous biomes.
+
+## New infected (9)
+| Name | Based on | Threat |
+|---|---|---|
+| Ash Walker | Radiated Moe | Sets you on fire |
+| Frost Revenant | Radiated Soldier | Frostbite: heavy slow |
+| Plague Bloater | Radiated Fat Cop | Plague Sickness: drains stamina & health for 5 min |
+| Ironclad Juggernaut | Feral Soldier | 4× HP, 35 armour, dazes |
+| Husk Sprinter | Feral Nurse | +45 % speed, lacerates |
+| Void Wight | Radiated Wight | Void Drain, drops void shards |
+| Brood Crawler | Radiated Spider | Plague |
+| Deep Miner | Utility Worker | Dazes, drops ore |
+| **The Behemoth** (boss) | Radiated Fat Hawaiian | 15× HP, 50 armour, wasteland nights only. Guaranteed Aetherium and end-game schematics |
+
+Each one has its own loot table, and that's the only place the advanced schematics come from.
+
+## New weapons & tools (16)
+Fishing Rod, Titanium Fishing Rod, Capture Net, Titanium Pickaxe, Harpoon Spear (also fishes),
+Copper Flanged Mace, Titanium Warhammer (daze), Frostbite Axe (freeze), Tesla Gauntlet (shock),
+Voidsteel Katana (lifesteal + bleed), Copper Frame Revolver, Dragonbreath Shotgun (ignite),
+Titanium Marksman Rifle, Titanium Composite Bow, Void Ripper MG (armour piercing + bleed),
+**Aetherium Lance** (burn + shock, uses Aetherium Cells). New ammo: Dragonbreath Shell, Aetherium Cell.
+
+## Fishing
+1. Craft a **Fishing Rod** (backpack) and **Fish Bait** (rotting flesh + corn).
+2. Craft a **Chum Pile** and place it in or next to water.
+3. Hit the chum pile with the rod (or the Harpoon Spear). Each hit can catch **Raw Fish**
+   and fish bones. Rare catches: the **Golden Koi**, and a **Waterlogged Pouch**
+   (sunken treasure) when the pile breaks.
+4. Passive option: a **Fish Trap** (workbench). Bait it with a claw hammer, then collect fish later.
+
+## Taming & ranching
+1. Craft a **Capture Net**.
+2. Knock down a **chicken, rabbit, boar or doe**, then *harvest* the body with the net.
+   You get its pen as a placeable block: Chicken Coop, Rabbit Hutch, Boar Pen or Dairy Doe Pen.
+3. Place the pen. It starts as **Needs Feed**. Carry 2 **Animal Feed** and hit the pen with a
+   claw hammer or nail gun to feed it, the same way you upgrade a block.
+4. After 45–90 in-game minutes it's **Ready**. Press **E** to collect, then feed it again.
+
+| Pen | Produces |
+|---|---|
+| Chicken Coop | Eggs, feathers |
+| Rabbit Hutch | Meat, leather |
+| Boar Pen | Lots of meat, animal fat |
+| Dairy Doe Pen | **Milk** (new) |
+| Bee Box (needs a Queen Bee) | Honey, fed with chrysanthemums |
+
+## New food (12) & medicine (3)
+Raw Fish, Golden Koi, Grilled Fish, Fisherman's Stew, Wasteland Sushi, Fish and Chips,
+**Golden Koi Feast**, Jar of Milk, Aged Cheese, Egg Custard, Farmhouse Breakfast, Smoked Fish.
+Cooked meals give buffs on top of normal nutrition: Omega Boost, Focused, Well Fed, Comfort,
+Farmhouse Strength, Legendary Feast.
+Medicine: Plague Antitoxin, Warming Tonic, Aetherium Serum.
+
+## Hardcore Rules (optional modlet)
+Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration, and food and water drain 25 % faster.
+
+## Known limits
+- **New 3D models:** new content reuses vanilla models with recoloured icons.
+  Custom meshes need Unity asset bundles made in the Unity editor.
+  Pens and the bee box use the mushroom-crop model as a placeholder.
+- **New towns / POIs:** prefabs are binary files built in the in-game Prefab Editor,
+  so they can't be written as XML. The new ores, enemies and loot still change how
+  existing towns and biomes play.
+- **Cows:** the game has no cow model, so the Dairy Doe Pen is the milk source.
+- **Untested in-game.** The mod was built and statically validated without a copy of the game.
+  The first load may log XPath warnings for vanilla names that differ between game versions
+  (spawn group names especially). Check `output_log` and adjust the name in `tools/build.py`.
+
+## Editing the mod
+All content is data in `tools/build.py`. Edit it, then run:
+```
+python3 tools/build.py      # regenerates Mods/WastelandReborn/Config/*
+python3 tools/validate.py   # XML well-formedness + every referenced name exists + localization coverage
+```
+
+## Testing checklist (first launch)
+- [ ] Game loads, no red XML errors in the console (F1)
+- [ ] `cm` (creative menu): search "Titanium", "Chum", "Coop"
+- [ ] `spawnentity`: spawn `zombieBehemoth`, `zombieFrostRevenant`; check that on-hit buffs apply
+- [ ] Place a chum pile in water, hit it with the rod → fish
+- [ ] Kill a chicken, harvest it with the Capture Net → Chicken Coop (Needs Feed) → feed → wait → collect eggs
+- [ ] New world: dig in snow / wasteland and find titanium and void veins
