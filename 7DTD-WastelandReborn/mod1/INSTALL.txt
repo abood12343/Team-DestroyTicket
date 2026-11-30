@@ -1,8 +1,10 @@
-Wasteland Reborn - install
-1) Copy BOTH folders inside "mod1" (WastelandReborn and WastelandReborn_Hardcore)
-   into:  ...\steamapps\common\7 Days To Die\Mods\
-   (create the "Mods" folder if it does not exist).
-   Do NOT copy the "mod1" folder itself - the game only looks one level deep.
-2) Hardcore is optional: delete WastelandReborn_Hardcore if you want normal difficulty.
-3) Start a NEW world so the new ores generate.
-4) Multiplayer: install the same folders on the server and on every player's PC.
+Wasteland Reborn 1.3.0 - safe install
+1) Close the game.
+2) Double-click INSTALL.bat. It:
+   - installs ONLY WastelandReborn and WastelandReborn_Hardcore (your other mods are not touched),
+   - backs up any older Wasteland Reborn,
+   - checks every installed mod for conflicts with Wasteland Reborn,
+   - runs Check-V3.ps1 against your game; if anything is wrong it moves Wasteland Reborn to Mods_disabled
+     so your game keeps working.
+3) Read the last line: ALL GOOD = start a NEW world. Otherwise send wr-install-report.txt to Claude.
+Hardcore is optional: delete Mods\WastelandReborn_Hardcore for normal difficulty.
