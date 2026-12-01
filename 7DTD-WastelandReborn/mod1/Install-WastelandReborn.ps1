@@ -31,7 +31,7 @@ if ($bad) { Say "This package is an OLD broken build of Wasteland Reborn. Downlo
 
 # --- back up and install only our folders
 $backup = Join-Path $game ("Mods_backup_WR_" + (Get-Date -Format yyyyMMdd_HHmmss))
-foreach ($n in "WastelandReborn","WastelandReborn_Hardcore") {
+foreach ($n in "WastelandReborn","WastelandReborn_Hardcore","WastelandReborn_Arsenal") {
   $src = Join-Path $here $n
   if (-not (Test-Path $src)) { continue }
   $dest = Join-Path $mods $n
@@ -59,10 +59,14 @@ if ($conflicts -eq 0) { Say "No name conflicts between Wasteland Reborn and your
 
 # --- V3 check (refuse to leave a mod installed that would break loading)
 $check = Join-Path $here "Check-V3.ps1"
-& powershell -NoProfile -ExecutionPolicy Bypass -File $check -Game $game -Mod WastelandReborn | Tee-Object -FilePath $log -Append
-if ($LASTEXITCODE -ne 0) {
+$failed = $false
+foreach ($m in "WastelandReborn","WastelandReborn_Arsenal") {
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $check -Game $game -Mod $m | Tee-Object -FilePath $log -Append
+  if ($LASTEXITCODE -ne 0) { $failed = $true }
+}
+if ($failed) {
   New-Item -ItemType Directory -Force $disabled | Out-Null
-  foreach ($n in "WastelandReborn","WastelandReborn_Hardcore") { $p = Join-Path $mods $n; if (Test-Path $p) { Move-Item $p (Join-Path $disabled $n) -Force } }
+  foreach ($n in "WastelandReborn","WastelandReborn_Hardcore","WastelandReborn_Arsenal") { $p = Join-Path $mods $n; if (Test-Path $p) { Move-Item $p (Join-Path $disabled $n) -Force } }
   Say "V3 check FAILED: Wasteland Reborn was moved to Mods_disabled so your game and other mods keep working." Red
   Say "Give wr-install-report.txt to Claude to fix the listed names, then run this installer again." Red
   exit 1

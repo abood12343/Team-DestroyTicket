@@ -3,20 +3,20 @@
 <configs>
 <append xpath="/recipes">
   <recipe name="resourceCopperWire" count="2" craft_area="workbench" craft_time="15" tags="learnable">
-    <ingredient name="resourceCopperOre" count="10"/>
+    <ingredient name="resourceWRCopperOre" count="10"/>
     <ingredient name="resourceScrapPolymers" count="1"/>
   </recipe>
   <recipe name="resourceElectricParts" count="1" craft_area="workbench" craft_time="20" tags="learnable">
     <ingredient name="resourceCopperWire" count="3"/>
     <ingredient name="resourceScrapPolymers" count="2"/>
   </recipe>
-  <recipe name="resourceTitaniumIngot" count="1" craft_area="chemistryStation" craft_time="40" tags="learnable">
-    <ingredient name="resourceTitaniumOre" count="12"/>
+  <recipe name="resourceWRTitaniumIngot" count="1" craft_area="chemistryStation" craft_time="40" tags="learnable">
+    <ingredient name="resourceWRTitaniumOre" count="12"/>
     <ingredient name="resourceCoal" count="4"/>
     <ingredient name="resourceAcid" count="1"/>
   </recipe>
   <recipe name="resourceVoidsteel" count="1" craft_area="chemistryStation" craft_time="90" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="3"/>
+    <ingredient name="resourceWRTitaniumIngot" count="3"/>
     <ingredient name="resourceVoidShard" count="6"/>
     <ingredient name="resourceMutagenSample" count="1"/>
   </recipe>
@@ -44,7 +44,7 @@
     <ingredient name="resourcePlantFibers" count="10"/>
   </recipe>
   <recipe name="toolFishingRodPro" count="1" craft_area="workbench" craft_time="90" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="4"/>
+    <ingredient name="resourceWRTitaniumIngot" count="4"/>
     <ingredient name="resourceSpring" count="2"/>
     <ingredient name="resourceScrapPolymers" count="6"/>
     <ingredient name="resourceCopperWire" count="4"/>
@@ -55,7 +55,7 @@
     <ingredient name="resourceRockSmall" count="4"/>
   </recipe>
   <recipe name="meleeToolTitaniumPickaxe" count="1" craft_area="workbench" craft_time="120" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="10"/>
+    <ingredient name="resourceWRTitaniumIngot" count="10"/>
     <ingredient name="resourceWood" count="10"/>
     <ingredient name="resourceLeather" count="4"/>
     <ingredient name="resourceDuctTape" count="2"/>
@@ -71,19 +71,19 @@
     <ingredient name="resourceLeather" count="2"/>
   </recipe>
   <recipe name="meleeWpnTitaniumWarhammer" count="1" craft_area="workbench" craft_time="150" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="12"/>
+    <ingredient name="resourceWRTitaniumIngot" count="12"/>
     <ingredient name="resourceForgedSteel" count="6"/>
     <ingredient name="resourceLeather" count="6"/>
     <ingredient name="resourceDuctTape" count="4"/>
   </recipe>
   <recipe name="meleeWpnFrostbiteAxe" count="1" craft_area="workbench" craft_time="150" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="10"/>
+    <ingredient name="resourceWRTitaniumIngot" count="10"/>
     <ingredient name="resourceElectricParts" count="6"/>
     <ingredient name="resourceCopperWire" count="6"/>
     <ingredient name="resourceDuctTape" count="4"/>
   </recipe>
   <recipe name="meleeWpnTeslaGauntlet" count="1" craft_area="workbench" craft_time="150" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="6"/>
+    <ingredient name="resourceWRTitaniumIngot" count="6"/>
     <ingredient name="resourceCopperWire" count="12"/>
     <ingredient name="resourceElectricParts" count="8"/>
     <ingredient name="resourceLeather" count="4"/>
@@ -103,16 +103,16 @@
     <ingredient name="resourceForgedSteel" count="12"/>
     <ingredient name="resourceMechanicalParts" count="10"/>
     <ingredient name="resourceSpring" count="4"/>
-    <ingredient name="resourceTitaniumIngot" count="4"/>
+    <ingredient name="resourceWRTitaniumIngot" count="4"/>
   </recipe>
   <recipe name="gunRifleTitaniumMarksman" count="1" craft_area="workbench" craft_time="240" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="14"/>
+    <ingredient name="resourceWRTitaniumIngot" count="14"/>
     <ingredient name="resourceMechanicalParts" count="14"/>
     <ingredient name="resourceSpring" count="6"/>
     <ingredient name="resourceScrapPolymers" count="10"/>
   </recipe>
   <recipe name="gunBowTitaniumComposite" count="1" craft_area="workbench" craft_time="180" tags="learnable">
-    <ingredient name="resourceTitaniumIngot" count="8"/>
+    <ingredient name="resourceWRTitaniumIngot" count="8"/>
     <ingredient name="resourceSpring" count="6"/>
     <ingredient name="resourceScrapPolymers" count="8"/>
     <ingredient name="resourceLeather" count="4"/>
@@ -121,13 +121,13 @@
     <ingredient name="resourceVoidsteel" count="10"/>
     <ingredient name="resourceMechanicalParts" count="20"/>
     <ingredient name="resourceSpring" count="8"/>
-    <ingredient name="resourceTitaniumIngot" count="8"/>
+    <ingredient name="resourceWRTitaniumIngot" count="8"/>
   </recipe>
   <recipe name="gunAetheriumLance" count="1" craft_area="workbench" craft_time="600" tags="learnable">
     <ingredient name="resourceAetheriumCore" count="2"/>
     <ingredient name="resourceVoidsteel" count="12"/>
     <ingredient name="resourceElectricParts" count="20"/>
-    <ingredient name="resourceTitaniumIngot" count="10"/>
+    <ingredient name="resourceWRTitaniumIngot" count="10"/>
   </recipe>
   <recipe name="ammoDragonbreathShell" count="6" craft_area="workbench" craft_time="30" tags="learnable">
     <ingredient name="ammoShotgunShell" count="6"/>
@@ -274,7 +274,7 @@
     <ingredient name="resourceForgedSteel" count="2"/>
     <ingredient name="resourceCoal" count="4"/>
   </recipe>
-  <recipe name="resourceBronzeIngot" count="2" craft_area="workbench" craft_time="20" tags="learnable">
+  <recipe name="resourceWRBronzeIngot" count="2" craft_area="workbench" craft_time="20" tags="learnable">
     <ingredient name="resourceCopperWire" count="3"/>
     <ingredient name="resourceTinRefined" count="1"/>
   </recipe>
@@ -331,7 +331,7 @@
     <ingredient name="resourceElectricParts" count="10"/>
   </recipe>
   <recipe name="meleeToolBronzePickaxe" count="1" craft_area="workbench" craft_time="60" tags="learnable">
-    <ingredient name="resourceBronzeIngot" count="6"/>
+    <ingredient name="resourceWRBronzeIngot" count="6"/>
     <ingredient name="resourceWood" count="6"/>
     <ingredient name="resourceLeather" count="2"/>
   </recipe>

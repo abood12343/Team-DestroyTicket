@@ -124,6 +124,18 @@ PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `i
 - **Expedition rations**: Smoked Jerky, Pemmican, Canned Fish (brass tins), Survivor Trail Mix.
 - **Field medicine**: Combat Stimulant (90 s speed and stamina), Herbal Poultice (heals and stops bleeding).
 
+## Arsenal add-on (`WastelandReborn_Arsenal`): everything is earned
+- **Bounty tokens**: Bronze from common Wasteland infected, Silver from Ironclads, Void Wights and Frost Revenants,
+  Gold from the Behemoth. Exchange 10 Bronze = 1 Silver, 5 Silver = 1 Gold.
+- **Gems** (rare drops from rare ore veins): Ruby, Sapphire, Emerald, Diamond.
+- **Charms** (1 hour): Ruby Heart (+40 HP), Sapphire Focus (reload), Emerald Fortune (harvest), Diamond Bulwark (armour).
+- **Elixirs**: Berserker Brew, Iron Skin, Miner's Brew, Night Hunter, and **Phoenix Serum** (from a Behemoth Heart).
+- **Caches** bought with tokens: Hunter's, Veteran's, Legend's.
+- **8 legendaries**, each needs a **Legendary Core** (Gold token + Aetherium + Diamond + Aetherium Core):
+  Sunforge Blade, Stormcaller, Frostfang, Dragon's Roar, Titan Fist, Plague Reaper, Behemoth Crusher,
+  Prospector's Diamond Pick.
+- **Field Guide X: The Arsenal** explains it all in-game.
+
 ## Hardcore Rules (optional modlet)
 Infected get +25 % HP and +20 % damage. The player gets −15 % stamina regeneration.
 

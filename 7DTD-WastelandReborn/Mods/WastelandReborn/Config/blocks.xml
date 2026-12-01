@@ -7,17 +7,17 @@
     <property name="Extends" value="terrOreLead"/>
     <property name="CreativeMode" value="Dev"/>
     <property name="DescriptionKey" value="terrOreCopperDesc"/>
-    <drop event="Harvest" name="resourceCopperOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceWRCopperOre" count="18" tag="oreWoodHarvest"/>
     <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
-    <drop event="Destroy" name="resourceCopperOre" count="2" prob="0.5"/>
+    <drop event="Destroy" name="resourceWRCopperOre" count="2" prob="0.5"/>
   </block>
   <block name="terrOreTitanium">
     <property name="Extends" value="terrOreIron"/>
     <property name="CreativeMode" value="Dev"/>
     <property name="DescriptionKey" value="terrOreTitaniumDesc"/>
-    <drop event="Harvest" name="resourceTitaniumOre" count="18" tag="oreWoodHarvest"/>
+    <drop event="Harvest" name="resourceWRTitaniumOre" count="18" tag="oreWoodHarvest"/>
     <drop event="Harvest" name="resourceRockSmall" count="6" tag="oreWoodHarvest"/>
-    <drop event="Destroy" name="resourceTitaniumOre" count="2" prob="0.5"/>
+    <drop event="Destroy" name="resourceWRTitaniumOre" count="2" prob="0.5"/>
   </block>
   <block name="terrOreVoid">
     <property name="Extends" value="terrOreCoal"/>

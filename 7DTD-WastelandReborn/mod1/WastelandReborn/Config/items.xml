@@ -3,11 +3,11 @@
 <configs>
 <append xpath="/items">
   <!-- ===== Resources ===== -->
-  <item name="resourceCopperOre">
+  <item name="resourceWRCopperOre">
     <property name="Extends" value="resourceRockSmall"/>
     <property name="CustomIcon" value="resourceRockSmall"/>
     <property name="CustomIconTint" value="200,110,60"/>
-    <property name="DescriptionKey" value="resourceCopperOreDesc"/>
+    <property name="DescriptionKey" value="resourceWRCopperOreDesc"/>
     <property name="CreativeMode" value="Player"/>
     <property name="Stacknumber" value="6000"/>
     <property name="EconomicValue" value="4"/>
@@ -21,20 +21,20 @@
     <property name="Stacknumber" value="500"/>
     <property name="EconomicValue" value="12"/>
   </item>
-  <item name="resourceTitaniumOre">
+  <item name="resourceWRTitaniumOre">
     <property name="Extends" value="resourceRockSmall"/>
     <property name="CustomIcon" value="resourceRockSmall"/>
     <property name="CustomIconTint" value="170,190,210"/>
-    <property name="DescriptionKey" value="resourceTitaniumOreDesc"/>
+    <property name="DescriptionKey" value="resourceWRTitaniumOreDesc"/>
     <property name="CreativeMode" value="Player"/>
     <property name="Stacknumber" value="6000"/>
     <property name="EconomicValue" value="10"/>
   </item>
-  <item name="resourceTitaniumIngot">
+  <item name="resourceWRTitaniumIngot">
     <property name="Extends" value="resourceForgedSteel"/>
     <property name="CustomIcon" value="resourceForgedSteel"/>
     <property name="CustomIconTint" value="170,200,230"/>
-    <property name="DescriptionKey" value="resourceTitaniumIngotDesc"/>
+    <property name="DescriptionKey" value="resourceWRTitaniumIngotDesc"/>
     <property name="CreativeMode" value="Player"/>
     <property name="Stacknumber" value="500"/>
     <property name="EconomicValue" value="60"/>
@@ -405,11 +405,11 @@
     <property name="Stacknumber" value="500"/>
     <property name="EconomicValue" value="40"/>
   </item>
-  <item name="resourceBronzeIngot">
+  <item name="resourceWRBronzeIngot">
     <property name="Extends" value="resourceForgedSteel"/>
     <property name="CustomIcon" value="resourceForgedSteel"/>
     <property name="CustomIconTint" value="205,127,50"/>
-    <property name="DescriptionKey" value="resourceBronzeIngotDesc"/>
+    <property name="DescriptionKey" value="resourceWRBronzeIngotDesc"/>
     <property name="CreativeMode" value="Player"/>
     <property name="Stacknumber" value="500"/>
     <property name="EconomicValue" value="30"/>
@@ -1433,7 +1433,7 @@
       <property name="Delay" value="0.5"/>
       <property name="Use_time" value="0"/>
       <property name="Sound_start" value="close_garbage"/>
-      <property name="Create_item" value="resourceTitaniumIngot,resourceFishOil,ammoShotgunShell"/>
+      <property name="Create_item" value="resourceWRTitaniumIngot,resourceFishOil,ammoShotgunShell"/>
       <property name="Create_item_count" value="1,3,6"/>
     </property>
   </item>

@@ -56,13 +56,13 @@ def on_hit_buff(buff, chance, target="other"):
 
 # name, extends, icon, tint, stack, value, english, description
 RESOURCES = [
-    ("resourceCopperOre", "resourceRockSmall", "resourceRockSmall", "200,110,60", 6000, 4,
+    ("resourceWRCopperOre", "resourceRockSmall", "resourceRockSmall", "200,110,60", 6000, 4,
      "Copper Ore", "Soft reddish ore found in shallow stone of forests and deserts. Refine it into copper wire at a workbench."),
     ("resourceCopperWire", "resourceElectricParts", "resourceElectricParts", "220,120,50", 500, 12,
      "Copper Wire", "Spooled copper wire. A cheaper path to electrical parts and the backbone of tier 1 gear."),
-    ("resourceTitaniumOre", "resourceRockSmall", "resourceRockSmall", "170,190,210", 6000, 10,
+    ("resourceWRTitaniumOre", "resourceRockSmall", "resourceRockSmall", "170,190,210", 6000, 10,
      "Titanium Ore", "Dense silver-blue ore found in snow and desert stone. Refine it at a chemistry station."),
-    ("resourceTitaniumIngot", "resourceForgedSteel", "resourceForgedSteel", "170,200,230", 500, 60,
+    ("resourceWRTitaniumIngot", "resourceForgedSteel", "resourceForgedSteel", "170,200,230", 500, 60,
      "Titanium Ingot", "Electrolytically refined titanium. Lighter and tougher than steel. Core material of tier 3 gear."),
     ("resourceVoidShard", "resourceRockSmall", "resourceCoal", "90,30,140", 2000, 30,
      "Void Shard", "Black glass that hums faintly. Mined in the wasteland and burnt forest, or torn from Void Wights."),
@@ -88,8 +88,8 @@ RESOURCES = [
 
 # block, vanilla base, drop item, biomes, probability, english
 ORES = [
-    ("terrOreCopper", "terrOreLead", "resourceCopperOre", ["pine_forest", "burnt_forest", "desert"], 0.006, "Copper Ore Vein"),
-    ("terrOreTitanium", "terrOreIron", "resourceTitaniumOre", ["snow", "desert"], 0.0035, "Titanium Ore Vein"),
+    ("terrOreCopper", "terrOreLead", "resourceWRCopperOre", ["pine_forest", "burnt_forest", "desert"], 0.006, "Copper Ore Vein"),
+    ("terrOreTitanium", "terrOreIron", "resourceWRTitaniumOre", ["snow", "desert"], 0.0035, "Titanium Ore Vein"),
     ("terrOreVoid", "terrOreCoal", "resourceVoidShard", ["wasteland", "burnt_forest"], 0.0018, "Void Shard Deposit"),
     ("terrOreAetherium", "terrOrePotassiumNitrate", "resourceAetheriumCrystal", ["wasteland"], 0.0004, "Aetherium Crystal Cluster"),
 ]
@@ -203,32 +203,32 @@ SCHEMATIC_UNLOCKS = {s: s[:-len("Schematic")] for s in SCHEMATICS}
 # result, count, area (None = backpack), time, tool, ingredients
 RECIPES = [
     # refining
-    ("resourceCopperWire", 2, "workbench", 15, None, [("resourceCopperOre", 10), ("resourceScrapPolymers", 1)]),
+    ("resourceCopperWire", 2, "workbench", 15, None, [("resourceWRCopperOre", 10), ("resourceScrapPolymers", 1)]),
     ("resourceElectricParts", 1, "workbench", 20, None, [("resourceCopperWire", 3), ("resourceScrapPolymers", 2)]),
-    ("resourceTitaniumIngot", 1, "chemistryStation", 40, None, [("resourceTitaniumOre", 12), ("resourceCoal", 4), ("resourceAcid", 1)]),
-    ("resourceVoidsteel", 1, "chemistryStation", 90, None, [("resourceTitaniumIngot", 3), ("resourceVoidShard", 6), ("resourceMutagenSample", 1)]),
+    ("resourceWRTitaniumIngot", 1, "chemistryStation", 40, None, [("resourceWRTitaniumOre", 12), ("resourceCoal", 4), ("resourceAcid", 1)]),
+    ("resourceVoidsteel", 1, "chemistryStation", 90, None, [("resourceWRTitaniumIngot", 3), ("resourceVoidShard", 6), ("resourceMutagenSample", 1)]),
     ("resourceAetheriumCore", 1, "workbench", 240, None, [("resourceAetheriumCrystal", 3), ("resourceVoidsteel", 4), ("resourceElectricParts", 10)]),
     ("resourceFishOil", 2, "campfire", 30, "toolCookingPot", [("foodRawFish", 3)]),
     ("resourceFishBait", 4, None, 5, None, [("foodRottingFlesh", 1), ("foodCropCorn", 1)]),
     ("resourceFeedPellets", 4, None, 10, None, [("foodCropCorn", 2), ("resourceFishBones", 2), ("resourceYuccaFibers", 2)]),
     # tools
     ("toolFishingRod", 1, None, 30, None, [("resourceWood", 8), ("resourceFeather", 2), ("resourceScrapIron", 3), ("resourcePlantFibers", 10)]),
-    ("toolFishingRodPro", 1, "workbench", 90, None, [("resourceTitaniumIngot", 4), ("resourceSpring", 2), ("resourceScrapPolymers", 6), ("resourceCopperWire", 4)]),
+    ("toolFishingRodPro", 1, "workbench", 90, None, [("resourceWRTitaniumIngot", 4), ("resourceSpring", 2), ("resourceScrapPolymers", 6), ("resourceCopperWire", 4)]),
     ("toolCaptureNet", 1, None, 30, None, [("resourceWood", 6), ("resourcePlantFibers", 30), ("resourceRockSmall", 4)]),
-    ("meleeToolTitaniumPickaxe", 1, "workbench", 120, None, [("resourceTitaniumIngot", 10), ("resourceWood", 10), ("resourceLeather", 4), ("resourceDuctTape", 2)]),
+    ("meleeToolTitaniumPickaxe", 1, "workbench", 120, None, [("resourceWRTitaniumIngot", 10), ("resourceWood", 10), ("resourceLeather", 4), ("resourceDuctTape", 2)]),
     # weapons
     ("meleeWpnHarpoonSpear", 1, "workbench", 60, None, [("resourceForgedIron", 6), ("resourceWood", 8), ("resourceLeather", 2)]),
     ("meleeWpnCopperMace", 1, "workbench", 45, None, [("resourceCopperWire", 6), ("resourceWood", 8), ("resourceLeather", 2)]),
-    ("meleeWpnTitaniumWarhammer", 1, "workbench", 150, None, [("resourceTitaniumIngot", 12), ("resourceForgedSteel", 6), ("resourceLeather", 6), ("resourceDuctTape", 4)]),
-    ("meleeWpnFrostbiteAxe", 1, "workbench", 150, None, [("resourceTitaniumIngot", 10), ("resourceElectricParts", 6), ("resourceCopperWire", 6), ("resourceDuctTape", 4)]),
-    ("meleeWpnTeslaGauntlet", 1, "workbench", 150, None, [("resourceTitaniumIngot", 6), ("resourceCopperWire", 12), ("resourceElectricParts", 8), ("resourceLeather", 4)]),
+    ("meleeWpnTitaniumWarhammer", 1, "workbench", 150, None, [("resourceWRTitaniumIngot", 12), ("resourceForgedSteel", 6), ("resourceLeather", 6), ("resourceDuctTape", 4)]),
+    ("meleeWpnFrostbiteAxe", 1, "workbench", 150, None, [("resourceWRTitaniumIngot", 10), ("resourceElectricParts", 6), ("resourceCopperWire", 6), ("resourceDuctTape", 4)]),
+    ("meleeWpnTeslaGauntlet", 1, "workbench", 150, None, [("resourceWRTitaniumIngot", 6), ("resourceCopperWire", 12), ("resourceElectricParts", 8), ("resourceLeather", 4)]),
     ("meleeWpnVampireKatana", 1, "workbench", 300, None, [("resourceVoidsteel", 8), ("resourceMutagenSample", 6), ("resourceLeather", 6)]),
     ("gunHandgunCopperRevolver", 1, "workbench", 60, None, [("resourceCopperWire", 8), ("resourceMechanicalParts", 4), ("resourceSpring", 2), ("resourceWood", 4)]),
-    ("gunShotgunDragonbreath", 1, "workbench", 180, None, [("resourceForgedSteel", 12), ("resourceMechanicalParts", 10), ("resourceSpring", 4), ("resourceTitaniumIngot", 4)]),
-    ("gunRifleTitaniumMarksman", 1, "workbench", 240, None, [("resourceTitaniumIngot", 14), ("resourceMechanicalParts", 14), ("resourceSpring", 6), ("resourceScrapPolymers", 10)]),
-    ("gunBowTitaniumComposite", 1, "workbench", 180, None, [("resourceTitaniumIngot", 8), ("resourceSpring", 6), ("resourceScrapPolymers", 8), ("resourceLeather", 4)]),
-    ("gunMGVoidRipper", 1, "workbench", 360, None, [("resourceVoidsteel", 10), ("resourceMechanicalParts", 20), ("resourceSpring", 8), ("resourceTitaniumIngot", 8)]),
-    ("gunAetheriumLance", 1, "workbench", 600, None, [("resourceAetheriumCore", 2), ("resourceVoidsteel", 12), ("resourceElectricParts", 20), ("resourceTitaniumIngot", 10)]),
+    ("gunShotgunDragonbreath", 1, "workbench", 180, None, [("resourceForgedSteel", 12), ("resourceMechanicalParts", 10), ("resourceSpring", 4), ("resourceWRTitaniumIngot", 4)]),
+    ("gunRifleTitaniumMarksman", 1, "workbench", 240, None, [("resourceWRTitaniumIngot", 14), ("resourceMechanicalParts", 14), ("resourceSpring", 6), ("resourceScrapPolymers", 10)]),
+    ("gunBowTitaniumComposite", 1, "workbench", 180, None, [("resourceWRTitaniumIngot", 8), ("resourceSpring", 6), ("resourceScrapPolymers", 8), ("resourceLeather", 4)]),
+    ("gunMGVoidRipper", 1, "workbench", 360, None, [("resourceVoidsteel", 10), ("resourceMechanicalParts", 20), ("resourceSpring", 8), ("resourceWRTitaniumIngot", 8)]),
+    ("gunAetheriumLance", 1, "workbench", 600, None, [("resourceAetheriumCore", 2), ("resourceVoidsteel", 12), ("resourceElectricParts", 20), ("resourceWRTitaniumIngot", 10)]),
     ("ammoDragonbreathShell", 6, "workbench", 30, None, [("ammoShotgunShell", 6), ("resourceGunPowder", 4), ("resourceFishOil", 1)]),
     ("ammoAetheriumCell", 5, "workbench", 60, None, [("resourceAetheriumCrystal", 1), ("resourceCopperWire", 2), ("resourceScrapPolymers", 2)]),
     # medicine
@@ -314,14 +314,14 @@ ZOMBIE_DESCS = {
 LOOT = {
     "wrLootCommon": [("resourceMutagenSample", "1", 0.15), ("resourceCopperWire", "1,3", 0.3), ("resourceFishBait", "1,2", 0.2)],
     "wrLootAsh": [("resourceCoal", "3,8", 0.6), ("resourceMutagenSample", "1", 0.3), ("gunShotgunDragonbreathSchematic", "1", 0.04)],
-    "wrLootFrost": [("resourceTitaniumOre", "4,10", 0.5), ("resourceMutagenSample", "1", 0.3), ("meleeWpnFrostbiteAxeSchematic", "1", 0.04),
+    "wrLootFrost": [("resourceWRTitaniumOre", "4,10", 0.5), ("resourceMutagenSample", "1", 0.3), ("meleeWpnFrostbiteAxeSchematic", "1", 0.04),
                     ("medicalWarmingTonic", "1", 0.1)],
     "wrLootPlague": [("resourceMutagenSample", "1,2", 0.6), ("medicalPlagueAntitoxin", "1", 0.08)],
-    "wrLootIronclad": [("resourceTitaniumIngot", "1,3", 0.5), ("resourceForgedSteel", "3,8", 0.6), ("meleeWpnTitaniumWarhammerSchematic", "1", 0.06),
+    "wrLootIronclad": [("resourceWRTitaniumIngot", "1,3", 0.5), ("resourceForgedSteel", "3,8", 0.6), ("meleeWpnTitaniumWarhammerSchematic", "1", 0.06),
                        ("meleeToolTitaniumPickaxeSchematic", "1", 0.06), ("gunRifleTitaniumMarksmanSchematic", "1", 0.04)],
     "wrLootVoid": [("resourceVoidShard", "2,5", 0.9), ("resourceMutagenSample", "1,2", 0.5), ("resourceVoidsteelSchematic", "1", 0.06),
                    ("meleeWpnVampireKatanaSchematic", "1", 0.03), ("gunMGVoidRipperSchematic", "1", 0.03)],
-    "wrLootMiner": [("resourceCopperOre", "8,20", 0.6), ("resourceTitaniumOre", "4,12", 0.3), ("resourceVoidShard", "1,2", 0.05),
+    "wrLootMiner": [("resourceWRCopperOre", "8,20", 0.6), ("resourceWRTitaniumOre", "4,12", 0.3), ("resourceVoidShard", "1,2", 0.05),
                     ("meleeToolTitaniumPickaxeSchematic", "1", 0.03), ("meleeWpnTeslaGauntletSchematic", "1", 0.03)],
     "wrLootBoss": [("resourceAetheriumCrystal", "2,4", 1.0), ("resourceVoidsteel", "2,5", 1.0), ("gunAetheriumLanceSchematic", "1", 0.35),
                    ("ammoAetheriumCellSchematic", "1", 0.5), ("medicalAetheriumSerumSchematic", "1", 0.5), ("resourceAetheriumCoreSchematic", "1", 0.5),
@@ -416,7 +416,7 @@ ITEM_EFFECTS["resourceUraniumRefined"] = [pe("HealthChangeOT", "base_add", "-1")
 
 # Craftable components from the new metals
 RESOURCES += [
-    ("resourceBronzeIngot", "resourceForgedSteel", "resourceForgedSteel", "205,127,50", 500, 30,
+    ("resourceWRBronzeIngot", "resourceForgedSteel", "resourceForgedSteel", "205,127,50", 500, 30,
      "Bronze Ingot", "Copper and tin. Tougher than iron and doesn't rust."),
     ("resourceBrassIngot", "resourceForgedSteel", "resourceForgedSteel", "225,190,80", 500, 30,
      "Brass Ingot", "Copper and zinc. Used for casings and precision parts."),
@@ -446,7 +446,7 @@ RECIPES += [
     ("resourceRareEarthRefined", 1, "chemistryStation", 60, None, [("resourceRareEarthOre", 10), ("resourceAcid", 1)]),
     ("resourceMeteoriteRefined", 1, "workbench", 120, None, [("resourceMeteoriteOre", 6), ("resourceForgedSteel", 2), ("resourceCoal", 4)]),
     # alloys
-    ("resourceBronzeIngot", 2, "workbench", 20, None, [("resourceCopperWire", 3), ("resourceTinRefined", 1)]),
+    ("resourceWRBronzeIngot", 2, "workbench", 20, None, [("resourceCopperWire", 3), ("resourceTinRefined", 1)]),
     ("resourceBrassIngot", 2, "workbench", 20, None, [("resourceCopperWire", 3), ("resourceZincRefined", 1)]),
     ("resourceStainlessSteel", 2, "workbench", 40, None, [("resourceForgedSteel", 2), ("resourceChromiumRefined", 1), ("resourceNickelRefined", 1)]),
     # uses of the new metals in vanilla systems
@@ -481,7 +481,7 @@ WEAPONS += [
      [pe("EntityDamage", "perc_add", "1.0"), on_hit_buff("buffWRIgnited", 50), on_hit_buff("buffWRShocked", 40), on_hit_buff("buffWRDazed", 50)], None),
 ]
 RECIPES += [
-    ("meleeToolBronzePickaxe", 1, "workbench", 60, None, [("resourceBronzeIngot", 6), ("resourceWood", 6), ("resourceLeather", 2)]),
+    ("meleeToolBronzePickaxe", 1, "workbench", 60, None, [("resourceWRBronzeIngot", 6), ("resourceWood", 6), ("resourceLeather", 2)]),
     ("meleeToolTungstenPickaxe", 1, "workbench", 180, None, [("resourceTungstenRefined", 6), ("resourceStainlessSteel", 4), ("resourceLeather", 4)]),
     ("gunHandgunGoldenRevolver", 1, "workbench", 120, None, [("resourceGoldRefined", 4), ("resourceStainlessSteel", 4), ("resourceMechanicalParts", 6), ("resourceSpring", 2)]),
     ("meleeWpnMeteoricBlade", 1, "workbench", 240, None, [("resourceMeteoriteRefined", 6), ("resourceLeather", 4)]),
@@ -602,7 +602,7 @@ def _lines(rows, ni, di):
 _res = {r[0]: r for r in RESOURCES}
 _ore_text = "\n".join(f"- {o[5]} ({', '.join(b.replace('_', ' ') for b in o[3])}): mine for {_res[o[2]][6]}." for o in ORES)
 _refined = [r for r in RESOURCES if r[0].endswith("Refined") or r[0] in (
-    "resourceCopperWire", "resourceTitaniumIngot", "resourceVoidsteel", "resourceAetheriumCore", "resourceBronzeIngot",
+    "resourceCopperWire", "resourceWRTitaniumIngot", "resourceVoidsteel", "resourceAetheriumCore", "resourceWRBronzeIngot",
     "resourceBrassIngot", "resourceStainlessSteel", "resourceSolarPanelKit", "resourceAtomicBattery")]
 _NICE = {"foodEgg": "Eggs", "resourceFeather": "Feathers", "foodRawMeat": "Raw Meat", "resourceLeather": "Leather",
          "resourceAnimalFat": "Animal Fat", "foodHoney": "Honey", "foodRawFish": "Raw Fish", "foodMilkJar": "Milk"}
@@ -732,7 +732,7 @@ def build_items():
         '    <property class="Action0">', '      <property name="Class" value="OpenBundle"/>',
         '      <property name="Delay" value="0.5"/>', '      <property name="Use_time" value="0"/>',
         '      <property name="Sound_start" value="close_garbage"/>',
-        '      <property name="Create_item" value="resourceTitaniumIngot,resourceFishOil,ammoShotgunShell"/>',
+        '      <property name="Create_item" value="resourceWRTitaniumIngot,resourceFishOil,ammoShotgunShell"/>',
         '      <property name="Create_item_count" value="1,3,6"/>', "    </property>", "  </item>"]))
     loc("wrSunkenTreasureBag", "Waterlogged Pouch"); loc("wrSunkenTreasureBagDesc", "Something you dragged up from the bottom. Open it.")
     write("items.xml", '<configs>\n<append xpath="/items">\n' + "\n".join(p) + "\n</append>\n</configs>")

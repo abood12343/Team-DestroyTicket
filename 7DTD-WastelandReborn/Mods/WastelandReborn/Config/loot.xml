@@ -18,7 +18,7 @@
     <item name="gunShotgunDragonbreathSchematic" count="1" prob="0.04"/>
   </lootgroup>
   <lootgroup name="wrLootFrostGroup" count="1,3">
-    <item name="resourceTitaniumOre" count="4,10" prob="0.5"/>
+    <item name="resourceWRTitaniumOre" count="4,10" prob="0.5"/>
     <item name="resourceMutagenSample" count="1" prob="0.3"/>
     <item name="meleeWpnFrostbiteAxeSchematic" count="1" prob="0.04"/>
     <item name="medicalWarmingTonic" count="1" prob="0.1"/>
@@ -28,7 +28,7 @@
     <item name="medicalPlagueAntitoxin" count="1" prob="0.08"/>
   </lootgroup>
   <lootgroup name="wrLootIroncladGroup" count="1,3">
-    <item name="resourceTitaniumIngot" count="1,3" prob="0.5"/>
+    <item name="resourceWRTitaniumIngot" count="1,3" prob="0.5"/>
     <item name="resourceForgedSteel" count="3,8" prob="0.6"/>
     <item name="meleeWpnTitaniumWarhammerSchematic" count="1" prob="0.06"/>
     <item name="meleeToolTitaniumPickaxeSchematic" count="1" prob="0.06"/>
@@ -42,8 +42,8 @@
     <item name="gunMGVoidRipperSchematic" count="1" prob="0.03"/>
   </lootgroup>
   <lootgroup name="wrLootMinerGroup" count="1,3">
-    <item name="resourceCopperOre" count="8,20" prob="0.6"/>
-    <item name="resourceTitaniumOre" count="4,12" prob="0.3"/>
+    <item name="resourceWRCopperOre" count="8,20" prob="0.6"/>
+    <item name="resourceWRTitaniumOre" count="4,12" prob="0.3"/>
     <item name="resourceVoidShard" count="1,2" prob="0.05"/>
     <item name="meleeToolTitaniumPickaxeSchematic" count="1" prob="0.03"/>
     <item name="meleeWpnTeslaGauntletSchematic" count="1" prob="0.03"/>
