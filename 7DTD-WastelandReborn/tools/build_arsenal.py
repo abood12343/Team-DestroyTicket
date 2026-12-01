@@ -238,6 +238,118 @@ for (k, en, tint, d, effs, ings) in PERK_SODAS:
     RECIPES.append((f"wrPerk{k}", 1, "chemistryStation", 60, None, ings))
 
 # ---------------------------------------------------------------------------
+# 9. BOSSES: five new bosses, each drops a unique trophy.
+#    Every trophy can become ONE of three things - the player chooses:
+#    a weapon, an armour piece, or a relic (2-hour super-buff).
+# ---------------------------------------------------------------------------
+BOSSES = [
+    # key, boss name, base entity, hp+, dmg+, xp, on-hit, spawn groups, trophy, trophy name, tint, lore
+    ("FrostQueen", "The Frost Queen", "zombieSoldierRadiated", 10.0, 1.0, 9000, [hit("buffWRFrozen", 90)],
+     ["SnowZombies"], "wrTrophyFrostCrown", "Frost Queen's Crown", "160,230,255",
+     "A crown of black ice. Its cold never fades."),
+    ("Inferno", "Inferno Colossus", "zombieFatCopRadiated", 12.0, 1.2, 10000, [hit("buffWRIgnited", 90)],
+     ["ZombiesBurntForest"], "wrTrophyMoltenCore", "Molten Core", "255,100,20",
+     "The burning heart of the Colossus. Still too hot to hold without gloves."),
+    ("VoidStalker", "The Void Stalker", "zombieWightRadiated", 8.0, 1.5, 11000, [hit("buffWRVoidDrain", 90), hit("buffWRBleed", 50)],
+     ["ZombiesWastelandNight"], "wrTrophyVoidEye", "Eye of the Void", "120,40,200",
+     "It still looks at you."),
+    ("Matriarch", "Plague Matriarch", "zombieSpiderRadiated", 9.0, 1.0, 9000, [hit("buffWRPlague", 100)],
+     ["ZombiesNight"], "wrTrophyPlagueGland", "Matriarch's Plague Gland", "120,255,60",
+     "Pulsing with concentrated plague. Handle with care."),
+    ("Warlord", "The Iron Warlord", "zombieSoldierFeral", 14.0, 1.3, 12000, [hit("buffWRDazed", 80)],
+     ["ZombiesWasteland"], "wrTrophyWarplate", "Warlord's Warplate", "150,150,165",
+     "Plate torn from the Warlord's chest. Nothing has ever pierced it."),
+]
+BOSS_DESCS = {
+    "FrostQueen": "Boss of the snow at night. Every hit freezes. Drops the Frost Queen's Crown.",
+    "Inferno": "Boss of the burnt forest. Every hit burns. Drops the Molten Core.",
+    "VoidStalker": "Boss of the wasteland night. Drains and lacerates. Drops the Eye of the Void.",
+    "Matriarch": "A giant radiated crawler that spreads plague. Drops the Plague Gland.",
+    "Warlord": "An armoured giant of the wasteland. Dazes with every blow. Drops the Warlord's Warplate.",
+}
+# three choices per trophy: (kind, item id, base, english, desc, effects, extra ingredients)
+BOSS_CHOICES = {
+    "FrostQueen": [
+        ("weapon", "wrBossWinterSpear", "meleeWpnSpearT1IronSpear", "Winter's Embrace", "A spear of living ice. Every hit freezes; huge damage.",
+         [pe("EntityDamage", "perc_add", "1.6"), hit("buffWRFrozen", 90)], [("resourceWRTitaniumIngot", 10), ("wrBountySilver", 2)]),
+        ("armor", "wrBossFrostCrownHelm", "armorRaiderHelmet", "Crown of the Frost Queen", "Helmet. +12 armour, immune to frostbite.",
+         [pe("PhysicalDamageResist", "base_add", "12"), pe("BuffResistance", "base_add", "1", "buffWRFrozen")], [("resourceStainlessSteel", 8), ("wrBountySilver", 2)]),
+        ("relic", "wrRelicFrost", None, "Relic: Heart of Winter", "2 hours: you are immune to frostbite and every hit you land can freeze.",
+         [pe("BuffResistance", "base_add", "1", "buffWRFrozen"), pe("EntityDamage", "perc_add", "0.2")], [("wrGemSapphire", 1)]),
+    ],
+    "Inferno": [
+        ("weapon", "wrBossMagmaHammer", "meleeWpnSledgeT3SteelSledgehammer", "Magma Maul", "A hammer with a molten head. Burns everything; enormous damage.",
+         [pe("EntityDamage", "perc_add", "1.8"), hit("buffWRIgnited", 100), hit("buffWRDazed", 40)], [("resourceTungstenRefined", 8), ("wrBountySilver", 2)]),
+        ("armor", "wrBossInfernoChest", "armorRaiderOutfit", "Inferno Plate", "Chest armour. +15 armour and immune to burning.",
+         [pe("PhysicalDamageResist", "base_add", "15"), pe("BuffResistance", "base_add", "1", "buffWRIgnited")], [("resourceStainlessSteel", 10), ("wrBountySilver", 2)]),
+        ("relic", "wrRelicInferno", None, "Relic: Ember Soul", "2 hours: immune to fire, +30% damage.",
+         [pe("BuffResistance", "base_add", "1", "buffWRIgnited"), pe("EntityDamage", "perc_add", "0.3")], [("wrGemRuby", 1)]),
+    ],
+    "VoidStalker": [
+        ("weapon", "wrBossVoidScythe", "meleeToolAxeT2SteelAxe", "Void Scythe", "Reaps life: bleed, void drain on the target, and you heal on every hit.",
+         [pe("EntityDamage", "perc_add", "1.5"), hit("buffWRBleed", 80), hit("buffWRLifeLeech", 60, "self")], [("resourceVoidsteel", 8), ("wrBountySilver", 2)]),
+        ("armor", "wrBossVoidCloak", "armorAssassinOutfit", "Void Shroud", "Chest armour. +8 armour, faster movement, immune to void drain.",
+         [pe("PhysicalDamageResist", "base_add", "8"), pe("RunSpeed", "perc_add", "0.12"), pe("BuffResistance", "base_add", "1", "buffWRVoidDrain")],
+         [("resourceVoidsteel", 6), ("wrBountySilver", 2)]),
+        ("relic", "wrRelicVoid", None, "Relic: Void Step", "2 hours: +25% movement speed and stamina never runs low.",
+         [pe("RunSpeed", "perc_add", "0.25"), pe("WalkSpeed", "perc_add", "0.25"), pe("StaminaChangeOT", "perc_add", "1.5")], [("wrGemDiamond", 1)]),
+    ],
+    "Matriarch": [
+        ("weapon", "wrBossVenomBow", "gunBowT3CompoundBow", "Matriarch's Sting", "A bow strung with spider silk. Arrows poison with plague and lacerate.",
+         [pe("EntityDamage", "perc_add", "1.3"), hit("buffWRPlague", 100), hit("buffWRBleed", 60)], [("resourceWRTitaniumIngot", 8), ("wrBountySilver", 2)]),
+        ("armor", "wrBossHazmatMask", "armorMinerHelmet", "Matriarch's Gas Mask", "Helmet. +8 armour, immune to plague, cancels uranium radiation.",
+         [pe("PhysicalDamageResist", "base_add", "8"), pe("BuffResistance", "base_add", "1", "buffWRPlague"), pe("HealthChangeOT", "base_add", "1")],
+         [("resourceStainlessSteel", 6), ("wrBountySilver", 2)]),
+        ("relic", "wrRelicPlague", None, "Relic: Plagueborn", "2 hours: immune to plague and bleeding, regenerate health.",
+         [pe("BuffResistance", "base_add", "1", "buffWRPlague"), pe("BuffResistance", "base_add", "1", "buffWRBleed"), pe("HealthChangeOT", "base_add", "1.5")],
+         [("wrGemEmerald", 1)]),
+    ],
+    "Warlord": [
+        ("weapon", "wrBossWarlordCannon", "gunMGT3M60", "Warlord's Thunder", "A heavy machine gun that hits like a truck and dazes.",
+         [pe("EntityDamage", "perc_add", "1.0"), hit("buffWRDazed", 50)], [("resourceTungstenRefined", 10), ("wrBountySilver", 3)]),
+        ("armor", "wrBossWarplateChest", "armorRaiderOutfit", "Warlord's Warplate", "Chest armour. +25 armour - the strongest chest piece in the game - but slower.",
+         [pe("PhysicalDamageResist", "base_add", "25"), pe("RunSpeed", "perc_add", "-0.08")], [("resourceTungstenRefined", 6), ("wrBountySilver", 3)]),
+        ("relic", "wrRelicWarlord", None, "Relic: Unbreakable", "2 hours: +30 armour and +80 max health.",
+         [pe("PhysicalDamageResist", "base_add", "30"), pe("HealthMax", "base_add", "80")], [("wrGemDiamond", 1)]),
+    ],
+}
+
+BOSS_GUIDE = ["THE BOSSES (each drops a trophy; choose ONE thing to make from it at a workbench)"]
+for (k, bname, base, hp, dmg, xp, onhit, groups, trophy, tname, tint, lore) in BOSSES:
+    SPECIALS.append((trophy, "resourceRockSmall", "resourceMutagenSample", tint, 10, 5000, tname,
+                     lore + " Make ONE of: " + " / ".join(c[3] for c in BOSS_CHOICES[k]) + "."))
+    BOSS_GUIDE.append(f"- {bname}: {BOSS_DESCS[k]} Trophy makes: " + "; ".join(f"{c[0]} = {c[3]}" for c in BOSS_CHOICES[k]))
+    for (kind, iid, ibase, en, d, effs, extra) in BOSS_CHOICES[k]:
+        ings = [(trophy, 1)] + extra
+        if kind == "relic":
+            BUFFS.append(("buff" + iid[0].upper() + iid[1:], en, d, "ui_game_symbol_medical", tint, 7200, effs))
+            CONSUMABLES.append((iid, "drugAntibiotics", "resourceMutagenSample", tint, en, d, "buff" + iid[0].upper() + iid[1:], []))
+            RECIPES.append((iid, 1, "chemistryStation", 120, None, ings))
+        else:
+            LEGENDARIES.append((iid, ibase, tint, en, d, effs))
+            RECIPES.append((iid, 1, "workbench", 600, None, ings))
+
+
+def build_bosses():
+    out = ["<configs>", '<append xpath="/entity_classes">']
+    for (k, bname, base, hp, dmg, xp, onhit, groups, trophy, tname, tint, lore) in BOSSES:
+        n = f"zombieBoss{k}"
+        out.append("\n".join([f'  <entity_class name="EntityLootContainer_{n}" extends="EntityLootContainerStrong">',
+                               prop("LootListAlive", f"wrLootBoss{k}"), prop("LootListOnDeath", f"wrLootBoss{k}"), "  </entity_class>"]))
+        out.append("\n".join([f'  <entity_class name="{n}" extends="{base}">', prop("ExperienceGain", xp),
+                               prop("LootDropProb", "1"), prop("LootDropEntityClass", f"EntityLootContainer_{n}"),
+                               eg("WR Boss", [pe("HealthMax", "perc_add", hp), pe("EntityDamage", "perc_add", dmg),
+                                              pe("PhysicalDamageResist", "base_add", "40")] + onhit), "  </entity_class>"]))
+        loc(n, bname); loc(n + "Desc", BOSS_DESCS[k])
+    out += ["</append>", "</configs>"]
+    write("entityclasses.xml", "\n".join(out))
+    eg_out = ["<configs>", "<!-- rare boss spawns; a missing group name only logs a warning -->"]
+    for (k, bname, base, hp, dmg, xp, onhit, groups, *_r) in BOSSES:
+        for g in groups:
+            eg_out.append(f"<csv xpath=\"/entitygroups/entitygroup[@name='{g}']/text()\" delim=\"\\n\" op=\"add\">\nzombieBoss{k}, 0.015\n</csv>")
+    write("entitygroups.xml", "\n".join(eg_out + ["</configs>"]))
+
+# ---------------------------------------------------------------------------
 def item(name, extends, icon, tint, extra=(), groups=()):
     return "\n".join([f'  <item name="{name}">', prop("Extends", extends), prop("CustomIcon", icon),
                       prop("CustomIconTint", tint), prop("DescriptionKey", name + "Desc"), prop("CreativeMode", "Player")]
@@ -293,6 +405,7 @@ def main():
              "CHARMS, ELIXIRS & PERK SODAS\n" + "\n".join(f"- {c[4]}: {c[5]}" for c in CONSUMABLES) +
              "\n\nLEGENDARIES (each needs a Legendary Core: Gold token + Aetherium Crystal + Diamond + Aetherium Core)\n" +
              "\n".join(f"- {l[3]}: {l[4]}" for l in LEGENDARIES) +
+             "\n\n" + "\n".join(BOSS_GUIDE) +
              "\n\nCACHES\n" + "\n".join(f"- {c[1]}: {c[3]}" for c in CACHES))
     it.append(item("wrGuide10Arsenal", "resourceRockSmall", "resourceCloth", "255,200,40", [prop("Stacknumber", 1)]))
     loc("wrGuide10Arsenal", "Field Guide X: The Arsenal"); loc("wrGuide10ArsenalDesc", guide)
@@ -326,7 +439,17 @@ def main():
     for g, items in TOKEN_DROPS.items():
         lt.append(f"<append xpath=\"/lootcontainers/lootgroup[@name='{g}']\">\n" +
                   "\n".join(f'  <item name="{i}" count="{c}" prob="{p}"/>' for i, c, p in items) + "\n</append>")
+    lt.append('<append xpath="/lootcontainers">')
+    for (k, bname, base, hp, dmg, xp, onhit, groups, trophy, *_r) in BOSSES:
+        lt.append(f'  <lootgroup name="wrLootBoss{k}Group" count="all">\n'
+                  f'    <item name="{trophy}" count="1"/>\n    <item name="wrBountyGold" count="1,2"/>\n'
+                  f'    <item name="wrBountySilver" count="2,4"/>\n  </lootgroup>')
+        lt.append(f'  <lootcontainer name="wrLootBoss{k}" count="1" size="6,3" sound_open="UseActions/open_backpack" '
+                  f'sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">\n'
+                  f'    <item group="wrLootBoss{k}Group"/>\n  </lootcontainer>')
+    lt.append("</append>")
     write("loot.xml", "\n".join(lt + ["</configs>"]))
+    build_bosses()
 
     with open(os.path.join(CFG, "Localization.txt"), "w", encoding="utf-8") as f:
         f.write("Key,File,Type,UsedInMainMenu,NoTranslate,english\n")

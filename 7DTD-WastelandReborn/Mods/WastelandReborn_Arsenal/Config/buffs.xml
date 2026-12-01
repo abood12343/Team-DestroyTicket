@@ -139,5 +139,47 @@
       <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="0.15"/>
     </effect_group>
   </buff>
+  <buff name="buffWrRelicFrost" name_key="buffWrRelicFrost" description_key="buffWrRelicFrostDesc" icon="ui_game_symbol_medical" icon_color="160,230,255">
+    <stack_type value="replace"/>
+    <duration value="7200"/>
+    <effect_group>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRFrozen"/>
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.2"/>
+    </effect_group>
+  </buff>
+  <buff name="buffWrRelicInferno" name_key="buffWrRelicInferno" description_key="buffWrRelicInfernoDesc" icon="ui_game_symbol_medical" icon_color="255,100,20">
+    <stack_type value="replace"/>
+    <duration value="7200"/>
+    <effect_group>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRIgnited"/>
+      <passive_effect name="EntityDamage" operation="perc_add" value="0.3"/>
+    </effect_group>
+  </buff>
+  <buff name="buffWrRelicVoid" name_key="buffWrRelicVoid" description_key="buffWrRelicVoidDesc" icon="ui_game_symbol_medical" icon_color="120,40,200">
+    <stack_type value="replace"/>
+    <duration value="7200"/>
+    <effect_group>
+      <passive_effect name="RunSpeed" operation="perc_add" value="0.25"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="0.25"/>
+      <passive_effect name="StaminaChangeOT" operation="perc_add" value="1.5"/>
+    </effect_group>
+  </buff>
+  <buff name="buffWrRelicPlague" name_key="buffWrRelicPlague" description_key="buffWrRelicPlagueDesc" icon="ui_game_symbol_medical" icon_color="120,255,60">
+    <stack_type value="replace"/>
+    <duration value="7200"/>
+    <effect_group>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRPlague"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRBleed"/>
+      <passive_effect name="HealthChangeOT" operation="base_add" value="1.5"/>
+    </effect_group>
+  </buff>
+  <buff name="buffWrRelicWarlord" name_key="buffWrRelicWarlord" description_key="buffWrRelicWarlordDesc" icon="ui_game_symbol_medical" icon_color="150,150,165">
+    <stack_type value="replace"/>
+    <duration value="7200"/>
+    <effect_group>
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="30"/>
+      <passive_effect name="HealthMax" operation="base_add" value="80"/>
+    </effect_group>
+  </buff>
 </append>
 </configs>

@@ -137,6 +137,15 @@ PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `i
 - **Perk Sodas** (chemistry station, 40 min each): Quickhands Cola (reload), Sprinter's Fizz (speed), Owl Eye Tonic
   (night vision), Titan Brew (strength), Ironhide Lager (toughness), Second Wind Soda (regen), Endless Lungs
   (stamina), Packrat Pop (carry), Deadeye Draught (marksman).
+- **5 Bosses**, each drops a trophy, and **you choose one** of three things to make from it (weapon, armour or 2-hour relic):
+  | Boss (where) | Trophy | Weapon / Armour / Relic |
+  |---|---|---|
+  | The Frost Queen (snow, night) | Frost Queen's Crown | Winter's Embrace spear / Crown helmet (frost immune) / Heart of Winter |
+  | Inferno Colossus (burnt forest) | Molten Core | Magma Maul / Inferno Plate (fire immune) / Ember Soul |
+  | The Void Stalker (wasteland, night) | Eye of the Void | Void Scythe (lifesteal) / Void Shroud (speed) / Void Step |
+  | Plague Matriarch (night) | Plague Gland | Matriarch's Sting bow / Gas Mask (plague and radiation immune) / Plagueborn |
+  | The Iron Warlord (wasteland) | Warlord's Warplate | Warlord's Thunder MG / Warplate (+25 armour) / Unbreakable |
+  Test spawn: `spawnentity 0 zombieBossFrostQueen` (Inferno, VoidStalker, Matriarch, Warlord).
 - **Field Guide X: The Arsenal** explains it all in-game.
 
 ## Hardcore Rules (optional modlet)

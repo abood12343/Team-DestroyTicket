@@ -86,6 +86,51 @@
     <property name="Stacknumber" value="10"/>
     <property name="EconomicValue" value="1500"/>
   </item>
+  <item name="wrTrophyFrostCrown">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="160,230,255"/>
+    <property name="DescriptionKey" value="wrTrophyFrostCrownDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="10"/>
+    <property name="EconomicValue" value="5000"/>
+  </item>
+  <item name="wrTrophyMoltenCore">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="255,100,20"/>
+    <property name="DescriptionKey" value="wrTrophyMoltenCoreDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="10"/>
+    <property name="EconomicValue" value="5000"/>
+  </item>
+  <item name="wrTrophyVoidEye">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="120,40,200"/>
+    <property name="DescriptionKey" value="wrTrophyVoidEyeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="10"/>
+    <property name="EconomicValue" value="5000"/>
+  </item>
+  <item name="wrTrophyPlagueGland">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="120,255,60"/>
+    <property name="DescriptionKey" value="wrTrophyPlagueGlandDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="10"/>
+    <property name="EconomicValue" value="5000"/>
+  </item>
+  <item name="wrTrophyWarplate">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="150,150,165"/>
+    <property name="DescriptionKey" value="wrTrophyWarplateDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="10"/>
+    <property name="EconomicValue" value="5000"/>
+  </item>
   <!-- Charms, elixirs, serums -->
   <item name="wrCharmRuby">
     <property name="Extends" value="drugAntibiotics"/>
@@ -270,6 +315,56 @@
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkDeadeye"/>
     </effect_group>
   </item>
+  <item name="wrRelicFrost">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="160,230,255"/>
+    <property name="DescriptionKey" value="wrRelicFrostDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWrRelicFrost"/>
+    </effect_group>
+  </item>
+  <item name="wrRelicInferno">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="255,100,20"/>
+    <property name="DescriptionKey" value="wrRelicInfernoDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWrRelicInferno"/>
+    </effect_group>
+  </item>
+  <item name="wrRelicVoid">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="120,40,200"/>
+    <property name="DescriptionKey" value="wrRelicVoidDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWrRelicVoid"/>
+    </effect_group>
+  </item>
+  <item name="wrRelicPlague">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="120,255,60"/>
+    <property name="DescriptionKey" value="wrRelicPlagueDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWrRelicPlague"/>
+    </effect_group>
+  </item>
+  <item name="wrRelicWarlord">
+    <property name="Extends" value="drugAntibiotics"/>
+    <property name="CustomIcon" value="resourceMutagenSample"/>
+    <property name="CustomIconTint" value="150,150,165"/>
+    <property name="DescriptionKey" value="wrRelicWarlordDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWrRelicWarlord"/>
+    </effect_group>
+  </item>
   <!-- Legendary weapons & tools -->
   <item name="wrLegendSunforge">
     <property name="Extends" value="meleeWpnBladeT3Machete"/>
@@ -369,6 +464,131 @@
     <effect_group name="WR Legendary" tiered="false">
       <passive_effect name="BlockDamage" operation="perc_add" value="2.0"/>
       <passive_effect name="HarvestCount" operation="perc_add" value="0.6" tags="oreWoodHarvest"/>
+    </effect_group>
+  </item>
+  <item name="wrBossWinterSpear">
+    <property name="Extends" value="meleeWpnSpearT1IronSpear"/>
+    <property name="CustomIcon" value="meleeWpnSpearT1IronSpear"/>
+    <property name="CustomIconTint" value="160,230,255"/>
+    <property name="DescriptionKey" value="wrBossWinterSpearDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.6"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRFrozen"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="90"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrBossFrostCrownHelm">
+    <property name="Extends" value="armorRaiderHelmet"/>
+    <property name="CustomIcon" value="armorRaiderHelmet"/>
+    <property name="CustomIconTint" value="160,230,255"/>
+    <property name="DescriptionKey" value="wrBossFrostCrownHelmDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="12"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRFrozen"/>
+    </effect_group>
+  </item>
+  <item name="wrBossMagmaHammer">
+    <property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer"/>
+    <property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer"/>
+    <property name="CustomIconTint" value="255,100,20"/>
+    <property name="DescriptionKey" value="wrBossMagmaHammerDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.8"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRIgnited"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="100"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="40"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrBossInfernoChest">
+    <property name="Extends" value="armorRaiderOutfit"/>
+    <property name="CustomIcon" value="armorRaiderOutfit"/>
+    <property name="CustomIconTint" value="255,100,20"/>
+    <property name="DescriptionKey" value="wrBossInfernoChestDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="15"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRIgnited"/>
+    </effect_group>
+  </item>
+  <item name="wrBossVoidScythe">
+    <property name="Extends" value="meleeToolAxeT2SteelAxe"/>
+    <property name="CustomIcon" value="meleeToolAxeT2SteelAxe"/>
+    <property name="CustomIconTint" value="120,40,200"/>
+    <property name="DescriptionKey" value="wrBossVoidScytheDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.5"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRBleed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="80"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="self" buff="buffWRLifeLeech"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="60"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrBossVoidCloak">
+    <property name="Extends" value="armorAssassinOutfit"/>
+    <property name="CustomIcon" value="armorAssassinOutfit"/>
+    <property name="CustomIconTint" value="120,40,200"/>
+    <property name="DescriptionKey" value="wrBossVoidCloakDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="8"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="0.12"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRVoidDrain"/>
+    </effect_group>
+  </item>
+  <item name="wrBossVenomBow">
+    <property name="Extends" value="gunBowT3CompoundBow"/>
+    <property name="CustomIcon" value="gunBowT3CompoundBow"/>
+    <property name="CustomIconTint" value="120,255,60"/>
+    <property name="DescriptionKey" value="wrBossVenomBowDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.3"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRPlague"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="100"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRBleed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="60"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrBossHazmatMask">
+    <property name="Extends" value="armorMinerHelmet"/>
+    <property name="CustomIcon" value="armorMinerHelmet"/>
+    <property name="CustomIconTint" value="120,255,60"/>
+    <property name="DescriptionKey" value="wrBossHazmatMaskDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="8"/>
+      <passive_effect name="BuffResistance" operation="base_add" value="1" tags="buffWRPlague"/>
+      <passive_effect name="HealthChangeOT" operation="base_add" value="1"/>
+    </effect_group>
+  </item>
+  <item name="wrBossWarlordCannon">
+    <property name="Extends" value="gunMGT3M60"/>
+    <property name="CustomIcon" value="gunMGT3M60"/>
+    <property name="CustomIconTint" value="150,150,165"/>
+    <property name="DescriptionKey" value="wrBossWarlordCannonDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.0"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrBossWarplateChest">
+    <property name="Extends" value="armorRaiderOutfit"/>
+    <property name="CustomIcon" value="armorRaiderOutfit"/>
+    <property name="CustomIconTint" value="150,150,165"/>
+    <property name="DescriptionKey" value="wrBossWarplateChestDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="25"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="-0.08"/>
     </effect_group>
   </item>
   <!-- Caches -->

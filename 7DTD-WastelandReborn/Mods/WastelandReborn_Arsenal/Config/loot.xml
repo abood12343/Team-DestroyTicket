@@ -28,4 +28,46 @@
   <item name="wrBountyGold" count="2,3" prob="1.0"/>
   <item name="wrBehemothHeart" count="1" prob="1.0"/>
 </append>
+<append xpath="/lootcontainers">
+  <lootgroup name="wrLootBossFrostQueenGroup" count="all">
+    <item name="wrTrophyFrostCrown" count="1"/>
+    <item name="wrBountyGold" count="1,2"/>
+    <item name="wrBountySilver" count="2,4"/>
+  </lootgroup>
+  <lootcontainer name="wrLootBossFrostQueen" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
+    <item group="wrLootBossFrostQueenGroup"/>
+  </lootcontainer>
+  <lootgroup name="wrLootBossInfernoGroup" count="all">
+    <item name="wrTrophyMoltenCore" count="1"/>
+    <item name="wrBountyGold" count="1,2"/>
+    <item name="wrBountySilver" count="2,4"/>
+  </lootgroup>
+  <lootcontainer name="wrLootBossInferno" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
+    <item group="wrLootBossInfernoGroup"/>
+  </lootcontainer>
+  <lootgroup name="wrLootBossVoidStalkerGroup" count="all">
+    <item name="wrTrophyVoidEye" count="1"/>
+    <item name="wrBountyGold" count="1,2"/>
+    <item name="wrBountySilver" count="2,4"/>
+  </lootgroup>
+  <lootcontainer name="wrLootBossVoidStalker" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
+    <item group="wrLootBossVoidStalkerGroup"/>
+  </lootcontainer>
+  <lootgroup name="wrLootBossMatriarchGroup" count="all">
+    <item name="wrTrophyPlagueGland" count="1"/>
+    <item name="wrBountyGold" count="1,2"/>
+    <item name="wrBountySilver" count="2,4"/>
+  </lootgroup>
+  <lootcontainer name="wrLootBossMatriarch" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
+    <item group="wrLootBossMatriarchGroup"/>
+  </lootcontainer>
+  <lootgroup name="wrLootBossWarlordGroup" count="all">
+    <item name="wrTrophyWarplate" count="1"/>
+    <item name="wrBountyGold" count="1,2"/>
+    <item name="wrBountySilver" count="2,4"/>
+  </lootgroup>
+  <lootcontainer name="wrLootBossWarlord" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
+    <item group="wrLootBossWarlordGroup"/>
+  </lootcontainer>
+</append>
 </configs>

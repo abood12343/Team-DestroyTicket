@@ -171,6 +171,76 @@
     <ingredient name="resourceSilverRefined" count="1"/>
     <ingredient name="wrBountySilver" count="1"/>
   </recipe>
+  <recipe name="wrBossWinterSpear" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyFrostCrown" count="1"/>
+    <ingredient name="resourceWRTitaniumIngot" count="10"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrBossFrostCrownHelm" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyFrostCrown" count="1"/>
+    <ingredient name="resourceStainlessSteel" count="8"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrRelicFrost" count="1" craft_area="chemistryStation" craft_time="120" tags="learnable">
+    <ingredient name="wrTrophyFrostCrown" count="1"/>
+    <ingredient name="wrGemSapphire" count="1"/>
+  </recipe>
+  <recipe name="wrBossMagmaHammer" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyMoltenCore" count="1"/>
+    <ingredient name="resourceTungstenRefined" count="8"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrBossInfernoChest" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyMoltenCore" count="1"/>
+    <ingredient name="resourceStainlessSteel" count="10"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrRelicInferno" count="1" craft_area="chemistryStation" craft_time="120" tags="learnable">
+    <ingredient name="wrTrophyMoltenCore" count="1"/>
+    <ingredient name="wrGemRuby" count="1"/>
+  </recipe>
+  <recipe name="wrBossVoidScythe" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyVoidEye" count="1"/>
+    <ingredient name="resourceVoidsteel" count="8"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrBossVoidCloak" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyVoidEye" count="1"/>
+    <ingredient name="resourceVoidsteel" count="6"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrRelicVoid" count="1" craft_area="chemistryStation" craft_time="120" tags="learnable">
+    <ingredient name="wrTrophyVoidEye" count="1"/>
+    <ingredient name="wrGemDiamond" count="1"/>
+  </recipe>
+  <recipe name="wrBossVenomBow" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyPlagueGland" count="1"/>
+    <ingredient name="resourceWRTitaniumIngot" count="8"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrBossHazmatMask" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyPlagueGland" count="1"/>
+    <ingredient name="resourceStainlessSteel" count="6"/>
+    <ingredient name="wrBountySilver" count="2"/>
+  </recipe>
+  <recipe name="wrRelicPlague" count="1" craft_area="chemistryStation" craft_time="120" tags="learnable">
+    <ingredient name="wrTrophyPlagueGland" count="1"/>
+    <ingredient name="wrGemEmerald" count="1"/>
+  </recipe>
+  <recipe name="wrBossWarlordCannon" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyWarplate" count="1"/>
+    <ingredient name="resourceTungstenRefined" count="10"/>
+    <ingredient name="wrBountySilver" count="3"/>
+  </recipe>
+  <recipe name="wrBossWarplateChest" count="1" craft_area="workbench" craft_time="600" tags="learnable">
+    <ingredient name="wrTrophyWarplate" count="1"/>
+    <ingredient name="resourceTungstenRefined" count="6"/>
+    <ingredient name="wrBountySilver" count="3"/>
+  </recipe>
+  <recipe name="wrRelicWarlord" count="1" craft_area="chemistryStation" craft_time="120" tags="learnable">
+    <ingredient name="wrTrophyWarplate" count="1"/>
+    <ingredient name="wrGemDiamond" count="1"/>
+  </recipe>
   <recipe name="wrGuide10Arsenal" count="1" craft_time="1" tags="learnable">
     <ingredient name="resourcePlantFibers" count="1"/>
   </recipe>
