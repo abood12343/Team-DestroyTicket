@@ -33,7 +33,11 @@
   <block name="wrMysteryBox">
     <property name="Extends" value="cntCardboardBox"/>
     <property name="CreativeMode" value="Player"/>
-    <property name="LootList" value="wrMysteryBoxLoot"/>
+    <property class="CompositeFeatures">
+      <property class="TEFeatureStorage">
+        <property name="LootList" value="wrMysteryBoxLoot"/>
+      </property>
+    </property>
     <property name="CustomIcon" value="cntCardboardBox"/>
     <property name="CustomIconTint" value="255,215,0"/>
     <property name="DescriptionKey" value="wrMysteryBoxDesc"/>

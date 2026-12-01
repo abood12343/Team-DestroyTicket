@@ -84,6 +84,8 @@ KNOWN_EFFECTS = set("""HealthMax HealthChangeOT StaminaMax StaminaChangeOT WalkS
 HarvestCount ReloadSpeedMultiplier DegradationMax CarryCapacity BuffResistance HypothermalResist PhysicalDamageResist""".split())
 for path in glob.glob(os.path.join(ROOT, "Mods", "*", "Config", "*.xml")):
     for el in ET.parse(path).iter():
+        if el.tag == "property" and el.get("name") == "Class" and el.get("value") == "Loot":
+            errors.append(f"{os.path.relpath(path, ROOT)}: Class=Loot does not exist in V3 (use CompositeFeatures/TEFeatureStorage LootList)")
         if el.tag == "property" and "." in el.get("name", ""):
             errors.append(f"{os.path.relpath(path, ROOT)}: dotted property name '{el.get('name')}' (rejected by V3)")
         if el.tag == "passive_effect" and el.get("name") not in KNOWN_EFFECTS:

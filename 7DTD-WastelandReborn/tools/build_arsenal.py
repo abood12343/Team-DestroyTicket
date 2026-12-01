@@ -515,7 +515,8 @@ def main():
                       f'  <drop event="Harvest" name="{n}" count="1" prob="{p}" tag="oreWoodHarvest"/>\n</append>')
     bl.append('<append xpath="/blocks">\n  <block name="wrMysteryBox">\n'
               + prop("Extends", "cntCardboardBox") + "\n" + prop("CreativeMode", "Player") + "\n"
-              + prop("LootList", "wrMysteryBoxLoot") + "\n"
+              + '    <property class="CompositeFeatures">\n      <property class="TEFeatureStorage">\n'
+              + '        <property name="LootList" value="wrMysteryBoxLoot"/>\n      </property>\n    </property>\n'
               + prop("CustomIcon", "cntCardboardBox") + "\n" + prop("CustomIconTint", "255,215,0") + "\n"
               + prop("DescriptionKey", "wrMysteryBoxDesc") + "\n" + prop("CanPickup", "false") + "\n  </block>\n</append>")
     loc("wrMysteryBox", "Mystery Box")
