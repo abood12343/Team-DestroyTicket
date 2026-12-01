@@ -84,6 +84,6 @@
   </lootcontainer>
 </append>
 <append xpath="/lootcontainers/lootgroup[@name='groupBirdnest']">
-  <item name="resourceQueenBee" count="1" prob="0.03"/>
+  <item name="resourceWRQueenBee" count="1" prob="0.03"/>
 </append>
 </configs>

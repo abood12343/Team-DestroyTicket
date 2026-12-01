@@ -80,7 +80,7 @@ RESOURCES = [
      "Animal Feed", "Compressed corn, fish bones and fibre. Tamed animals must be fed before they produce."),
     ("resourceFishBait", "resourceRockSmall", "foodRottingFlesh", "160,90,80", 500, 2,
      "Fish Bait", "Rotting flesh mixed with corn mash. Needed for chum piles and fish traps."),
-    ("resourceQueenBee", "resourceRockSmall", "foodHoney", "255,200,40", 5, 150,
+    ("resourceWRQueenBee", "resourceRockSmall", "foodHoney", "255,200,40", 5, 150,
      "Queen Bee", "A live queen bee in a tiny wire cage. Needed to build a Bee Box. Found in bird nests and sunken treasure."),
     ("resourceMutagenSample", "resourceRockSmall", "drugAntibiotics", "120,255,60", 50, 80,
      "Mutagen Sample", "Glowing tissue taken from mutated infected. Used for serums, antitoxin and voidsteel."),
@@ -248,7 +248,7 @@ RECIPES = [
     # fishing / ranch blocks
     ("fishChumPile", 1, None, 10, None, [("resourceFishBait", 3), ("resourceRockSmall", 6)]),
     ("fishTrapEmpty", 1, "workbench", 60, None, [("resourceWood", 20), ("resourcePlantFibers", 40), ("resourceScrapIron", 10)]),
-    ("farmBeeBoxEmpty", 1, "workbench", 90, None, [("resourceWood", 30), ("resourceQueenBee", 1), ("resourceCloth", 6)]),
+    ("farmBeeBoxEmpty", 1, "workbench", 90, None, [("resourceWood", 30), ("resourceWRQueenBee", 1), ("resourceCloth", 6)]),
 ]
 
 # key, english, captured from (vanilla entity) or None, products
@@ -892,7 +892,7 @@ def build_loot():
                    f'    <item group="{g}Group"/>\n  </lootcontainer>')
     out.append("</append>")
     out.append("<append xpath=\"/lootcontainers/lootgroup[@name='groupBirdnest']\">\n"
-               '  <item name="resourceQueenBee" count="1" prob="0.03"/>\n</append>')
+               '  <item name="resourceWRQueenBee" count="1" prob="0.03"/>\n</append>')
     out.append("</configs>")
     write("loot.xml", "\n".join(out))
 

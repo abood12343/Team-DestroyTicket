@@ -111,11 +111,11 @@
     <property name="Stacknumber" value="500"/>
     <property name="EconomicValue" value="2"/>
   </item>
-  <item name="resourceQueenBee">
+  <item name="resourceWRQueenBee">
     <property name="Extends" value="resourceRockSmall"/>
     <property name="CustomIcon" value="foodHoney"/>
     <property name="CustomIconTint" value="255,200,40"/>
-    <property name="DescriptionKey" value="resourceQueenBeeDesc"/>
+    <property name="DescriptionKey" value="resourceWRQueenBeeDesc"/>
     <property name="CreativeMode" value="Player"/>
     <property name="Stacknumber" value="5"/>
     <property name="EconomicValue" value="150"/>

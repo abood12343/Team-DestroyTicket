@@ -209,7 +209,7 @@
   </recipe>
   <recipe name="farmBeeBoxEmpty" count="1" craft_area="workbench" craft_time="90" tags="learnable">
     <ingredient name="resourceWood" count="30"/>
-    <ingredient name="resourceQueenBee" count="1"/>
+    <ingredient name="resourceWRQueenBee" count="1"/>
     <ingredient name="resourceCloth" count="6"/>
   </recipe>
   <recipe name="resourceTinRefined" count="1" craft_area="workbench" craft_time="20" tags="learnable">
