@@ -64,3 +64,20 @@ The buff `buffWRPerkOwlEye` (in `Mods\WastelandReborn_Arsenal\Config\buffs.xml`)
 3. If it's only code-driven, add a tiny Harmony patch in the WRCode project that enables the game's own
    night-vision screen effect while the player has `buffWRPerkOwlEye`, and disables it when the buff ends.
 4. Test at night: drink, see clearly, wait or remove the buff, vision returns to normal. No log errors.
+
+## 6. Mystery Box and Mythic gear (Arsenal): verify against V3
+Check-V3 checks names, not these. Verify each against vanilla `Data\Config` and fix in
+`Mods\WastelandReborn_Arsenal\Config` (or in `tools/build_arsenal.py` if the generator is on this PC):
+1. `wrMysteryBox` extends `cntCardboardBox` with `Class=Loot` and `LootList=wrMysteryBoxLoot`. If that block
+   doesn't exist in V3, use the closest small vanilla loot crate (search blocks.xml for `LootList`).
+   Place it, open it, and confirm you get 2 items.
+2. Loot syntax: `<lootgroup ... count="all">` (boss groups) and `<item group="..." prob="0.62"/>` inside a
+   lootgroup (rarity roll). Compare with vanilla loot.xml; adjust if V3 uses a different form.
+3. Triggers used by Mythic gear: `onOtherDamagedSelf`, `onSelfKilledOther`, `onSelfEquipStart`,
+   `onSelfEquipStop`, actions `AttachParticleEffectToEntity` / `RemoveParticleEffectFromEntity`. Confirm they
+   appear in vanilla XML (items.xml/buffs.xml). Replace any that don't exist with the vanilla equivalent.
+4. Aura particles: `p_electric_shock` (blue storm aura on Tempest Aegis, Glacier Bulwark, Tempest Blade) and
+   `p_onFire` (Phoenix Mantle). Search vanilla XML for `particle="` and use the closest existing blue/electric
+   effect and fire effect. The goal is a visible glowing aura while the armour is equipped, removed when unequipped.
+5. In-game test: `giveself wrMysteryBox`, open 10 boxes (`giveself wrMysteryBox 10`) to see the rarity spread;
+   `giveself wrMythicTempestAegis`, equip it, let a zombie hit you: it should be dazed/shocked and the aura visible.

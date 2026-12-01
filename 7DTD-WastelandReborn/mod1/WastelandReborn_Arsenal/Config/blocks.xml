@@ -29,4 +29,16 @@
 <append xpath="/blocks/block[@name='terrOreAetherium']">
   <drop event="Harvest" name="wrGemDiamond" count="1" prob="0.04" tag="oreWoodHarvest"/>
 </append>
+<append xpath="/blocks">
+  <block name="wrMysteryBox">
+    <property name="Extends" value="cntCardboardBox"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Class" value="Loot"/>
+    <property name="LootList" value="wrMysteryBoxLoot"/>
+    <property name="CustomIcon" value="cntCardboardBox"/>
+    <property name="CustomIconTint" value="255,215,0"/>
+    <property name="DescriptionKey" value="wrMysteryBoxDesc"/>
+    <property name="CanPickup" value="false"/>
+  </block>
+</append>
 </configs>

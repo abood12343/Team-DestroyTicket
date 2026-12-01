@@ -20,13 +20,16 @@
 </append>
 <append xpath="/lootcontainers/lootgroup[@name='wrLootIroncladGroup']">
   <item name="wrBountySilver" count="1,2" prob="0.5"/>
+  <item name="wrMysteryBox" count="1" prob="0.03"/>
 </append>
 <append xpath="/lootcontainers/lootgroup[@name='wrLootVoidGroup']">
   <item name="wrBountySilver" count="1,2" prob="0.6"/>
+  <item name="wrMysteryBox" count="1" prob="0.03"/>
 </append>
 <append xpath="/lootcontainers/lootgroup[@name='wrLootBossGroup']">
   <item name="wrBountyGold" count="2,3" prob="1.0"/>
   <item name="wrBehemothHeart" count="1" prob="1.0"/>
+  <item name="wrMysteryBox" count="1" prob="1.0"/>
 </append>
 <append xpath="/lootcontainers">
   <lootgroup name="wrLootBossFrostQueenGroup" count="all">
@@ -69,5 +72,81 @@
   <lootcontainer name="wrLootBossWarlord" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
     <item group="wrLootBossWarlordGroup"/>
   </lootcontainer>
+  <lootgroup name="wrMysteryCommon" count="1">
+    <item name="wrBountyBronze" count="3,6"/>
+    <item name="medicalFirstAidKit" count="1,2"/>
+    <item name="ammo762mmBulletAP" count="20,40"/>
+    <item name="ammoShotgunShell" count="15,30"/>
+    <item name="wrElixirBerserk" count="1"/>
+    <item name="wrElixirIronSkin" count="1"/>
+    <item name="wrElixirMiner" count="1"/>
+    <item name="wrElixirNightHunter" count="1"/>
+    <item name="wrPerkQuickhands" count="1"/>
+    <item name="wrPerkSprinter" count="1"/>
+    <item name="wrPerkEndless" count="1"/>
+    <item name="wrPerkPackrat" count="1"/>
+    <item name="wrPerkSecondWind" count="1"/>
+  </lootgroup>
+  <lootgroup name="wrMysteryRare" count="1">
+    <item name="wrBountySilver" count="1,2"/>
+    <item name="wrGemRuby" count="1"/>
+    <item name="wrGemSapphire" count="1"/>
+    <item name="wrGemEmerald" count="1"/>
+    <item name="wrCharmRuby" count="1"/>
+    <item name="wrCharmSapphire" count="1"/>
+    <item name="wrCharmEmerald" count="1"/>
+    <item name="wrCacheVeteran" count="1"/>
+    <item name="wrPerkTitan" count="1"/>
+    <item name="wrPerkIronhide" count="1"/>
+    <item name="wrPerkDeadeye" count="1"/>
+    <item name="wrPerkOwlEye" count="1"/>
+  </lootgroup>
+  <lootgroup name="wrMysteryEpic" count="1">
+    <item name="wrBountyGold" count="1"/>
+    <item name="wrLegendaryCore" count="1"/>
+    <item name="wrGemDiamond" count="1"/>
+    <item name="wrCharmDiamond" count="1"/>
+    <item name="wrSerumPhoenix" count="1"/>
+    <item name="wrRelicFrost" count="1"/>
+    <item name="wrRelicInferno" count="1"/>
+    <item name="wrRelicVoid" count="1"/>
+    <item name="wrRelicPlague" count="1"/>
+    <item name="wrRelicWarlord" count="1"/>
+    <item name="wrCacheLegend" count="1"/>
+  </lootgroup>
+  <lootgroup name="wrMysteryMythic" count="1">
+    <item name="wrMythicTempestAegis" count="1"/>
+    <item name="wrMythicPhoenixMantle" count="1"/>
+    <item name="wrMythicGlacierBulwark" count="1"/>
+    <item name="wrMythicThornweave" count="1"/>
+    <item name="wrMythicShadowstep" count="1"/>
+    <item name="wrMythicTempestBlade" count="1"/>
+    <item name="wrMythicStarfall" count="1"/>
+    <item name="wrMythicEarthshaker" count="1"/>
+  </lootgroup>
+  <lootgroup name="wrMysteryRoll" count="1">
+    <item group="wrMysteryCommon" prob="0.62"/>
+    <item group="wrMysteryRare" prob="0.25"/>
+    <item group="wrMysteryEpic" prob="0.1"/>
+    <item group="wrMysteryMythic" prob="0.03"/>
+  </lootgroup>
+  <lootcontainer name="wrMysteryBoxLoot" count="2" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">
+    <item group="wrMysteryRoll"/>
+  </lootcontainer>
+</append>
+<append xpath="/lootcontainers/lootgroup[@name='wrLootBossFrostQueenGroup']">
+  <item name="wrMysteryBox" count="1"/>
+</append>
+<append xpath="/lootcontainers/lootgroup[@name='wrLootBossInfernoGroup']">
+  <item name="wrMysteryBox" count="1"/>
+</append>
+<append xpath="/lootcontainers/lootgroup[@name='wrLootBossVoidStalkerGroup']">
+  <item name="wrMysteryBox" count="1"/>
+</append>
+<append xpath="/lootcontainers/lootgroup[@name='wrLootBossMatriarchGroup']">
+  <item name="wrMysteryBox" count="1"/>
+</append>
+<append xpath="/lootcontainers/lootgroup[@name='wrLootBossWarlordGroup']">
+  <item name="wrMysteryBox" count="1"/>
 </append>
 </configs>

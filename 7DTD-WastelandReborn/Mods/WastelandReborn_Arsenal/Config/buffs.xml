@@ -181,5 +181,13 @@
       <passive_effect name="HealthMax" operation="base_add" value="80"/>
     </effect_group>
   </buff>
+  <buff name="buffWRShadowRush" name_key="buffWRShadowRush" description_key="buffWRShadowRushDesc" icon="ui_game_symbol_agility" icon_color="90,60,160">
+    <stack_type value="replace"/>
+    <duration value="10"/>
+    <effect_group>
+      <passive_effect name="RunSpeed" operation="perc_add" value="0.4"/>
+      <passive_effect name="WalkSpeed" operation="perc_add" value="0.3"/>
+    </effect_group>
+  </buff>
 </append>
 </configs>

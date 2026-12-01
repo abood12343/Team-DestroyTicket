@@ -350,6 +350,84 @@ def build_bosses():
     write("entitygroups.xml", "\n".join(eg_out + ["</configs>"]))
 
 # ---------------------------------------------------------------------------
+# 10. MYSTERY BOX: dropped by bosses (and rarely by elites). Place it and open it:
+#     2 rolls, each roll picks a rarity tier, then an item from that tier.
+#     Common 62% | Rare 25% | Epic 10% | Mythic 3%
+# ---------------------------------------------------------------------------
+def when_hit(buff, chance, target="other"):
+    return ('<triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="%s" buff="%s">'
+            '<requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="%d"/>'
+            '</triggered_effect>') % (target, buff, chance)
+
+
+def on_kill(buff):
+    return f'<triggered_effect trigger="onSelfKilledOther" action="AddBuff" target="self" buff="{buff}"/>'
+
+
+def aura(particle):
+    # visible aura while equipped (particle names must exist in V3: see BUILD-ON-PC section 6)
+    return [f'<triggered_effect trigger="onSelfEquipStart" action="AttachParticleEffectToEntity" particle="{particle}" parent_transform="Hips" local_offset="0,0.2,0"/>',
+            f'<triggered_effect trigger="onSelfEquipStop" action="RemoveParticleEffectFromEntity" particle="{particle}"/>']
+
+
+BUFFS += [
+    ("buffWRShadowRush", "Shadow Rush", "A kill fills you with speed.", "ui_game_symbol_agility", "90,60,160", 10,
+     [pe("RunSpeed", "perc_add", "0.4"), pe("WalkSpeed", "perc_add", "0.3")]),
+]
+MYTHICS = [
+    # armour (chest pieces)
+    ("wrMythicTempestAegis", "armorRaiderOutfit", "80,160,255", "Tempest Aegis",
+     "MYTHIC chest armour wrapped in blue storm-fire. +18 armour. ABILITY - Storm Burst: when hit, 35% chance to blast the attacker with wind and lightning (daze + electrocute).",
+     [pe("PhysicalDamageResist", "base_add", "18"), when_hit("buffWRDazed", 35), when_hit("buffWRShocked", 35)] + aura("p_electric_shock")),
+    ("wrMythicPhoenixMantle", "armorAssassinOutfit", "255,120,0", "Phoenix Mantle",
+     "MYTHIC chest armour burning with living fire. +15 armour. ABILITY - Rebirth: when hit, 20% chance to ignite Phoenix Blood (massive regeneration for 2 minutes). Burns attackers.",
+     [pe("PhysicalDamageResist", "base_add", "15"), when_hit("buffWRPhoenix", 20, "self"), when_hit("buffWRIgnited", 50)] + aura("p_onFire")),
+    ("wrMythicGlacierBulwark", "armorRaiderOutfit", "160,230,255", "Glacier Bulwark",
+     "MYTHIC chest armour of eternal ice. +22 armour. ABILITY - Frost Nova: when hit, 40% chance to freeze the attacker solid.",
+     [pe("PhysicalDamageResist", "base_add", "22"), when_hit("buffWRFrozen", 40)] + aura("p_electric_shock")),
+    ("wrMythicThornweave", "armorMinerOutfit", "60,200,60", "Thornweave Harness",
+     "MYTHIC chest armour grown from razor vines. +14 armour. ABILITY - Thorns: when hit, 60% chance the attacker is lacerated.",
+     [pe("PhysicalDamageResist", "base_add", "14"), when_hit("buffWRBleed", 60)]),
+    ("wrMythicShadowstep", "armorAssassinOutfit", "90,60,160", "Shadowstep Cloak",
+     "MYTHIC chest armour of void-silk. +10 armour, +15% run speed. ABILITY - Shadow Rush: every kill gives a burst of speed.",
+     [pe("PhysicalDamageResist", "base_add", "10"), pe("RunSpeed", "perc_add", "0.15"), on_kill("buffWRShadowRush")]),
+    # weapons
+    ("wrMythicTempestBlade", "meleeWpnBladeT3Machete", "80,160,255", "Tempest Blade",
+     "MYTHIC blade crackling with blue storm-fire. Enormous damage; hits electrocute and daze.",
+     [pe("EntityDamage", "perc_add", "1.8"), hit("buffWRShocked", 60), hit("buffWRDazed", 40)] + aura("p_electric_shock")),
+    ("wrMythicStarfall", "gunRifleT3SniperRifle", "255,230,140", "Starfall",
+     "MYTHIC rifle that fires fragments of a fallen star. Massive damage; burns and electrocutes.",
+     [pe("EntityDamage", "perc_add", "2.0"), hit("buffWRIgnited", 70), hit("buffWRShocked", 50)]),
+    ("wrMythicEarthshaker", "meleeWpnSledgeT3SteelSledgehammer", "150,110,70", "Earthshaker",
+     "MYTHIC hammer that hits like an earthquake. Nearly every blow dazes; heals you on hit.",
+     [pe("EntityDamage", "perc_add", "2.2"), hit("buffWRDazed", 90), hit("buffWRLifeLeech", 40, "self")]),
+]
+for (n, base, tint, en, d, effs) in MYTHICS:
+    LEGENDARIES.append((n, base, tint, en, d, effs))
+
+MYSTERY_TIERS = [
+    ("Common", 0.62, [("wrBountyBronze", "3,6"), ("medicalFirstAidKit", "1,2"), ("ammo762mmBulletAP", "20,40"),
+                      ("ammoShotgunShell", "15,30"), ("wrElixirBerserk", "1"), ("wrElixirIronSkin", "1"), ("wrElixirMiner", "1"),
+                      ("wrElixirNightHunter", "1"), ("wrPerkQuickhands", "1"), ("wrPerkSprinter", "1"), ("wrPerkEndless", "1"),
+                      ("wrPerkPackrat", "1"), ("wrPerkSecondWind", "1")]),
+    ("Rare", 0.25, [("wrBountySilver", "1,2"), ("wrGemRuby", "1"), ("wrGemSapphire", "1"), ("wrGemEmerald", "1"),
+                    ("wrCharmRuby", "1"), ("wrCharmSapphire", "1"), ("wrCharmEmerald", "1"), ("wrCacheVeteran", "1"),
+                    ("wrPerkTitan", "1"), ("wrPerkIronhide", "1"), ("wrPerkDeadeye", "1"), ("wrPerkOwlEye", "1")]),
+    ("Epic", 0.10, [("wrBountyGold", "1"), ("wrLegendaryCore", "1"), ("wrGemDiamond", "1"), ("wrCharmDiamond", "1"),
+                    ("wrSerumPhoenix", "1"), ("wrRelicFrost", "1"), ("wrRelicInferno", "1"), ("wrRelicVoid", "1"),
+                    ("wrRelicPlague", "1"), ("wrRelicWarlord", "1"), ("wrCacheLegend", "1")]),
+    ("Mythic", 0.03, [(m[0], "1") for m in MYTHICS]),
+]
+SPECIALS.append(("wrMysteryBoxNote", "resourceRockSmall", "resourceCloth", "255,215,0", 1, 0, "Mystery Box Odds",
+                 "Mystery Box: place it and open it. 2 rolls. Common 62%, Rare 25%, Epic 10%, Mythic 3%. "
+                 "Mythic items (Tempest Aegis, Phoenix Mantle, Glacier Bulwark, Thornweave, Shadowstep, Tempest Blade, Starfall, Earthshaker) "
+                 "only come from Mystery Boxes."))
+# who drops boxes
+TOKEN_DROPS.setdefault("wrLootBossGroup", []).append(("wrMysteryBox", "1", 1.0))
+TOKEN_DROPS.setdefault("wrLootIroncladGroup", []).append(("wrMysteryBox", "1", 0.03))
+TOKEN_DROPS.setdefault("wrLootVoidGroup", []).append(("wrMysteryBox", "1", 0.03))
+
+# ---------------------------------------------------------------------------
 def item(name, extends, icon, tint, extra=(), groups=()):
     return "\n".join([f'  <item name="{name}">', prop("Extends", extends), prop("CustomIcon", icon),
                       prop("CustomIconTint", tint), prop("DescriptionKey", name + "Desc"), prop("CreativeMode", "Player")]
@@ -406,6 +484,8 @@ def main():
              "\n\nLEGENDARIES (each needs a Legendary Core: Gold token + Aetherium Crystal + Diamond + Aetherium Core)\n" +
              "\n".join(f"- {l[3]}: {l[4]}" for l in LEGENDARIES) +
              "\n\n" + "\n".join(BOSS_GUIDE) +
+             "\n\nMYSTERY BOX (from bosses; rarely Ironclads and Void Wights): place and open for 2 rolls. Common 62%, Rare 25%, Epic 10%, Mythic 3%.\nMYTHICS:\n" +
+             "\n".join(f"- {m[3]}: {m[4]}" for m in MYTHICS) +
              "\n\nCACHES\n" + "\n".join(f"- {c[1]}: {c[3]}" for c in CACHES))
     it.append(item("wrGuide10Arsenal", "resourceRockSmall", "resourceCloth", "255,200,40", [prop("Stacknumber", 1)]))
     loc("wrGuide10Arsenal", "Field Guide X: The Arsenal"); loc("wrGuide10ArsenalDesc", guide)
@@ -433,6 +513,14 @@ def main():
         for b in blocks:
             bl.append(f"<append xpath=\"/blocks/block[@name='{b}']\">\n"
                       f'  <drop event="Harvest" name="{n}" count="1" prob="{p}" tag="oreWoodHarvest"/>\n</append>')
+    bl.append('<append xpath="/blocks">\n  <block name="wrMysteryBox">\n'
+              + prop("Extends", "cntCardboardBox") + "\n" + prop("CreativeMode", "Player") + "\n"
+              + prop("Class", "Loot") + "\n" + prop("LootList", "wrMysteryBoxLoot") + "\n"
+              + prop("CustomIcon", "cntCardboardBox") + "\n" + prop("CustomIconTint", "255,215,0") + "\n"
+              + prop("DescriptionKey", "wrMysteryBoxDesc") + "\n" + prop("CanPickup", "false") + "\n  </block>\n</append>")
+    loc("wrMysteryBox", "Mystery Box")
+    loc("wrMysteryBoxDesc", "Dropped by bosses. Place it and open it for 2 random rolls: Common 62%, Rare 25%, Epic 10%, Mythic 3%. "
+        "Mythic armour and weapons exist ONLY in Mystery Boxes.")
     write("blocks.xml", "\n".join(bl + ["</configs>"]))
 
     lt = ["<configs>", "<!-- Bounty tokens and trophies on the WastelandReborn infected -->"]
@@ -447,7 +535,18 @@ def main():
         lt.append(f'  <lootcontainer name="wrLootBoss{k}" count="1" size="6,3" sound_open="UseActions/open_backpack" '
                   f'sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">\n'
                   f'    <item group="wrLootBoss{k}Group"/>\n  </lootcontainer>')
+    for (tier, w, items) in MYSTERY_TIERS:
+        lt.append(f'  <lootgroup name="wrMystery{tier}" count="1">\n' +
+                  "\n".join(f'    <item name="{i}" count="{c}"/>' for i, c in items) + "\n  </lootgroup>")
+    lt.append('  <lootgroup name="wrMysteryRoll" count="1">\n' +
+              "\n".join(f'    <item group="wrMystery{tier}" prob="{w}"/>' for tier, w, _ in MYSTERY_TIERS) + "\n  </lootgroup>")
+    lt.append('  <lootcontainer name="wrMysteryBoxLoot" count="2" size="6,3" sound_open="UseActions/open_backpack" '
+              'sound_close="UseActions/close_backpack" loot_quality_template="qualBaseTemplate">\n'
+              '    <item group="wrMysteryRoll"/>\n  </lootcontainer>')
     lt.append("</append>")
+    for (k, *_r) in BOSSES:
+        lt.append(f"<append xpath=\"/lootcontainers/lootgroup[@name='wrLootBoss{k}Group']\">\n"
+                  '  <item name="wrMysteryBox" count="1"/>\n</append>')
     write("loot.xml", "\n".join(lt + ["</configs>"]))
     build_bosses()
 

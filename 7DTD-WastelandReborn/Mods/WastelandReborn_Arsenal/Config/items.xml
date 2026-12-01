@@ -131,6 +131,15 @@
     <property name="Stacknumber" value="10"/>
     <property name="EconomicValue" value="5000"/>
   </item>
+  <item name="wrMysteryBoxNote">
+    <property name="Extends" value="resourceRockSmall"/>
+    <property name="CustomIcon" value="resourceCloth"/>
+    <property name="CustomIconTint" value="255,215,0"/>
+    <property name="DescriptionKey" value="wrMysteryBoxNoteDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="Stacknumber" value="1"/>
+    <property name="EconomicValue" value="0"/>
+  </item>
   <!-- Charms, elixirs, serums -->
   <item name="wrCharmRuby">
     <property name="Extends" value="drugAntibiotics"/>
@@ -589,6 +598,116 @@
     <effect_group name="WR Legendary" tiered="false">
       <passive_effect name="PhysicalDamageResist" operation="base_add" value="25"/>
       <passive_effect name="RunSpeed" operation="perc_add" value="-0.08"/>
+    </effect_group>
+  </item>
+  <item name="wrMythicTempestAegis">
+    <property name="Extends" value="armorRaiderOutfit"/>
+    <property name="CustomIcon" value="armorRaiderOutfit"/>
+    <property name="CustomIconTint" value="80,160,255"/>
+    <property name="DescriptionKey" value="wrMythicTempestAegisDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="18"/>
+      <triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="35"/></triggered_effect>
+      <triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="other" buff="buffWRShocked"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="35"/></triggered_effect>
+      <triggered_effect trigger="onSelfEquipStart" action="AttachParticleEffectToEntity" particle="p_electric_shock" parent_transform="Hips" local_offset="0,0.2,0"/>
+      <triggered_effect trigger="onSelfEquipStop" action="RemoveParticleEffectFromEntity" particle="p_electric_shock"/>
+    </effect_group>
+  </item>
+  <item name="wrMythicPhoenixMantle">
+    <property name="Extends" value="armorAssassinOutfit"/>
+    <property name="CustomIcon" value="armorAssassinOutfit"/>
+    <property name="CustomIconTint" value="255,120,0"/>
+    <property name="DescriptionKey" value="wrMythicPhoenixMantleDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="15"/>
+      <triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="self" buff="buffWRPhoenix"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="20"/></triggered_effect>
+      <triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="other" buff="buffWRIgnited"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+      <triggered_effect trigger="onSelfEquipStart" action="AttachParticleEffectToEntity" particle="p_onFire" parent_transform="Hips" local_offset="0,0.2,0"/>
+      <triggered_effect trigger="onSelfEquipStop" action="RemoveParticleEffectFromEntity" particle="p_onFire"/>
+    </effect_group>
+  </item>
+  <item name="wrMythicGlacierBulwark">
+    <property name="Extends" value="armorRaiderOutfit"/>
+    <property name="CustomIcon" value="armorRaiderOutfit"/>
+    <property name="CustomIconTint" value="160,230,255"/>
+    <property name="DescriptionKey" value="wrMythicGlacierBulwarkDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="22"/>
+      <triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="other" buff="buffWRFrozen"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="40"/></triggered_effect>
+      <triggered_effect trigger="onSelfEquipStart" action="AttachParticleEffectToEntity" particle="p_electric_shock" parent_transform="Hips" local_offset="0,0.2,0"/>
+      <triggered_effect trigger="onSelfEquipStop" action="RemoveParticleEffectFromEntity" particle="p_electric_shock"/>
+    </effect_group>
+  </item>
+  <item name="wrMythicThornweave">
+    <property name="Extends" value="armorMinerOutfit"/>
+    <property name="CustomIcon" value="armorMinerOutfit"/>
+    <property name="CustomIconTint" value="60,200,60"/>
+    <property name="DescriptionKey" value="wrMythicThornweaveDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="14"/>
+      <triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="other" buff="buffWRBleed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="60"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrMythicShadowstep">
+    <property name="Extends" value="armorAssassinOutfit"/>
+    <property name="CustomIcon" value="armorAssassinOutfit"/>
+    <property name="CustomIconTint" value="90,60,160"/>
+    <property name="DescriptionKey" value="wrMythicShadowstepDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="PhysicalDamageResist" operation="base_add" value="10"/>
+      <passive_effect name="RunSpeed" operation="perc_add" value="0.15"/>
+      <triggered_effect trigger="onSelfKilledOther" action="AddBuff" target="self" buff="buffWRShadowRush"/>
+    </effect_group>
+  </item>
+  <item name="wrMythicTempestBlade">
+    <property name="Extends" value="meleeWpnBladeT3Machete"/>
+    <property name="CustomIcon" value="meleeWpnBladeT3Machete"/>
+    <property name="CustomIconTint" value="80,160,255"/>
+    <property name="DescriptionKey" value="wrMythicTempestBladeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="1.8"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRShocked"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="60"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="40"/></triggered_effect>
+      <triggered_effect trigger="onSelfEquipStart" action="AttachParticleEffectToEntity" particle="p_electric_shock" parent_transform="Hips" local_offset="0,0.2,0"/>
+      <triggered_effect trigger="onSelfEquipStop" action="RemoveParticleEffectFromEntity" particle="p_electric_shock"/>
+    </effect_group>
+  </item>
+  <item name="wrMythicStarfall">
+    <property name="Extends" value="gunRifleT3SniperRifle"/>
+    <property name="CustomIcon" value="gunRifleT3SniperRifle"/>
+    <property name="CustomIconTint" value="255,230,140"/>
+    <property name="DescriptionKey" value="wrMythicStarfallDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="2.0"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRIgnited"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="70"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRShocked"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="50"/></triggered_effect>
+    </effect_group>
+  </item>
+  <item name="wrMythicEarthshaker">
+    <property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer"/>
+    <property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer"/>
+    <property name="CustomIconTint" value="150,110,70"/>
+    <property name="DescriptionKey" value="wrMythicEarthshakerDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <property name="EconomicValue" value="20000"/>
+    <effect_group name="WR Legendary" tiered="false">
+      <passive_effect name="EntityDamage" operation="perc_add" value="2.2"/>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffWRDazed"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="90"/></triggered_effect>
+      <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="self" buff="buffWRLifeLeech"><requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="40"/></triggered_effect>
     </effect_group>
   </item>
   <!-- Caches -->

@@ -22,10 +22,11 @@ workbench chemistryStation campfire toolCookingPot toolCookingGrill
 zombieMoeRadiated zombieSoldierRadiated zombieFatCopRadiated zombieSoldierFeral zombieNurseFeral zombieWightRadiated
 zombieSpiderRadiated zombieUtilityWorker zombieFatHawaiianRadiated EntityLootContainerStrong
 animalChicken animalRabbit animalBoar animalDoe
-buffInjuryInfection01 buffInjuryInfection02 plantedCorn1 armorMinerHelmet armorMinerOutfit armorMinerGloves armorMinerBoots armorRaiderHelmet armorRaiderOutfit armorRaiderGloves armorRaiderBoots armorAssassinHelmet armorAssassinOutfit armorAssassinGloves armorAssassinBoots plantedCorn2 plantedCorn3Harvest casinoCoin solarCell solarbank carBattery resourcePotassiumNitratePowder qualBaseTemplate groupBirdnest
+buffInjuryInfection01 buffInjuryInfection02 plantedCorn1 armorMinerHelmet armorMinerOutfit armorMinerGloves armorMinerBoots armorRaiderHelmet armorRaiderOutfit armorRaiderGloves armorRaiderBoots armorAssassinHelmet armorAssassinOutfit armorAssassinGloves armorAssassinBoots plantedCorn2 plantedCorn3Harvest cntCardboardBox casinoCoin solarCell solarbank carBattery resourcePotassiumNitratePowder qualBaseTemplate groupBirdnest
 """.split())
 
 errors = []
+lootnames = set()
 defined, refs = set(), []  # refs: (name, where)
 
 for path in glob.glob(os.path.join(ROOT, "Mods", "*", "**", "*.xml"), recursive=True):
@@ -40,6 +41,8 @@ for path in glob.glob(os.path.join(ROOT, "Mods", "*", "**", "*.xml"), recursive=
         is_def_item = tag == "item" and el.find("property") is not None
         if (is_def_item or tag in ("block", "buff", "entity_class", "lootgroup", "lootcontainer")) and "name" in a:
             defined.add(a["name"])
+            if tag in ("lootgroup", "lootcontainer"):
+                lootnames.add(a["name"])
         if tag == "recipe":
             refs.append((a["name"], rel + " recipe result"))
             for k in ("craft_area", "craft_tool"):
@@ -97,7 +100,7 @@ for p in glob.glob(os.path.join(ROOT, "Mods", "*", "Config", "Localization.txt")
         if len(r) != 6: errors.append(f"localization row has {len(r)} columns: {r[:1]}")
         lockeys.add(r[0])
 for n in defined:
-    if n.startswith(("EntityLootContainer_", "wrLoot")):
+    if n in lootnames or n.startswith(("EntityLootContainer_", "wrLoot")):
         continue
     if n not in lockeys: errors.append(f"missing localization for '{n}'")
     if n + "Desc" not in lockeys: errors.append(f"missing localization for '{n}Desc'")

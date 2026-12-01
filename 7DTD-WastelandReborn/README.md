@@ -146,6 +146,11 @@ PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `i
   | Plague Matriarch (night) | Plague Gland | Matriarch's Sting bow / Gas Mask (plague and radiation immune) / Plagueborn |
   | The Iron Warlord (wasteland) | Warlord's Warplate | Warlord's Thunder MG / Warplate (+25 armour) / Unbreakable |
   Test spawn: `spawnentity 0 zombieBossFrostQueen` (Inferno, VoidStalker, Matriarch, Warlord).
+- **Mystery Box**: dropped by every boss (and 3% of Ironclads and Void Wights). Place and open: 2 rolls,
+  Common 62% · Rare 25% · Epic 10% · **Mythic 3%**. Mythic gear exists only in boxes:
+  Tempest Aegis (blue storm aura, blasts attackers), Phoenix Mantle (fire aura, chance of rebirth regen),
+  Glacier Bulwark (freezes attackers), Thornweave Harness (attackers bleed), Shadowstep Cloak (speed burst on kill),
+  Tempest Blade, Starfall rifle, Earthshaker hammer.
 - **Field Guide X: The Arsenal** explains it all in-game.
 
 ## Hardcore Rules (optional modlet)
