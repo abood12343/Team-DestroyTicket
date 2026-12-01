@@ -55,3 +55,12 @@ Find the horde groups vanilla uses for blood moons. Add the mod's infected by ga
 - GS 100+: add `zombieFrostRevenant` 0.2, `zombiePlagueBloater` 0.2, `zombieBroodSpider` 0.2
 - GS 200+: add `zombieIronclad` 0.15, `zombieVoidWight` 0.15
 - GS 300+: add `zombieBehemoth` 0.02 (max 1 per horde)
+
+## 5. Night vision for "Owl Eye Tonic" (Arsenal perk soda)
+The buff `buffWRPerkOwlEye` (in `Mods\WastelandReborn_Arsenal\Config\buffs.xml`) must give real night vision.
+1. Search the vanilla `Data\Config` (items.xml, item_modifiers.xml, buffs.xml) for how night-vision goggles /
+   the helmet night-vision mod turn night vision on in V3 (a buff, a cvar, or a screen effect).
+2. If it's XML-driven, add the same trigger to `buffWRPerkOwlEye` (on buff start / remove on buff end).
+3. If it's only code-driven, add a tiny Harmony patch in the WRCode project that enables the game's own
+   night-vision screen effect while the player has `buffWRPerkOwlEye`, and disables it when the buff ends.
+4. Test at night: drink, see clearly, wait or remove the buff, vision returns to normal. No log errors.

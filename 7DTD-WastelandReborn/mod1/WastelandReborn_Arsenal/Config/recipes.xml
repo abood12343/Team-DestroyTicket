@@ -117,6 +117,60 @@
     <ingredient name="resourceTungstenRefined" count="8"/>
     <ingredient name="resourceStainlessSteel" count="6"/>
   </recipe>
+  <recipe name="wrPerkQuickhands" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="foodCropCoffeeBean" count="2"/>
+    <ingredient name="resourceSilverRefined" count="1"/>
+    <ingredient name="wrBountyBronze" count="3"/>
+  </recipe>
+  <recipe name="wrPerkSprinter" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="foodCropChili" count="2"/>
+    <ingredient name="resourceLithiumRefined" count="1"/>
+    <ingredient name="wrBountyBronze" count="3"/>
+  </recipe>
+  <recipe name="wrPerkOwlEye" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="resourceQuartzRefined" count="1"/>
+    <ingredient name="wrGemEmerald" count="1"/>
+    <ingredient name="wrBountyBronze" count="3"/>
+  </recipe>
+  <recipe name="wrPerkTitan" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="resourceMutagenSample" count="1"/>
+    <ingredient name="resourceTungstenRefined" count="1"/>
+    <ingredient name="wrBountySilver" count="1"/>
+  </recipe>
+  <recipe name="wrPerkIronhide" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="foodHoney" count="1"/>
+    <ingredient name="resourceStainlessSteel" count="2"/>
+    <ingredient name="wrBountySilver" count="1"/>
+  </recipe>
+  <recipe name="wrPerkSecondWind" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="foodHoney" count="2"/>
+    <ingredient name="medicalWRPoultice" count="1"/>
+    <ingredient name="wrBountyBronze" count="4"/>
+  </recipe>
+  <recipe name="wrPerkEndless" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="foodCropCoffeeBean" count="2"/>
+    <ingredient name="resourceCobaltRefined" count="1"/>
+    <ingredient name="wrBountyBronze" count="3"/>
+  </recipe>
+  <recipe name="wrPerkPackrat" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="resourceLeather" count="4"/>
+    <ingredient name="resourceBrassIngot" count="1"/>
+    <ingredient name="wrBountyBronze" count="3"/>
+  </recipe>
+  <recipe name="wrPerkDeadeye" count="1" craft_area="chemistryStation" craft_time="60" tags="learnable">
+    <ingredient name="drinkJarBoiledWater" count="1"/>
+    <ingredient name="wrGemSapphire" count="1"/>
+    <ingredient name="resourceSilverRefined" count="1"/>
+    <ingredient name="wrBountySilver" count="1"/>
+  </recipe>
   <recipe name="wrGuide10Arsenal" count="1" craft_time="1" tags="learnable">
     <ingredient name="resourcePlantFibers" count="1"/>
   </recipe>

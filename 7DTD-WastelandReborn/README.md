@@ -134,6 +134,9 @@ PASS = safe to launch. FAIL lists each name to replace. One wrong name breaks `i
 - **8 legendaries**, each needs a **Legendary Core** (Gold token + Aetherium + Diamond + Aetherium Core):
   Sunforge Blade, Stormcaller, Frostfang, Dragon's Roar, Titan Fist, Plague Reaper, Behemoth Crusher,
   Prospector's Diamond Pick.
+- **Perk Sodas** (chemistry station, 40 min each): Quickhands Cola (reload), Sprinter's Fizz (speed), Owl Eye Tonic
+  (night vision), Titan Brew (strength), Ironhide Lager (toughness), Second Wind Soda (regen), Endless Lungs
+  (stamina), Packrat Pop (carry), Deadeye Draught (marksman).
 - **Field Guide X: The Arsenal** explains it all in-game.
 
 ## Hardcore Rules (optional modlet)

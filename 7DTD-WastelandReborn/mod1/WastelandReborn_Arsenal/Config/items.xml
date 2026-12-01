@@ -180,6 +180,96 @@
       <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffWRBleed"/>
     </effect_group>
   </item>
+  <item name="wrPerkQuickhands">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="60,200,90"/>
+    <property name="DescriptionKey" value="wrPerkQuickhandsDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkQuickhands"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkSprinter">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="80,180,255"/>
+    <property name="DescriptionKey" value="wrPerkSprinterDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkSprinter"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkOwlEye">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="120,255,120"/>
+    <property name="DescriptionKey" value="wrPerkOwlEyeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkOwlEye"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkTitan">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="200,60,40"/>
+    <property name="DescriptionKey" value="wrPerkTitanDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkTitan"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkIronhide">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="170,120,60"/>
+    <property name="DescriptionKey" value="wrPerkIronhideDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkIronhide"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkSecondWind">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="255,120,160"/>
+    <property name="DescriptionKey" value="wrPerkSecondWindDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkSecondWind"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkEndless">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="120,220,255"/>
+    <property name="DescriptionKey" value="wrPerkEndlessDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkEndless"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkPackrat">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="180,140,90"/>
+    <property name="DescriptionKey" value="wrPerkPackratDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkPackrat"/>
+    </effect_group>
+  </item>
+  <item name="wrPerkDeadeye">
+    <property name="Extends" value="drinkJarBoiledWater"/>
+    <property name="CustomIcon" value="drinkJarCoffee"/>
+    <property name="CustomIconTint" value="255,220,80"/>
+    <property name="DescriptionKey" value="wrPerkDeadeyeDesc"/>
+    <property name="CreativeMode" value="Player"/>
+    <effect_group name="WR Arsenal" tiered="false">
+      <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffWRPerkDeadeye"/>
+    </effect_group>
+  </item>
   <!-- Legendary weapons & tools -->
   <item name="wrLegendSunforge">
     <property name="Extends" value="meleeWpnBladeT3Machete"/>

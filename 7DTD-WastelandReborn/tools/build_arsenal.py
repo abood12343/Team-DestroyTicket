@@ -197,6 +197,47 @@ RECIPES = [
 
 
 # ---------------------------------------------------------------------------
+# 8. PERK SODAS: brewed drinks, each grants one perk for 40 minutes (2400 s)
+#    Original names; brewed at the chemistry station; gated by bounty tokens.
+# ---------------------------------------------------------------------------
+PERK_SODAS = [
+    # id, english, tint, desc, effects, ingredients
+    ("Quickhands", "Quickhands Cola", "60,200,90", "Reload 50% faster.",
+     [pe("ReloadSpeedMultiplier", "perc_add", "0.5")],
+     [("drinkJarBoiledWater", 1), ("foodCropCoffeeBean", 2), ("resourceSilverRefined", 1), ("wrBountyBronze", 3)]),
+    ("Sprinter", "Sprinter's Fizz", "80,180,255", "Walk 20% and run 25% faster.",
+     [pe("WalkSpeed", "perc_add", "0.2"), pe("RunSpeed", "perc_add", "0.25")],
+     [("drinkJarBoiledWater", 1), ("foodCropChili", 2), ("resourceLithiumRefined", 1), ("wrBountyBronze", 3)]),
+    ("OwlEye", "Owl Eye Tonic", "120,255,120", "Night vision: see in the dark. Also slightly faster reload.",
+     [pe("ReloadSpeedMultiplier", "perc_add", "0.05")],
+     [("drinkJarBoiledWater", 1), ("resourceQuartzRefined", 1), ("wrGemEmerald", 1), ("wrBountyBronze", 3)]),
+    ("Titan", "Titan Brew", "200,60,40", "Strength: +30% damage dealt and +25% mining and chopping power.",
+     [pe("EntityDamage", "perc_add", "0.3"), pe("BlockDamage", "perc_add", "0.25")],
+     [("drinkJarBoiledWater", 1), ("resourceMutagenSample", 1), ("resourceTungstenRefined", 1), ("wrBountySilver", 1)]),
+    ("Ironhide", "Ironhide Lager", "170,120,60", "Toughness: +60 max health and +10 damage resistance.",
+     [pe("HealthMax", "base_add", "60"), pe("PhysicalDamageResist", "base_add", "10")],
+     [("drinkJarBoiledWater", 1), ("foodHoney", 1), ("resourceStainlessSteel", 2), ("wrBountySilver", 1)]),
+    ("SecondWind", "Second Wind Soda", "255,120,160", "Regeneration: you constantly heal (+1 health per second).",
+     [pe("HealthChangeOT", "base_add", "1")],
+     [("drinkJarBoiledWater", 1), ("foodHoney", 2), ("medicalWRPoultice", 1), ("wrBountyBronze", 4)]),
+    ("Endless", "Endless Lungs", "120,220,255", "Stamina regenerates twice as fast.",
+     [pe("StaminaChangeOT", "perc_add", "1.0")],
+     [("drinkJarBoiledWater", 1), ("foodCropCoffeeBean", 2), ("resourceCobaltRefined", 1), ("wrBountyBronze", 3)]),
+    ("Packrat", "Packrat Pop", "180,140,90", "Carry more: +6 carry capacity before you become encumbered.",
+     [pe("CarryCapacity", "base_add", "6")],
+     [("drinkJarBoiledWater", 1), ("resourceLeather", 4), ("resourceBrassIngot", 1), ("wrBountyBronze", 3)]),
+    ("Deadeye", "Deadeye Draught", "255,220,80", "Marksman: +15% damage and 15% faster reload.",
+     [pe("EntityDamage", "perc_add", "0.15"), pe("ReloadSpeedMultiplier", "perc_add", "0.15")],
+     [("drinkJarBoiledWater", 1), ("wrGemSapphire", 1), ("resourceSilverRefined", 1), ("wrBountySilver", 1)]),
+]
+for (k, en, tint, d, effs, ings) in PERK_SODAS:
+    buff = f"buffWRPerk{k}"
+    BUFFS.append((buff, en, d, "ui_game_symbol_drink", tint, 2400, effs))
+    CONSUMABLES.append((f"wrPerk{k}", "drinkJarBoiledWater", "drinkJarCoffee", tint, en,
+                        f"PERK SODA (40 min): {d} Brewed at a chemistry station.", buff, []))
+    RECIPES.append((f"wrPerk{k}", 1, "chemistryStation", 60, None, ings))
+
+# ---------------------------------------------------------------------------
 def item(name, extends, icon, tint, extra=(), groups=()):
     return "\n".join([f'  <item name="{name}">', prop("Extends", extends), prop("CustomIcon", icon),
                       prop("CustomIconTint", tint), prop("DescriptionKey", name + "Desc"), prop("CreativeMode", "Player")]
@@ -249,7 +290,7 @@ def main():
              "BOUNTY TOKENS: kill Wasteland infected. Bronze from common ones, Silver from Ironclads, Void Wights and Frost Revenants, Gold from the Behemoth. "
              "Exchange 10 Bronze = 1 Silver, 5 Silver = 1 Gold at a workbench.\n"
              "GEMS: rare extra drops when mining Gold, Chromium (Ruby), Cobalt, Quartz (Sapphire), Rare Earth, Copper (Emerald), Tungsten, Meteoric, Aetherium (Diamond).\n\n"
-             "CHARMS & ELIXIRS\n" + "\n".join(f"- {c[4]}: {c[5]}" for c in CONSUMABLES) +
+             "CHARMS, ELIXIRS & PERK SODAS\n" + "\n".join(f"- {c[4]}: {c[5]}" for c in CONSUMABLES) +
              "\n\nLEGENDARIES (each needs a Legendary Core: Gold token + Aetherium Crystal + Diamond + Aetherium Core)\n" +
              "\n".join(f"- {l[3]}: {l[4]}" for l in LEGENDARIES) +
              "\n\nCACHES\n" + "\n".join(f"- {c[1]}: {c[3]}" for c in CACHES))
