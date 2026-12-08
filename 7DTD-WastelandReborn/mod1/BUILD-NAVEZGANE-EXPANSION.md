@@ -34,6 +34,32 @@ zero ERR/EXC log after every step, and never touch `Data\Worlds\Navezgane`.
 3. Multiplayer test. Check that a friend can join and sees the same biomes. If clients need the modlet or the
    world files, add them to the server pack.
 
+## 0b. Move the world border out (so every new region can be explored)
+The playable area must cover the whole 8K map. Nothing may still stop players at the old 6K edge.
+1. Remove the old border completely:
+   - Clear the radiation in the old edge band of the radiation map (set it to 0).
+   - Delete any edge walls, cliffs or blocking terrain the old map has at its rim, and blend that terrain into
+     the ring.
+   - Check prefabs.xml and the world files for anything placed only to fence the old edge, and remove it.
+2. Put the new border at the 8K edge only:
+   - Use a thin radiation band of about 64-128 blocks along the new outer edge. Keep it outside the sea, the
+     coast, every city and every military site.
+   - Keep the vanilla world-edge behaviour, so the game still stops players at the very edge.
+3. Set the world size everywhere V3 reads it: map_info, and any size or bounds field in the other world files.
+   Read the files; do not guess the field names.
+4. Check the installed mods (0-SCore and the rest) for any setting that limits world size, bounds or the
+   playable area. Report what you find and fix it.
+5. In-game map:
+   - Confirm the map and minimap scroll over the full 8K area.
+   - Confirm that new areas reveal as players explore them.
+6. Test:
+   - Start a new game.
+   - From the centre, walk or fly out to each of the 4 edges and to the 4 corners.
+   - Note where the radiation starts and where the hard edge is.
+   - The test passes if every region is reachable, the radiation starts only in the outer band, and there is no
+     falling through and no ERR/EXC in the log.
+7. Have one friend do the same edge test in multiplayer.
+
 ## 1. The five regions (ring layout; adjust borders to what lies next to them on the old map)
 Use vanilla blocks, plants and prefabs only, and confirm every name exists in V3 before using it. Each region gets
 a biome in `WastelandReborn_World`: biomes.xml, spawning.xml entries, ore placement, and loot/gamestage
